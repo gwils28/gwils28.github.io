@@ -626,3 +626,33 @@ filled in.
 - **An automatic judge is a starting point.** The "unsupported" claims flagged by the judge were
   not fabrications but remarks about absence; only checking a sample by hand showed it, and it
   steered the prompt fix.
+
+## Try it
+
+The app is not online yet. To run it yourself (requirements: Node 24, pnpm,
+[uv](https://docs.astral.sh/uv/) and Docker):
+
+```bash
+git clone https://github.com/gwils28/moi-electeur
+cd moi-electeur
+pnpm install && uv sync --all-packages
+pnpm check                            # lint, types, tests
+docker compose up -d --build --wait   # the app on http://localhost:3000
+```
+
+The compass, the positions and the comparison work right away. The cross-examination also needs
+the indexed corpus and an Anthropic API key (`ANTHROPIC_API_KEY` in `.env`):
+
+```bash
+D=data/elections/fr-presidentielle-2022
+uv run pipeline fetch $D     # downloads the official PDFs and checks their sha256
+uv run pipeline extract $D
+uv run pipeline chunk $D
+export DATABASE_URL=postgresql://moi_electeur:dev-only-password@localhost:5432/moi_electeur
+uv run pipeline db-migrate
+uv run pipeline index $D --model multilingual-e5-large
+```
+
+Expect about $0.007 per question in fast mode. Production deployment is described in
+`docs/deploiement.md`, and the R&D notebooks open with
+`uv run --project notebooks marimo edit notebooks/<file>.py`.

@@ -634,3 +634,33 @@ positions reste à remplir.
 - **Un juge automatique est un point de départ.** Les affirmations « non appuyées » relevées par le
   juge n'étaient pas des inventions mais des remarques d'absence ; seule la vérification à la main
   d'un échantillon l'a montré, et a orienté la correction du prompt.
+
+## Essayer
+
+L'application n'est pas encore en ligne. Pour la lancer chez soi (prérequis : Node 24, pnpm,
+[uv](https://docs.astral.sh/uv/) et Docker) :
+
+```bash
+git clone https://github.com/gwils28/moi-electeur
+cd moi-electeur
+pnpm install && uv sync --all-packages
+pnpm check                            # lint, types, tests
+docker compose up -d --build --wait   # l'application sur http://localhost:3000
+```
+
+La boussole, les positions et le comparateur fonctionnent tout de suite. L'interrogatoire a
+besoin en plus du corpus indexé et d'une clé d'API Anthropic (`ANTHROPIC_API_KEY` dans `.env`) :
+
+```bash
+D=data/elections/fr-presidentielle-2022
+uv run pipeline fetch $D     # télécharge les PDF officiels et vérifie leur sha256
+uv run pipeline extract $D
+uv run pipeline chunk $D
+export DATABASE_URL=postgresql://moi_electeur:dev-only-password@localhost:5432/moi_electeur
+uv run pipeline db-migrate
+uv run pipeline index $D --model multilingual-e5-large
+```
+
+Compter environ 0,007 $ par question en mode rapide. Le déploiement en production est décrit
+dans `docs/deploiement.md`, et les notebooks R&D s'ouvrent avec
+`uv run --project notebooks marimo edit notebooks/<fichier>.py`.
