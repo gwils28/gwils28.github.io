@@ -2206,7 +2206,7 @@ span.menu-groupe { display: contents; }
 /* --- By the book : étagère de livres techniques -------------------------
    layouts/livres/list.html. Reprend l'en-tête du carnet jazz (.jz-intro,
    .jz-accroche) et la carte en verre dépoli des albums. Chaque livre est
-   montré de face, sa couverture posée sur une planche d'étagère. Un livre
+   montré de face, sa couverture centrée dans la vitrine. Un livre
    « reference » porte un signet ambre. */
 .bk-accroche { margin-top: 0.25rem; }
 
@@ -2248,19 +2248,16 @@ span.menu-groupe { display: contents; }
   box-shadow: 0 18px 32px -18px rgba(0, 0, 0, 0.5);
 }
 
-/* Vitrine : même lumière que celle des albums, avec une planche d'étagère
-   en bas sur laquelle le livre est posé. */
+/* Vitrine : même lumière que celle des albums. */
 .bk-vitrine {
   position: relative;
   aspect-ratio: 4 / 3;
   background:
-    linear-gradient(180deg, transparent 90%, rgba(var(--color-neutral-400), 0.35) 90% 91%, rgba(var(--color-neutral-300), 0.45) 91%),
     radial-gradient(120% 70% at 40% 0%, rgba(255, 255, 255, 0.75), transparent 70%),
     linear-gradient(180deg, rgb(var(--color-neutral-100)), rgb(var(--color-neutral-200)));
 }
 .dark .bk-vitrine {
   background:
-    linear-gradient(180deg, transparent 90%, rgba(0, 0, 0, 0.35) 90% 91%, rgba(var(--color-neutral-700), 0.5) 91%),
     radial-gradient(120% 70% at 40% 0%, rgba(var(--color-primary-400), 0.12), transparent 70%),
     linear-gradient(180deg, rgb(var(--color-neutral-800)), rgb(var(--color-neutral-900)));
 }
@@ -2268,15 +2265,14 @@ span.menu-groupe { display: contents; }
 @media (min-width: 768px) {
   .bk-vitrine { aspect-ratio: auto; min-height: 22rem; }
 }
-/* Le livre est dimensionné sur la hauteur de la vitrine et centré, posé
-   sur la planche (à 90 % de la hauteur). */
+/* Le livre est dimensionné sur la hauteur de la vitrine et centré. */
 .bk-objet {
   position: absolute;
-  bottom: 10%;
+  top: 50%;
   left: 50%;
   height: 80%;
   aspect-ratio: 25 / 33; /* format O'Reilly, ~3:4 */
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
 }
 @media (prefers-reduced-motion: reduce) {
   .bk-livre { transition: none; }
