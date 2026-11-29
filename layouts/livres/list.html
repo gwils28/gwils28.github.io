@@ -56,7 +56,9 @@
         </p>
         <p class="bk-auteurs" title="{{ $auteurs }}">{{ $auteurs }}</p>
         {{- if or .annee .editeur }}
-        <p class="bk-edition">{{ with .editeur }}{{ partial "cv-t.html" (dict "v" . "lang" $lang) }}{{ end }}{{ if and .editeur .annee }} · {{ end }}{{ with .annee }}<span class="bk-annee">{{ . }}</span>{{ end }}</p>
+        <p class="bk-edition">{{ with .editeur }}{{ partial "cv-t.html" (dict "v" . "lang" $lang) }}{{ end }}{{ if and .editeur .annee }} · {{ end }}{{ with .annee }}<span class="bk-annee">{{ . }}</span>{{ end }}
+          {{- /* Année de la première édition, si le livre a été réédité depuis. */}}
+          {{- with .premiere }}{{ if ne . $l.annee }} · <span class="bk-premiere">{{ printf (i18n "livres.premiere") . }}</span>{{ end }}{{ end }}</p>
         {{- end }}
         {{- with .note }}{{ partial "jazz/note.html" (dict "note" . "lang" $lang) }}{{ end }}
         {{- /* Mon mot sur le livre, en citation comme les témoignages du Panthéon jazz. */}}

@@ -31,6 +31,7 @@ livres.statut.reference: "Référence"
 livres.statut.en-cours: "En cours de lecture"
 livres.vide: "L'étagère se remplit bientôt."
 livres.depot: "Mon dépôt de travail"
+livres.premiere: "1ʳᵉ édition : %d"
 
 jazz.onglets: "Rubriques du carnet jazz"
 jazz.onglet.albums: "Albums"

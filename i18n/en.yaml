@@ -31,6 +31,7 @@ livres.statut.reference: "Reference"
 livres.statut.en-cours: "Currently reading"
 livres.vide: "The shelf is filling up soon."
 livres.depot: "My working repo"
+livres.premiere: "1st edition: %d"
 
 jazz.onglets: "Jazz notebook sections"
 jazz.onglet.albums: "Albums"

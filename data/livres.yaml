@@ -3,6 +3,8 @@
 #   titre    : titre du livre
 #   auteurs  : un nom, ou une liste de noms
 #   annee    : année de l'édition lue (facultatif)
+#   premiere : année de la première édition, affichée si elle diffère de « annee »
+#              (facultatif)
 #   editeur  : maison d'édition (facultatif), chaîne ou { fr, en } (ex. pour préciser l'édition)
 #   domaine  : thème du livre, ex. « Statistique », « Architecture logicielle » (facultatif)
 #   image    : couverture, dans assets/img/livres/ (format portrait, ~3:4 ;
@@ -37,6 +39,7 @@
 - titre: "Hands-On Machine Learning with Scikit-Learn and PyTorch"
   auteurs: "Aurélien Géron"
   annee: 2025
+  premiere: 2017
   editeur: "O'Reilly"
   domaine: "Machine learning"
   note: 5
@@ -56,6 +59,7 @@
 - titre: "Designing Data-Intensive Applications"
   auteurs: ["Martin Kleppmann", "Chris Riccomini"]
   annee: 2026
+  premiere: 2017
   editeur: { fr: "O'Reilly, 2ᵉ édition", en: "O'Reilly, 2nd edition" }
   domaine: { fr: "Systèmes de données", en: "Data systems" }
   note: 4.5
