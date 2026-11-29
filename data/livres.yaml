@@ -69,6 +69,7 @@
   domaine: { fr: "Apprentissage statistique", en: "Statistical learning" }
   note: 4
   image: "hastie-tibshirani-friedman-esl-2e.jpg"
+  depot: "https://github.com/gwils28/Elements_of_Statistical_Learning__ByTheBook"
   pourquoi:
     fr: >-
       La fameuse bible théorique du domaine : moins « plug-and-play » qu'un
