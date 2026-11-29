@@ -1,9 +1,9 @@
 {{/* By the book : la galerie des livres techniques de référence, lus de
      data/livres.yaml (une carte par livre, dans l'ordre du fichier). Le
      titre et l'intro viennent de content/livres/_index.md, l'accroche de son
-     paramètre « accroche ». Chaque livre est posé de trois quarts dans une
-     vitrine, la tranche des pages visible ; au survol il pivote un peu plus.
-     Sans couverture fournie, une couverture typographique est dessinée. */}}
+     paramètre « accroche ». Chaque livre est montré de face, sa couverture
+     posée dans une vitrine. Sans couverture fournie, une couverture
+     typographique est dessinée. */}}
 {{ define "main" }}
   {{- $lang := .Language.Lang -}}
   <header>
@@ -45,7 +45,6 @@
               <span class="bk-couv-auteurs">{{ $auteurs }}</span>
             </div>
           {{- end }}
-          <span class="bk-tranche" aria-hidden="true"></span>
           {{- if eq .statut "reference" }}<span class="bk-signet" aria-hidden="true"></span>{{ end }}
         </div>
       </div>

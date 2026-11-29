@@ -2205,10 +2205,9 @@ span.menu-groupe { display: contents; }
 
 /* --- By the book : étagère de livres techniques -------------------------
    layouts/livres/list.html. Reprend l'en-tête du carnet jazz (.jz-intro,
-   .jz-accroche) et la carte en verre dépoli des albums. Chaque livre est un
-   petit objet 3D : la couverture, et la tranche des pages pliée à 90° sur
-   son bord droit. Posé de trois quarts, il pivote davantage au survol pour
-   montrer son épaisseur. Un livre « reference » porte un signet ambre. */
+   .jz-accroche) et la carte en verre dépoli des albums. Chaque livre est
+   montré de face, sa couverture posée sur une planche d'étagère. Un livre
+   « reference » porte un signet ambre. */
 .bk-accroche { margin-top: 0.25rem; }
 
 .bk-etagere {
@@ -2254,7 +2253,6 @@ span.menu-groupe { display: contents; }
 .bk-vitrine {
   position: relative;
   aspect-ratio: 4 / 3;
-  perspective: 900px;
   background:
     linear-gradient(180deg, transparent 90%, rgba(var(--color-neutral-400), 0.35) 90% 91%, rgba(var(--color-neutral-300), 0.45) 91%),
     radial-gradient(120% 70% at 40% 0%, rgba(255, 255, 255, 0.75), transparent 70%),
@@ -2273,30 +2271,26 @@ span.menu-groupe { display: contents; }
 /* Le livre est dimensionné sur la hauteur de la vitrine et centré, posé
    sur la planche (à 90 % de la hauteur). */
 .bk-objet {
-  --bk-ep: 1.3rem; /* épaisseur du livre */
   position: absolute;
   bottom: 10%;
   left: 50%;
   height: 80%;
   aspect-ratio: 25 / 33; /* format O'Reilly, ~3:4 */
-  transform-style: preserve-3d;
-  transform: translateX(-50%) rotateY(-24deg);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(-50%);
 }
-.bk-livre:hover .bk-objet { transform: translateX(-56%) rotateY(-40deg); }
 @media (prefers-reduced-motion: reduce) {
-  .bk-objet, .bk-livre { transition: none; }
+  .bk-livre { transition: none; }
 }
 
 .bk-couverture {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border-radius: 1px 3px 3px 1px;
+  border-radius: 2px;
   background: rgb(var(--color-neutral-300));
   box-shadow:
-    0 1px 1px rgba(0, 0, 0, 0.15),
-    -8px 10px 18px -8px rgba(0, 0, 0, 0.55);
+    0 1px 2px rgba(0, 0, 0, 0.15),
+    0 12px 22px -10px rgba(0, 0, 0, 0.5);
 }
 .bk-couverture img {
   display: block;
@@ -2304,32 +2298,6 @@ span.menu-groupe { display: contents; }
   height: 100%;
   object-fit: cover;
 }
-/* Charnière de la reliure, à gauche, et reflet satiné. */
-.bk-couverture::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0, rgba(255, 255, 255, 0.18) 3%, rgba(0, 0, 0, 0.12) 5.5%, transparent 9%),
-    linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.12) 55%, transparent 70%);
-}
-
-/* La tranche des pages : pliée à 90° sur le bord droit, vers l'arrière. */
-.bk-tranche {
-  position: absolute;
-  top: 1.5%;
-  bottom: 1.5%;
-  left: calc(100% - 1px);
-  width: var(--bk-ep);
-  transform-origin: left center;
-  transform: rotateY(90deg);
-  background:
-    repeating-linear-gradient(90deg, #f3efe4 0 1px, #d9d2bf 1px 2px),
-    #ece6d6;
-  box-shadow: inset 4px 0 6px -3px rgba(0, 0, 0, 0.35);
-}
-
 /* Signet des livres de référence : un ruban ambre glissé entre les pages,
    qui ne dépasse que par le bas (il ne masque pas la couverture). */
 .bk-signet {
@@ -2340,7 +2308,6 @@ span.menu-groupe { display: contents; }
   height: calc(12% + 0.9rem);
   background: linear-gradient(90deg, rgb(var(--color-secondary-500)), rgb(var(--color-secondary-400)) 50%, rgb(var(--color-secondary-600)));
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.35rem), 0 100%);
-  transform: translateZ(1px);
   box-shadow: 1px 0 2px rgba(0, 0, 0, 0.3);
 }
 
@@ -2432,10 +2399,6 @@ span.menu-groupe { display: contents; }
 .bk-livre:has(.bk-lien:focus-visible) {
   outline: 2px solid rgb(var(--color-primary-600));
   outline-offset: 2px;
-}
-.bk-livre--lien:active .bk-objet {
-  transform: translateX(-56%) rotateY(-40deg) scale(0.95);
-  transition-duration: 0.12s;
 }
 .bk-depot {
   display: inline-flex;
