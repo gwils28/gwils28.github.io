@@ -2271,7 +2271,7 @@ span.menu-groupe { display: contents; }
   top: 50%;
   left: 50%;
   height: 80%;
-  aspect-ratio: 25 / 33; /* format O'Reilly, ~3:4 */
+  aspect-ratio: 25 / 33; /* format O'Reilly, ~3:4 ; une image impose le sien */
   transform: translate(-50%, -50%);
 }
 @media (prefers-reduced-motion: reduce) {

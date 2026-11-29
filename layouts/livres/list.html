@@ -29,14 +29,18 @@
            sinon le lien du livre. Le lien du titre couvre toute la carte. */}}
     {{- $cible := .depot | default .lien }}
     <li class="bk-livre{{ with .statut }} bk-livre--{{ . }}{{ end }}{{ if $cible }} bk-livre--lien{{ end }}{{ if .dore }} bk-livre--dore{{ end }}">
+      {{- /* Couverture : 480 px de large au plus, sans jamais agrandir la
+             source. Le livre prend les proportions de l'image, pour qu'elle
+             ne soit jamais rognée. */}}
+      {{- $c := false }}
+      {{- with and .image (resources.Get (printf "img/livres/%s" .image)) }}
+        {{- if gt .Width 480 }}{{ $c = .Resize "480x webp q82" }}{{ else }}{{ $c = .Process "webp q82" }}{{ end }}
+      {{- end }}
       <div class="bk-vitrine">
-        <div class="bk-objet">
-          {{- with and .image (resources.Get (printf "img/livres/%s" .image)) }}
-            {{- /* 480 px de large au plus, sans jamais agrandir la source. */}}
-            {{- $c := . }}
-            {{- if gt .Width 480 }}{{ $c = .Resize "480x webp q82" }}{{ else }}{{ $c = .Process "webp q82" }}{{ end }}
+        <div class="bk-objet"{{ with $c }} style="aspect-ratio: {{ .Width }} / {{ .Height }}"{{ end }}>
+          {{- with $c }}
             <div class="bk-couverture">
-              <img src="{{ $c.RelPermalink }}" width="{{ $c.Width }}" height="{{ $c.Height }}" alt="{{ printf (i18n "livres.couverture") $titre }}" loading="lazy">
+              <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ printf (i18n "livres.couverture") $titre }}" loading="lazy">
             </div>
           {{- else }}
             <div class="bk-couverture bk-couverture--dessinee bk-teinte-{{ mod $i 4 }}" aria-hidden="true">

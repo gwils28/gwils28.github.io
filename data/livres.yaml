@@ -7,7 +7,8 @@
 #              (facultatif)
 #   editeur  : maison d'édition (facultatif), chaîne ou { fr, en } (ex. pour préciser l'édition)
 #   domaine  : thème du livre, ex. « Statistique », « Architecture logicielle » (facultatif)
-#   image    : couverture, dans assets/img/livres/ (format portrait, ~3:4 ;
+#   image    : couverture, dans assets/img/livres/ (format portrait, ~3:4, le cadre
+#              suit ses proportions ;
 #              publiée en WebP, sans EXIF). Sans image, une couverture
 #              typographique est dessinée à partir du titre et des auteurs.
 #   lien     : page de l'éditeur ou de l'auteur (facultatif) : rend le titre cliquable
@@ -59,6 +60,28 @@
       Scikit-Learn to deep architectures in PyTorch, it turns complex concepts
       into crystal-clear code, and has saved the day for me more than once on
       client projects.
+
+- titre: "The Elements of Statistical Learning"
+  auteurs: ["Trevor Hastie", "Robert Tibshirani", "Jerome Friedman"]
+  annee: 2009
+  premiere: 2001
+  editeur: { fr: "Springer, 2ᵉ édition", en: "Springer, 2nd edition" }
+  domaine: { fr: "Apprentissage statistique", en: "Statistical learning" }
+  note: 4
+  image: "hastie-tibshirani-friedman-esl-2e.jpg"
+  pourquoi:
+    fr: >-
+      La fameuse bible théorique du domaine : moins « plug-and-play » qu'un
+      Hands-On, mais le test d'humilité mathématique ultime (biais-variance,
+      boosting, noyaux). Même si la pratique actuelle demande moins de théorie
+      pure, ce rite de passage au café serré laisse quelques cheveux en route
+      mais fait de vous un meilleur data scientist.
+    en: >-
+      The famous theoretical bible of the field: less "plug-and-play" than a
+      Hands-On, but the ultimate test of mathematical humility (bias-variance,
+      boosting, kernels). Even if today's practice calls for less pure theory,
+      this strong-coffee rite of passage costs you a few hairs along the way
+      but makes you a better data scientist.
 
 - titre: "Designing Data-Intensive Applications"
   auteurs: ["Martin Kleppmann", "Chris Riccomini"]
