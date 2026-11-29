@@ -48,13 +48,17 @@
   depot: "https://github.com/gwils28/Hands_On_ML__ByTheBook"
   pourquoi:
     fr: >-
-      Ce livre m'a guidé dans mes missions de data science depuis sa première
-      édition de 2017. C'est pour moi la référence la plus influente et la plus
-      pragmatique du domaine.
+      Mon point d'ancrage depuis la 1ʳᵉ édition en 2017 : la référence la plus
+      influente et pragmatique du domaine. De la régression logistique sous
+      Scikit-Learn aux architectures profondes avec PyTorch, il transforme des
+      concepts complexes en code limpide, et m'a sauvé la mise plus d'une fois
+      en mission.
     en: >-
-      This book has guided my data science work since its first edition in
-      2017. To me, it is the most influential and most pragmatic reference in
-      the field.
+      My anchor since the first edition in 2017: the most influential and
+      pragmatic reference in the field. From logistic regression in
+      Scikit-Learn to deep architectures in PyTorch, it turns complex concepts
+      into crystal-clear code, and has saved the day for me more than once on
+      client projects.
 
 - titre: "Designing Data-Intensive Applications"
   auteurs: ["Martin Kleppmann", "Chris Riccomini"]
@@ -67,14 +71,17 @@
   depot: "https://github.com/gwils28/Designing_Data_Intensive_Applications__ByTheBook"
   pourquoi:
     fr: >-
-      Il m'a souvent aidé à combler le fossé critique entre la création d'un
-      modèle en laboratoire et son déploiement fiable en production, à grande
-      échelle. Et à mieux comprendre mes chers alliés, les data engineers, et
-      à mieux collaborer avec eux.
+      Parfait pour passer d'un modèle prometteur en local à une infrastructure
+      IA qui tient la charge en production. Des bases distribuées aux
+      lakehouses et vector DB, cette édition 2026 donne les clés pour
+      comprendre (et amadouer) nos chers alliés, les Data Engineers, tout en
+      livrant des systèmes scalables.
     en: >-
-      It has often helped me bridge the critical gap between building a model
-      in the lab and deploying it reliably in production, at scale. And to
-      better understand, and work with, my dear allies: data engineers.
+      Perfect for going from a promising local model to AI infrastructure that
+      holds up under production load. From distributed foundations to
+      lakehouses and vector DBs, this 2026 edition gives the keys to
+      understanding (and taming) our dear allies, the Data Engineers, while
+      shipping scalable systems.
 
 - titre: "AI Engineering: Building Applications with Foundation Models"
   auteurs: "Chip Huyen"
@@ -86,14 +93,14 @@
   depot: "https://github.com/gwils28/AI_Engineering__ByTheBook"
   pourquoi:
     fr: >-
-      Ce livre m'a été très utile pour y voir plus clair au moment du
-      basculement de paradigme, du machine learning traditionnel vers
-      l'ingénierie des modèles de fondation (où l'on adapte et orchestre des
-      modèles pré-entraînés). Alors que tout allait trop vite : un pas en
-      arrière, une prise de recul pour mieux sauter !
+      Ma boussole lors du grand virage du ML traditionnel vers l'ingénierie
+      des modèles de fondation. À l'heure où un framework sortait toutes les
+      12 heures, ce guide agnostique m'a offert la prise de recul (évaluation,
+      RAG, agents, fine-tuning, coûts) pour transformer des démos LLM en vrais
+      produits fiables.
     en: >-
-      This book was a great help in seeing clearly through the paradigm shift
-      from traditional machine learning to foundation model engineering
-      (where you adapt and orchestrate pre-trained models). When everything
-      was moving too fast: a step back, a moment of perspective, the better
-      to leap forward!
+      My compass through the big shift from traditional ML to foundation model
+      engineering. At a time when a new framework came out every 12 hours, this
+      framework-agnostic guide gave me the perspective (evaluation, RAG,
+      agents, fine-tuning, costs) to turn LLM demos into real, reliable
+      products.
