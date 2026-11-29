@@ -1,0 +1,73 @@
+{{/* By the book : la galerie des livres techniques de référence, lus de
+     data/livres.yaml (une carte par livre, dans l'ordre du fichier). Le
+     titre et l'intro viennent de content/livres/_index.md, l'accroche de son
+     paramètre « accroche ». Chaque livre est posé de trois quarts dans une
+     vitrine, la tranche des pages visible ; au survol il pivote un peu plus.
+     Sans couverture fournie, une couverture typographique est dessinée. */}}
+{{ define "main" }}
+  {{- $lang := .Language.Lang -}}
+  <header>
+    <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
+  </header>
+
+  <section class="jz-intro prose dark:prose-invert">
+    {{ .Content }}
+  </section>
+
+  {{- with .Params.accroche }}
+  <p class="jz-accroche bk-accroche">{{ . }}</p>
+  {{- end }}
+
+  {{- with hugo.Data.livres }}
+  {{- partial "jazz/etoiles-defs.html" $ }}
+  <ul class="bk-etagere">
+    {{- range $i, $l := . }}
+    {{- $titre := partial "cv-t.html" (dict "v" .titre "lang" $lang) }}
+    {{- $auteurs := .auteurs }}
+    {{- if reflect.IsSlice $auteurs }}{{ $auteurs = delimit $auteurs ", " }}{{ end }}
+    {{- /* Où mène un clic sur la carte : mon dépôt de travail s'il y en a un,
+           sinon le lien du livre. Le lien du titre couvre toute la carte. */}}
+    {{- $cible := .depot | default .lien }}
+    <li class="bk-livre{{ with .statut }} bk-livre--{{ . }}{{ end }}{{ if $cible }} bk-livre--lien{{ end }}{{ if .dore }} bk-livre--dore{{ end }}">
+      <div class="bk-vitrine">
+        <div class="bk-objet">
+          {{- with and .image (resources.Get (printf "img/livres/%s" .image)) }}
+            {{- /* 480 px de large au plus, sans jamais agrandir la source. */}}
+            {{- $c := . }}
+            {{- if gt .Width 480 }}{{ $c = .Resize "480x webp q82" }}{{ else }}{{ $c = .Process "webp q82" }}{{ end }}
+            <div class="bk-couverture">
+              <img src="{{ $c.RelPermalink }}" width="{{ $c.Width }}" height="{{ $c.Height }}" alt="{{ printf (i18n "livres.couverture") $titre }}" loading="lazy">
+            </div>
+          {{- else }}
+            <div class="bk-couverture bk-couverture--dessinee bk-teinte-{{ mod $i 4 }}" aria-hidden="true">
+              <span class="bk-couv-titre">{{ $titre }}</span>
+              <span class="bk-couv-filet"></span>
+              <span class="bk-couv-auteurs">{{ $auteurs }}</span>
+            </div>
+          {{- end }}
+          <span class="bk-tranche" aria-hidden="true"></span>
+          {{- if eq .statut "reference" }}<span class="bk-signet" aria-hidden="true"></span>{{ end }}
+        </div>
+      </div>
+      <div class="bk-texte">
+        {{- with .domaine }}<p class="bk-domaine">{{ partial "cv-t.html" (dict "v" . "lang" $lang) }}</p>{{ end }}
+        <p class="bk-titre" title="{{ $titre }}">
+          {{- with $cible }}<a class="bk-lien" href="{{ . }}" target="_blank" rel="noopener">{{ $titre }}</a>{{ else }}{{ $titre }}{{ end -}}
+        </p>
+        <p class="bk-auteurs" title="{{ $auteurs }}">{{ $auteurs }}</p>
+        {{- if or .annee .editeur }}
+        <p class="bk-edition">{{ with .editeur }}{{ partial "cv-t.html" (dict "v" . "lang" $lang) }}{{ end }}{{ if and .editeur .annee }} · {{ end }}{{ with .annee }}<span class="bk-annee">{{ . }}</span>{{ end }}</p>
+        {{- end }}
+        {{- with .note }}{{ partial "jazz/note.html" (dict "note" . "lang" $lang) }}{{ end }}
+        {{- /* Mon mot sur le livre, en citation comme les témoignages du Panthéon jazz. */}}
+        {{- with .pourquoi }}<blockquote class="bk-pourquoi">{{ partial "cv-t.html" (dict "v" . "lang" $lang) | markdownify }}</blockquote>{{ end }}
+        {{- if .depot }}<p class="bk-depot"><span class="bk-depot-icone">{{ partial "icon.html" "github" }}</span>{{ i18n "livres.depot" }}<span aria-hidden="true"> ↗</span></p>{{ end }}
+        {{- with .statut }}<p class="bk-statut bk-statut--{{ . }}">{{ i18n (printf "livres.statut.%s" .) }}</p>{{ end }}
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="jz-vide">{{ i18n "livres.vide" }}</p>
+  {{- end }}
+{{ end }}

@@ -44,6 +44,13 @@
   [main.params]
     groupe = "apropos"
 
+[[main]]
+  name = "By the book"
+  pageRef = "livres"
+  weight = 30
+  [main.params]
+    groupe = "tech"
+
 # -- Footer menu --
 
 [[footer]]
@@ -80,3 +87,8 @@
   name = "Use of AI"
   pageRef = "ia"
   weight = 35
+
+[[footer]]
+  name = "By the book"
+  pageRef = "livres"
+  weight = 22

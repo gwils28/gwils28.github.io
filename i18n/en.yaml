@@ -26,6 +26,12 @@ nav.groupe.apropos: "About"
 nav.groupe.tech: "Work"
 nav.groupe.loisirs: "On the side"
 
+livres.couverture: "Cover of “%s”"
+livres.statut.reference: "Reference"
+livres.statut.en-cours: "Currently reading"
+livres.vide: "The shelf is filling up soon."
+livres.depot: "My working repo"
+
 jazz.onglets: "Jazz notebook sections"
 jazz.onglet.albums: "Albums"
 jazz.onglet.pantheon: "Pantheon"

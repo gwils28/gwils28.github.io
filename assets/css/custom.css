@@ -1352,13 +1352,17 @@ span.menu-groupe { display: contents; }
    le jaune doré de la palette Mousse, au lieu du vert. */
 .jz-degrade-dore-haut { stop-color: rgb(var(--color-secondary-200)); }
 .jz-degrade-dore-bas  { stop-color: rgb(var(--color-secondary-500)); }
-.jz-disque--dore .jz-etoile-plein path {
+.jz-disque--dore .jz-etoile-plein path,
+.bk-livre--dore .jz-etoile-plein path {
   fill: url(#jz-etoile-degrade-dore);
   stroke: rgb(var(--color-secondary-700));
 }
-.dark .jz-disque--dore .jz-etoile-plein path { stroke: rgb(var(--color-secondary-400)); }
+.dark .jz-disque--dore .jz-etoile-plein path,
+.dark .bk-livre--dore .jz-etoile-plein path { stroke: rgb(var(--color-secondary-400)); }
 .jz-disque--dore .jz-etoile-plein,
-.jz-disque--dore:hover .jz-etoile-plein {
+.jz-disque--dore:hover .jz-etoile-plein,
+.bk-livre--dore .jz-etoile-plein,
+.bk-livre--dore:hover .jz-etoile-plein {
   filter: drop-shadow(0 0 4px rgba(var(--color-secondary-400), 0.7))
           drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
 }
@@ -1368,7 +1372,8 @@ span.menu-groupe { display: contents; }
 
 /* Au survol de la carte, les étoiles pleines scintillent l'une après
    l'autre (désactivé par prefers-reduced-motion, plus haut). */
-.jz-disque:hover .jz-etoile-plein {
+.jz-disque:hover .jz-etoile-plein,
+.bk-livre:hover .jz-etoile-plein {
   transform: scale(1.15);
   filter: drop-shadow(0 0 6px rgba(var(--color-primary-400), 0.85))
           drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
@@ -2196,4 +2201,318 @@ span.menu-groupe { display: contents; }
 @keyframes cv-bascule-entree {
   from { opacity: 0; transform: translateY(0.75rem); }
   to { opacity: 1; transform: none; }
+}
+
+/* --- By the book : étagère de livres techniques -------------------------
+   layouts/livres/list.html. Reprend l'en-tête du carnet jazz (.jz-intro,
+   .jz-accroche) et la carte en verre dépoli des albums. Chaque livre est un
+   petit objet 3D : la couverture, et la tranche des pages pliée à 90° sur
+   son bord droit. Posé de trois quarts, il pivote davantage au survol pour
+   montrer son épaisseur. Un livre « reference » porte un signet ambre. */
+.bk-accroche { margin-top: 0.25rem; }
+
+.bk-etagere {
+  display: grid;
+  gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bk-livre {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid rgba(var(--color-neutral-300), 0.8);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(24px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.dark .bk-livre {
+  border-color: rgba(var(--color-neutral-600), 0.8);
+  background: rgba(var(--color-neutral-900), 0.5);
+}
+/* Comme le Panthéon jazz : une carte par ligne, vitrine et texte côte à
+   côte sur desktop, alternés d'un livre à l'autre. */
+@media (min-width: 768px) {
+  /* Toutes les cartes à la hauteur de la plus haute (le texte y est centré). */
+  .bk-etagere { grid-auto-rows: 1fr; }
+  .bk-livre { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .bk-livre:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .bk-livre:nth-child(even) .bk-vitrine { order: 2; }
+}
+.bk-livre:hover {
+  z-index: 2;
+  transform: translateY(-3px);
+  box-shadow: 0 18px 32px -18px rgba(0, 0, 0, 0.5);
+}
+
+/* Vitrine : même lumière que celle des albums, avec une planche d'étagère
+   en bas sur laquelle le livre est posé. */
+.bk-vitrine {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  perspective: 900px;
+  background:
+    linear-gradient(180deg, transparent 90%, rgba(var(--color-neutral-400), 0.35) 90% 91%, rgba(var(--color-neutral-300), 0.45) 91%),
+    radial-gradient(120% 70% at 40% 0%, rgba(255, 255, 255, 0.75), transparent 70%),
+    linear-gradient(180deg, rgb(var(--color-neutral-100)), rgb(var(--color-neutral-200)));
+}
+.dark .bk-vitrine {
+  background:
+    linear-gradient(180deg, transparent 90%, rgba(0, 0, 0, 0.35) 90% 91%, rgba(var(--color-neutral-700), 0.5) 91%),
+    radial-gradient(120% 70% at 40% 0%, rgba(var(--color-primary-400), 0.12), transparent 70%),
+    linear-gradient(180deg, rgb(var(--color-neutral-800)), rgb(var(--color-neutral-900)));
+}
+
+@media (min-width: 768px) {
+  .bk-vitrine { aspect-ratio: auto; min-height: 22rem; }
+}
+/* Le livre est dimensionné sur la hauteur de la vitrine et centré, posé
+   sur la planche (à 90 % de la hauteur). */
+.bk-objet {
+  --bk-ep: 1.3rem; /* épaisseur du livre */
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  height: 80%;
+  aspect-ratio: 25 / 33; /* format O'Reilly, ~3:4 */
+  transform-style: preserve-3d;
+  transform: translateX(-50%) rotateY(-24deg);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bk-livre:hover .bk-objet { transform: translateX(-56%) rotateY(-40deg); }
+@media (prefers-reduced-motion: reduce) {
+  .bk-objet, .bk-livre { transition: none; }
+}
+
+.bk-couverture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1px 3px 3px 1px;
+  background: rgb(var(--color-neutral-300));
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.15),
+    -8px 10px 18px -8px rgba(0, 0, 0, 0.55);
+}
+.bk-couverture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Charnière de la reliure, à gauche, et reflet satiné. */
+.bk-couverture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0, rgba(255, 255, 255, 0.18) 3%, rgba(0, 0, 0, 0.12) 5.5%, transparent 9%),
+    linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.12) 55%, transparent 70%);
+}
+
+/* La tranche des pages : pliée à 90° sur le bord droit, vers l'arrière. */
+.bk-tranche {
+  position: absolute;
+  top: 1.5%;
+  bottom: 1.5%;
+  left: calc(100% - 1px);
+  width: var(--bk-ep);
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  background:
+    repeating-linear-gradient(90deg, #f3efe4 0 1px, #d9d2bf 1px 2px),
+    #ece6d6;
+  box-shadow: inset 4px 0 6px -3px rgba(0, 0, 0, 0.35);
+}
+
+/* Signet des livres de référence : un ruban ambre glissé entre les pages,
+   qui ne dépasse que par le bas (il ne masque pas la couverture). */
+.bk-signet {
+  position: absolute;
+  top: 88%;
+  right: 9%;
+  width: 0.55rem;
+  height: calc(12% + 0.9rem);
+  background: linear-gradient(90deg, rgb(var(--color-secondary-500)), rgb(var(--color-secondary-400)) 50%, rgb(var(--color-secondary-600)));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.35rem), 0 100%);
+  transform: translateZ(1px);
+  box-shadow: 1px 0 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Couverture dessinée, quand le livre n'a pas d'image : quatre teintes
+   accordées au schéma (mousse, ambre, terre cuite, lichen), en alternance. */
+.bk-couverture--dessinee {
+  display: flex;
+  flex-direction: column;
+  padding: 12% 11% 11% 15%;
+  color: #f7f3e8;
+  background: var(--bk-teinte);
+  background-image:
+    radial-gradient(120% 80% at 30% 10%, rgba(255, 255, 255, 0.14), transparent 60%),
+    linear-gradient(var(--bk-teinte), var(--bk-teinte));
+}
+.bk-teinte-0 { --bk-teinte: rgb(var(--color-primary-800)); }
+.bk-teinte-1 { --bk-teinte: rgb(var(--color-secondary-700)); }
+.bk-teinte-2 { --bk-teinte: rgb(148, 58, 32); }
+.bk-teinte-3 { --bk-teinte: rgb(66, 88, 82); }
+.bk-couv-titre {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.75rem, 1.2vw, 0.95rem);
+  flex-shrink: 0;
+  font-weight: 700;
+  line-height: 1.2;
+  hyphens: auto;
+}
+.bk-couv-filet {
+  width: 2rem;
+  height: 2px;
+  margin: 0.6rem 0;
+  background: currentColor;
+  opacity: 0.6;
+}
+.bk-couv-auteurs {
+  margin-top: auto;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* Texte de la carte, façon cartel du Panthéon : domaine, grand titre,
+   auteurs, édition, puis le mot personnel en citation et le dépôt. */
+.bk-texte {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 1.75rem 1.5rem 1.6rem;
+}
+@media (min-width: 768px) {
+  .bk-texte { padding: 2.5rem 2.5rem 2.25rem; }
+}
+.bk-texte p { margin: 0; }
+.bk-domaine {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(var(--color-primary-700));
+}
+.dark .bk-domaine { color: rgb(var(--color-primary-400)); }
+.bk-titre {
+  margin-top: 0.35rem !important;
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: rgb(var(--color-neutral-900));
+}
+.dark .bk-titre { color: rgb(var(--color-neutral-100)); }
+.bk-titre a { color: inherit; text-decoration: none; }
+/* Carte cliquable : le lien du titre s'étend à toute la carte, livre compris.
+   Au clic, le livre s'enfonce un instant avant d'ouvrir le lien. */
+.bk-lien::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 0.5rem;
+}
+.bk-lien:focus-visible { outline: none; }
+.bk-livre:has(.bk-lien:focus-visible) {
+  outline: 2px solid rgb(var(--color-primary-600));
+  outline-offset: 2px;
+}
+.bk-livre--lien:active .bk-objet {
+  transform: translateX(-56%) rotateY(-40deg) scale(0.95);
+  transition-duration: 0.12s;
+}
+.bk-depot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1.5rem !important;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgb(var(--color-primary-700));
+}
+.dark .bk-depot { color: rgb(var(--color-primary-400)); }
+.bk-depot + .bk-statut { margin-top: 0.5rem !important; }
+.bk-depot-icone { display: inline-flex; width: 0.95rem; height: 0.95rem; }
+.bk-depot-icone svg { width: 100%; height: 100%; }
+.bk-livre--lien:hover .bk-depot { text-decoration: underline; text-underline-offset: 3px; }
+.bk-titre a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.bk-auteurs {
+  margin-top: 0.6rem !important;
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgb(var(--color-neutral-700));
+}
+.dark .bk-auteurs { color: rgb(var(--color-neutral-300)); }
+.bk-edition {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: rgb(var(--color-neutral-500));
+}
+.bk-annee { font-family: var(--font-mono); }
+/* Note en étoiles : celles des albums jazz (partials/jazz/note.html). */
+.bk-texte .jz-note { margin-top: 0.9rem; font-size: 1.4rem; }
+/* Mot personnel : la citation du Panthéon jazz, en format carte (filet
+   vert à gauche, grand guillemet ouvrant). */
+.bk-pourquoi {
+  position: relative;
+  margin: 2rem 0 0.2rem;
+  padding: 0.2rem 0 0 1.25rem;
+  border-inline-start: 2px solid rgb(var(--color-primary-500));
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgb(var(--color-neutral-700));
+}
+.dark .bk-pourquoi { color: rgb(var(--color-neutral-300)); }
+.bk-pourquoi::before {
+  content: "\201C";
+  position: absolute;
+  top: -1.6rem;
+  left: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: rgb(var(--color-primary-500));
+}
+.bk-pourquoi p { margin: 0; }
+.bk-pourquoi p + p { margin-top: 0.6rem; }
+.bk-statut {
+  align-self: flex-start;
+  margin-top: 1rem !important;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.bk-statut--reference {
+  color: rgb(var(--color-secondary-800));
+  background: rgba(var(--color-secondary-400), 0.3);
+}
+.dark .bk-statut--reference {
+  color: rgb(var(--color-secondary-300));
+  background: rgba(var(--color-secondary-500), 0.2);
+}
+.bk-statut--en-cours {
+  color: rgb(var(--color-primary-800));
+  background: rgba(var(--color-primary-400), 0.25);
+}
+.dark .bk-statut--en-cours {
+  color: rgb(var(--color-primary-300));
+  background: rgba(var(--color-primary-500), 0.2);
 }
