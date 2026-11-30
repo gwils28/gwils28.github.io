@@ -49,17 +49,14 @@
   depot: "https://github.com/gwils28/Hands_On_ML__ByTheBook"
   pourquoi:
     fr: >-
-      Mon point d'ancrage depuis la 1ʳᵉ édition en 2017 : la référence la plus
-      influente et pragmatique du domaine. De la régression logistique sous
-      Scikit-Learn aux architectures profondes avec PyTorch, il transforme des
-      concepts complexes en code limpide, et m'a sauvé la mise plus d'une fois
-      en mission.
+      Mon point d'ancrage depuis la 1ʳᵉ édition en 2017. C'est pour moi la
+      référence la plus pragmatique du domaine, il transforme des concepts
+      complexes en code limpide et m'a été d'un grand support toute la
+      carrière.
     en: >-
-      My anchor since the first edition in 2017: the most influential and
-      pragmatic reference in the field. From logistic regression in
-      Scikit-Learn to deep architectures in PyTorch, it turns complex concepts
-      into crystal-clear code, and has saved the day for me more than once on
-      client projects.
+      My anchor since the first edition in 2017. To me it is the most
+      pragmatic reference in the field: it turns complex concepts into
+      crystal-clear code and has been a great support throughout my career.
 
 - titre: "The Elements of Statistical Learning"
   auteurs: ["Trevor Hastie", "Robert Tibshirani", "Jerome Friedman"]
