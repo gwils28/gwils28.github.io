@@ -128,3 +128,25 @@
       framework-agnostic guide gave me the perspective (evaluation, RAG,
       agents, fine-tuning, costs) to turn LLM demos into real, reliable
       products.
+
+- titre: "Causal Inference in Python: Applying Causal Inference in the Tech Industry"
+  auteurs: "Matheus Facure"
+  annee: 2023
+  editeur: "O'Reilly"
+  domaine: { fr: "Inférence causale", en: "Causal inference" }
+  note: 4.5
+  image: "facure-causal-inference-python.jpg"
+  depot: "https://github.com/gwils28/Causal_Inference_in_Python__ByTheBook/tree/main"
+  pourquoi:
+    fr: >-
+      La référence idéale pour sortir du piège classique « corrélation vaut
+      causalité ». Ancré dans la pratique tech et le code Python (uplift
+      modeling, pricing, biais de sélection), il donne les armes pour évaluer
+      l'impact réel d'une action quand un A/B test est impossible et éviter de
+      beaux mirages statistiques.
+    en: >-
+      The ideal reference for escaping the classic "correlation implies
+      causation" trap. Grounded in tech practice and Python code (uplift
+      modeling, pricing, selection bias), it gives you the tools to measure
+      the real impact of an action when an A/B test is impossible, and to
+      avoid beautiful statistical mirages.
