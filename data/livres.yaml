@@ -69,17 +69,17 @@
   depot: "https://github.com/gwils28/Elements_of_Statistical_Learning__ByTheBook"
   pourquoi:
     fr: >-
-      La fameuse bible théorique du domaine : moins « plug-and-play » qu'un
-      Hands-On, mais le test d'humilité mathématique ultime (biais-variance,
-      boosting, noyaux). Même si la pratique actuelle demande moins de théorie
-      pure, ce rite de passage au café serré laisse quelques cheveux en route
-      mais fait de vous un meilleur data scientist.
+      La fameuse bible théorique du domaine, moins « plug-and-play » qu'un
+      Hands-On, c'est un sacré test d'humilité mathématique. Bien que la
+      pratique actuelle exige moins de théorie pure, ce rite de passage au café
+      serré laisse quelques cheveux en route mais on en ressort meilleur
+      praticien.
     en: >-
-      The famous theoretical bible of the field: less "plug-and-play" than a
-      Hands-On, but the ultimate test of mathematical humility (bias-variance,
-      boosting, kernels). Even if today's practice calls for less pure theory,
-      this strong-coffee rite of passage costs you a few hairs along the way
-      but makes you a better data scientist.
+      The famous theoretical bible of the field, less "plug-and-play" than a
+      Hands-On, it is quite a test of mathematical humility. Although today's
+      practice calls for less pure theory, this strong-coffee rite of passage
+      costs you a few hairs along the way, but you come out of it a better
+      practitioner.
 
 - titre: "Designing Data-Intensive Applications"
   auteurs: ["Martin Kleppmann", "Chris Riccomini"]
