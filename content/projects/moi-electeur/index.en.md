@@ -4,7 +4,7 @@ date: 2026-11-28
 draft: false
 nature: "produit"
 description: "A web app that answers natural-language questions from the candidates' official manifestos only: a RAG finds, candidate by candidate, the passages that address the question, and Claude writes an answer where every sentence is backed by a quote checked word for word. An election compass also computes, in the browser, how close your answers are to each manifesto. Evaluated as a backtest on the 2022 French presidential election."
-summary: "Ask a question in French, read what each official manifesto proposes, with a verified quote behind it: hybrid search (meaning and exact words) candidate by candidate over 794 excerpts, Claude answers where 99.4% of quotes are found word for word, names hidden from the model. Alongside, a compass of 30 statements with a proximity score that accounts for what manifestos leave out. All evaluated on the 2022 presidential election, with no account and no tracking."
+summary: "Ask a question in French, read what each official manifesto proposes, with a verified quote behind it: hybrid search (meaning and exact words) candidate by candidate over 794 excerpts, Claude answers where 99.4% of quotes are found word for word, names hidden from the model. Alongside, a compass of 30 statements with a proximity score that accounts for what manifestos leave out. Runs for now on the 2022 presidential election, with no account and no tracking; updated for 2027 as soon as the official manifestos are published."
 tags: ["python", "fastapi", "postgresql", "pgvector", "rag", "llm", "typescript", "nextjs", "claude code"]
 featureImage: "carte-en.png"
 showTableOfContents: true
@@ -16,6 +16,13 @@ ask your question in plain French, and the answer reports, candidate by candidat
 documents say, with the exact quote behind every sentence. A compass also places your answers
 relative to each manifesto.
 {{< /lead >}}
+
+{{< alert icon="bell" >}}
+**For now, the app runs on the 2022 French presidential election.** This known ground made it
+possible to build the key features and to have a reliable evaluation baseline. As soon as the
+official manifestos for the 2027 presidential election are available, the app will be updated for
+that election.
+{{< /alert >}}
 
 {{< fiche-projet
     statut="In development · evaluated on the 2022 presidential election, ready for 2027"
@@ -34,9 +41,7 @@ relative to each manifesto.
 
 {{< alert icon="circle-info" >}}
 **Work in progress.** This page describes the repository as of 28 November 2026, eleven days
-after the first commit (30 merged pull requests). The engine, the search and the chat are
-evaluated on the 2022 presidential election; the 2027 manifestos will be added as they are
-published.
+after the first commit (30 merged pull requests).
 {{< /alert >}}
 
 {{< alert icon="image" >}}
@@ -73,41 +78,41 @@ I wanted a tool that:
 
 {{< timeline >}}
 
-{{< timelineItem icon="check" header="Specification and foundations" badge="17 November" subheader="An interview, a specification, a seven-milestone plan" >}}
+{{< timelineItem icon="check" header="Specification and foundations" subheader="An interview, a specification, a seven-milestone plan" >}}
 Specification written from an interview (architecture, data model, formulas, neutrality
 safeguards), then a pnpm and uv monorepo, JSON schemas as the single source of types, fictional
 demo data, continuous integration.
 {{< /timelineItem >}}
 
-{{< timelineItem icon="check" header="The engine and the compass" badge="17 November" subheader="Written test-first, with no network access at all" >}}
+{{< timelineItem icon="check" header="The engine and the compass" subheader="Written test-first, with no network access at all" >}}
 Proximity, projections on two axes and by principal component analysis, questionnaire, political
 map, blind mode, "What if" simulator, a share link that encodes the answers after the `#` of the
 address.
 {{< /timelineItem >}}
 
-{{< timelineItem icon="check" header="2022 corpus and search" badge="19 November" subheader="24 archived documents, 794 excerpts" >}}
+{{< timelineItem icon="check" header="2022 corpus and search" subheader="24 archived documents, 794 excerpts" >}}
 Download of the archived manifestos and official election statements (with their sha256
 fingerprint), page-by-page extraction, chunking, indexing with two embedding models, a hybrid
 search service per candidate.
 {{< /timelineItem >}}
 
-{{< timelineItem icon="check" header="The chat and the positions" badge="27 November" subheader="Quoted answers, positions proposed by a model" >}}
+{{< timelineItem icon="check" header="The chat and the positions" subheader="Quoted answers, positions proposed by a model" >}}
 Streaming chat with verified quotes, a spending cap and an in-memory cache; extraction of 360
 positions and 343 measures by Claude Sonnet, side-by-side comparison and costing radar.
 {{< /timelineItem >}}
 
-{{< timelineItem icon="check" header="2022 backtest" badge="27 November" subheader="60 annotated questions, two models, a judge" >}}
+{{< timelineItem icon="check" header="2022 backtest" subheader="60 annotated questions, two models, a judge" >}}
 Search recall, quote faithfulness, false silences, effect of presentation order, synthetic
 profiles, comparison with an expert survey; a reproducible report and eleven decisions drawn from
 it.
 {{< /timelineItem >}}
 
-{{< timelineItem icon="check" header="Accessibility and production" badge="27 November" subheader="RGAA, public methodology, deployment prepared" >}}
+{{< timelineItem icon="check" header="Accessibility and production" subheader="RGAA, public methodology, deployment prepared" >}}
 Keyboard navigation, reflow at 320 px, axe audit in continuous integration, methodology and
 accessibility pages, a production Docker Compose behind Caddy, a strict content security policy.
 {{< /timelineItem >}}
 
-{{< timelineItem icon="check" header="Adjusted score, cross-examination as home page" badge="28 November" subheader="Silences counted, the map centred on the user" >}}
+{{< timelineItem icon="check" header="Adjusted score, cross-examination as home page" subheader="Silences counted, the map centred on the user" >}}
 The cross-examination becomes the home page; the proximity score accounts for what manifestos
 leave out; candidates lose any colour or shape; a new proximity map.
 {{< /timelineItem >}}

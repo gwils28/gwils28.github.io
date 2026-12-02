@@ -4,7 +4,7 @@ date: 2026-11-28
 draft: false
 nature: "produit"
 description: "Une application web qui répond en langage naturel à partir des seuls programmes officiels des candidats : un RAG cherche, candidat par candidat, les passages qui traitent la question, et Claude rédige une réponse dont chaque phrase est appuyée par une citation vérifiée mot pour mot. Une boussole électorale calcule en plus, dans le navigateur, la proximité de vos réponses avec chaque programme. Évaluée en backtest sur la présidentielle 2022."
-summary: "Posez une question en français, lisez ce que chaque programme officiel propose, citation vérifiée à l'appui : recherche hybride (sens et mots exacts) candidat par candidat sur 794 extraits, réponses de Claude dont 99,4 % des citations sont retrouvées mot pour mot, noms masqués au modèle. En complément, une boussole de 30 affirmations avec un score de proximité qui tient compte des silences des programmes. Le tout évalué sur la présidentielle 2022, sans compte ni suivi."
+summary: "Posez une question en français, lisez ce que chaque programme officiel propose, citation vérifiée à l'appui : recherche hybride (sens et mots exacts) candidat par candidat sur 794 extraits, réponses de Claude dont 99,4 % des citations sont retrouvées mot pour mot, noms masqués au modèle. En complément, une boussole de 30 affirmations avec un score de proximité qui tient compte des silences des programmes. Fonctionne pour l'instant sur la présidentielle 2022, sans compte ni suivi ; mise à jour pour 2027 dès la publication des programmes officiels."
 tags: ["python", "fastapi", "postgresql", "pgvector", "rag", "llm", "typescript", "nextjs", "claude code"]
 featureImage: "carte.png"
 showTableOfContents: true
@@ -16,6 +16,13 @@ d'autre : on pose sa question en français, et la réponse rapporte, candidat pa
 disent leurs documents, avec la citation exacte derrière chaque phrase. Une boussole situe en plus
 vos réponses par rapport à chaque programme.
 {{< /lead >}}
+
+{{< alert icon="bell" >}}
+**Pour l'instant, l'application fonctionne sur l'élection présidentielle française de 2022.** Ce
+terrain connu a permis de développer les fonctionnalités clés et de disposer d'une base
+d'évaluation fiable. Dès que les programmes officiels de l'élection présidentielle 2027 seront
+disponibles, l'application sera mise à jour pour cette élection.
+{{< /alert >}}
 
 {{< fiche-projet
     statut="En développement · évalué sur la présidentielle 2022, prêt pour 2027"
@@ -34,8 +41,7 @@ vos réponses par rapport à chaque programme.
 
 {{< alert icon="circle-info" >}}
 **Projet en cours.** Cette fiche décrit l'état du dépôt au 28 novembre 2026, onze jours après le
-premier commit (30 pull requests fusionnées). Le moteur, la recherche et le chat sont évalués sur
-la présidentielle 2022 ; les programmes de 2027 seront branchés au fil de leur publication.
+premier commit (30 pull requests fusionnées).
 {{< /alert >}}
 
 {{< alert icon="image" >}}
@@ -72,42 +78,42 @@ Je voulais un outil qui :
 
 {{< timeline >}}
 
-{{< timelineItem icon="check" header="Spécification et socle" badge="17 novembre" subheader="Une interview, une spécification, un plan en sept jalons" >}}
+{{< timelineItem icon="check" header="Spécification et socle" subheader="Une interview, une spécification, un plan en sept jalons" >}}
 Spécification écrite à partir d'une interview (architecture, modèle de données, formules,
 garde-fous de neutralité), puis monorepo pnpm et uv, schémas JSON comme source unique des types,
 données de démonstration fictives, intégration continue.
 {{< /timelineItem >}}
 
-{{< timelineItem icon="check" header="Le moteur et la boussole" badge="17 novembre" subheader="Écrit test d'abord, sans aucun accès réseau" >}}
+{{< timelineItem icon="check" header="Le moteur et la boussole" subheader="Écrit test d'abord, sans aucun accès réseau" >}}
 Proximité, projections sur deux axes et par analyse en composantes principales, questionnaire,
 échiquier, mode aveugle, simulateur « Et si », lien de partage qui encode les réponses après le
 `#` de l'adresse.
 {{< /timelineItem >}}
 
-{{< timelineItem icon="check" header="Corpus 2022 et recherche" badge="19 novembre" subheader="24 documents archivés, 794 extraits" >}}
+{{< timelineItem icon="check" header="Corpus 2022 et recherche" subheader="24 documents archivés, 794 extraits" >}}
 Téléchargement des programmes et professions de foi archivés (avec leur empreinte sha256),
 extraction page par page, découpage, indexation avec deux modèles d'embedding, service de
 recherche hybride par candidat.
 {{< /timelineItem >}}
 
-{{< timelineItem icon="check" header="Le chat et les positions" badge="27 novembre" subheader="Réponses citées, positions proposées par un modèle" >}}
+{{< timelineItem icon="check" header="Le chat et les positions" subheader="Réponses citées, positions proposées par un modèle" >}}
 Chat en streaming avec citations vérifiées, plafond de dépense et cache en mémoire ; extraction
 des 360 positions et 343 mesures par Claude Sonnet, comparateur et radar des chiffrages.
 {{< /timelineItem >}}
 
-{{< timelineItem icon="check" header="Backtest 2022" badge="27 novembre" subheader="60 questions annotées, deux modèles, un juge" >}}
+{{< timelineItem icon="check" header="Backtest 2022" subheader="60 questions annotées, deux modèles, un juge" >}}
 Rappel de la recherche, fidélité des citations, faux silences, effet de l'ordre de présentation,
 profils synthétiques, comparaison avec un panel d'experts ; un rapport reproductible et onze
 décisions qui en découlent.
 {{< /timelineItem >}}
 
-{{< timelineItem icon="check" header="Accessibilité et production" badge="27 novembre" subheader="RGAA, méthodologie publique, déploiement préparé" >}}
+{{< timelineItem icon="check" header="Accessibilité et production" subheader="RGAA, méthodologie publique, déploiement préparé" >}}
 Navigation clavier, lecture à 320 px, audit axe en intégration continue, pages méthodologie et
 accessibilité, Docker Compose de production derrière Caddy, politique de sécurité du contenu
 stricte.
 {{< /timelineItem >}}
 
-{{< timelineItem icon="check" header="Score ajusté et interrogatoire en accueil" badge="28 novembre" subheader="Les silences comptés, la carte centrée sur l'utilisateur" >}}
+{{< timelineItem icon="check" header="Score ajusté et interrogatoire en accueil" subheader="Les silences comptés, la carte centrée sur l'utilisateur" >}}
 L'interrogatoire devient la page d'accueil ; le score de proximité tient compte des silences des
 programmes ; les candidats perdent toute couleur et toute forme ; nouvelle carte de proximité.
 {{< /timelineItem >}}
