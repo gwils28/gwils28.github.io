@@ -167,7 +167,6 @@
   artiste: "Nina Simone"
   annee: 1959
   note: 5
-  dore: true
   image: "nina-simone-little-girl-blue.jpg"
 
 - titre: "Samba Tzigane"
@@ -210,7 +209,6 @@
   artiste: "NHØP & Sam Jones"
   annee: 1976
   note: 5
-  dore: true
   image: "nhop-sam-jones-double-bass.jpg"
 
 - titre: "Mingus Ah Um"
