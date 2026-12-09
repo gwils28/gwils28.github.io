@@ -1783,6 +1783,9 @@ span.menu-groupe { display: contents; }
   border-color: rgb(var(--color-primary-400));
 }
 .jz-filtre-nb { font-family: var(--font-mono); font-size: 0.7rem; opacity: 0.75; }
+/* Tri des albums (assets/js/jazz-tri.js) : mêmes pastilles, la flèche dit
+   le sens du tri actif. */
+.jz-tri-sens:empty { display: none; }
 .jz-papier[hidden] { display: none; }
 
 .jz-tableau {

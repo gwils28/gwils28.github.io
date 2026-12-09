@@ -47,6 +47,11 @@ jazz.genre.partition: "Score"
 jazz.genre.audio: "Recording"
 jazz.filtre: "Filter notes by type"
 jazz.filtre.toutes: "All"
+jazz.tri: "Sort albums"
+jazz.tri.aleatoire: "Shuffle"
+jazz.tri.titre: "Title"
+jazz.tri.annee: "Year"
+jazz.tri.note: "Rating"
 
 # AI transparency note ({{< note-ia >}}), shared by every post and project.
 transparence.couverture.posts: "the post"
