@@ -163,11 +163,12 @@
   note: 5
   image: "cannonball-adderley-somethin-else.jpg"
 
-- titre: "Pastel Blues"
+- titre: "Little Girl Blue"
   artiste: "Nina Simone"
-  annee: 1965
-  note: 4.5
-  image: "nina-simone-pastel-blues.jpg"
+  annee: 1959
+  note: 5
+  dore: true
+  image: "nina-simone-little-girl-blue.jpg"
 
 - titre: "Samba Tzigane"
   artiste: "Dusko Goykovich"
