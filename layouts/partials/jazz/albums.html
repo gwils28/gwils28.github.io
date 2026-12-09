@@ -3,14 +3,14 @@
    dépasser son vinyle (macaron = la pochette en miniature) ; au survol, le
    disque coulisse hors de la pochette et tourne à 33 ⅓ tours. Puis titre,
    artiste et année, note en étoiles.
-   Au-dessus, une barre de tri (assets/js/jazz-tri.js) : par défaut les
-   disques sont mélangés à chaque ouverture ; on peut les ranger par titre,
-   année ou note. Sans JavaScript, la barre reste cachée et l'ordre est
+   Au-dessus, une barre de tri (assets/js/jazz-tri.js) : les disques sont
+   mélangés à chaque ouverture, et les boutons les rangent par titre, année
+   ou note. Sans JavaScript, la barre reste cachée et l'ordre est
    celui du fichier. */ -}}
 {{- $lang := .Language.Lang -}}
 {{- partial "jazz/etoiles-defs.html" . -}}
 <div class="jz-filtres jz-tris" role="group" aria-label="{{ i18n "jazz.tri" }}" hidden>
-  {{- range slice "aleatoire" "titre" "annee" "note" }}
+  {{- range slice "titre" "annee" "note" }}
   <button type="button" class="jz-filtre" data-tri="{{ . }}" aria-pressed="false">{{ i18n (printf "jazz.tri.%s" .) }}<span class="jz-tri-sens" aria-hidden="true"></span></button>
   {{- end }}
 </div>

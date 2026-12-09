@@ -1,10 +1,10 @@
-// Tri de l'onglet Albums (layouts/partials/jazz/albums.html). Par défaut,
-// les disques sont mélangés à chaque ouverture de la page. Les boutons les
-// rangent par titre (A-Z), année (du plus ancien) ou note (la meilleure
-// d'abord, dorée avant verte) ; un second clic inverse le sens, et un clic
-// sur « Aléatoire » remélange. Le tri choisi est reporté dans l'adresse
-// (?tri=note, ?tri=note-inverse) pour qu'un lien trié se partage. Sans
-// JavaScript, la barre reste cachée et l'ordre est celui du fichier.
+// Tri de l'onglet Albums (layouts/partials/jazz/albums.html). Sans tri
+// demandé, les disques sont mélangés à chaque ouverture de la page. Les
+// boutons les rangent par titre (A-Z), année (du plus ancien) ou note (la
+// meilleure d'abord, dorée avant verte) ; un second clic inverse le sens.
+// Le tri choisi est reporté dans l'adresse (?tri=note, ?tri=note-inverse)
+// pour qu'un lien trié se partage. Sans JavaScript, la barre reste cachée
+// et l'ordre est celui du fichier.
 (() => {
   const barre = document.querySelector(".jz-tris");
   const liste = document.querySelector(".jz-disques");
@@ -37,11 +37,11 @@
     return t;
   };
 
-  let actuel = { tri: "aleatoire", inverse: false };
+  let actuel = { tri: "", inverse: false };
 
   const appliquer = (tri, inverse) => {
-    if (!(tri in criteres)) { tri = "aleatoire"; inverse = false; }
-    const ordre = tri === "aleatoire"
+    if (!(tri in criteres)) { tri = ""; inverse = false; }
+    const ordre = !tri
       ? melanger([...disques])
       : [...disques].sort((a, b) => criteres[tri](a, b, inverse ? -1 : 1));
     liste.append(...ordre);
@@ -49,18 +49,18 @@
       const actif = b.dataset.tri === tri;
       b.setAttribute("aria-pressed", String(actif));
       b.querySelector(".jz-tri-sens").textContent =
-        actif && tri !== "aleatoire" ? (inverse ? "↑" : "↓") : "";
+        actif ? (inverse ? "↑" : "↓") : "";
     });
     actuel = { tri, inverse };
     const url = new URL(location.href);
-    if (tri === "aleatoire") url.searchParams.delete("tri");
+    if (!tri) url.searchParams.delete("tri");
     else url.searchParams.set("tri", inverse ? `${tri}-inverse` : tri);
     history.replaceState(null, "", url);
   };
 
   boutons.forEach((b) => b.addEventListener("click", () => {
     const tri = b.dataset.tri;
-    appliquer(tri, tri === actuel.tri && tri !== "aleatoire" ? !actuel.inverse : false);
+    appliquer(tri, tri === actuel.tri ? !actuel.inverse : false);
   }));
 
   const demande = new URLSearchParams(location.search).get("tri") || "";
