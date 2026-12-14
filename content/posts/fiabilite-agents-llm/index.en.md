@@ -1,6 +1,6 @@
 ---
 title: "LLM agent reliability: testing an assistant before and after it goes into production"
-date: 2026-12-01
+date: 2026-12-12
 draft: false
 description: "Eight weeks of hands-on research into evaluating LLM agents: a golden set with traps, a binary and auditable LLM judge, a deterministic guardrail, a release gate that fails like a unit test, then production monitoring without ground truth. What each piece measures, and what it does not prove."
 summary: "An agent that passes a demo is not a reliable agent. What I observed while building the layer that checks a documentation assistant: a set of cases with traps, an LLM judge that is itself evaluated, a threshold wired into CI, and production signals that need no labels."

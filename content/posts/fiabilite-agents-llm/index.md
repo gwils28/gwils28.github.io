@@ -1,6 +1,6 @@
 ---
 title: "Fiabilité des agents LLM : tester un assistant avant et après sa mise en production"
-date: 2026-12-01
+date: 2026-12-12
 draft: false
 description: "Huit semaines de veille active sur l'évaluation des agents LLM : un golden set avec des pièges, un juge LLM binaire et auditable, un garde-fou déterministe, un gate de release qui échoue comme un test unitaire, puis une surveillance de production sans vérité terrain. Ce que mesure chaque brique, et ce qu'elle ne prouve pas."
 summary: "Un agent qui réussit une démo n'est pas un agent fiable. Ce que j'ai observé en construisant la couche qui vérifie un assistant documentaire : un jeu de cas avec des pièges, un juge LLM que l'on évalue lui-même, un seuil branché sur la CI, et des signaux de production qui ne demandent aucun label."

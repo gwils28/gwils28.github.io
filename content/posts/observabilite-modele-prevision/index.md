@@ -1,6 +1,6 @@
 ---
 title: "MLOps : surveiller un modèle de prévision en production, étude de cas sur la demande de taxis à New York"
-date: 2026-11-24
+date: 2026-12-01
 draft: false
 description: "Deux mois de veille active sur l'observabilité d'un modèle de prévision : un forecaster de demande de taxis par zone et par heure, figé puis observé à travers le COVID, la taxe de congestion de 2025 et 240 dérives injectées. Ce qu'on peut mesurer sans attendre les données réelles, où cette mesure se trompe, et comment en faire une astreinte qui ne sonne pas pour rien."
 summary: "Comment savoir qu'un modèle de prévision se dégrade quand la vérité terrain n'arrive que deux mois plus tard ? Ce que j'ai observé en figeant un forecaster de demande de taxis new-yorkais, puis en le regardant vieillir à travers deux chocs réels et des centaines de dérives construites, avec un protocole fixé avant les résultats."

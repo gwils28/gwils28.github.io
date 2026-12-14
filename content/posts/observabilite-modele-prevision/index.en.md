@@ -1,6 +1,6 @@
 ---
 title: "MLOps: monitoring a forecasting model in production, a case study on New York taxi demand"
-date: 2026-11-24
+date: 2026-12-01
 draft: false
 description: "Two months of hands-on research into the observability of a forecasting model: a taxi demand forecaster by zone and by hour, frozen and then watched through COVID, the 2025 congestion charge and 240 injected drifts. What can be measured before the real data arrives, where that measurement goes wrong, and how to turn it into an on-call rota that does not ring for nothing."
 summary: "How do you know a forecasting model is degrading when the ground truth only arrives two months later? What I observed by freezing a New York taxi demand forecaster, then watching it age through two real shocks and hundreds of constructed drifts, with a protocol fixed before the results."
