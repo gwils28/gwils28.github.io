@@ -111,7 +111,7 @@ defaultSocialImage = "img/social-card.jpg"
 #        d'API, lui, est le secret GitHub GOATCOUNTER_TOKEN.
 # debut : date à partir de laquelle les visites sont additionnées.
 [goatcounter]
-  code = ""
+  code = "gwils28"
   debut = "2026-12-15"
 
 # Compteurs affichés sur les cartes des articles et des projets (showViews,
