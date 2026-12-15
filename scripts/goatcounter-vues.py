@@ -44,6 +44,14 @@ PAGES_SUIVIES = re.compile(r"^(/en)?/(posts|projects)/[^/]+/$")
 PAUSE = 0.3  # l'API accepte 4 requêtes par seconde
 
 
+class ErreurAPI(RuntimeError):
+    """Réponse HTTP en erreur, avec son code pour pouvoir distinguer un 404."""
+
+    def __init__(self, code, message):
+        super().__init__(message)
+        self.code = code
+
+
 def avertir(message):
     """Message visible dans les journaux du workflow, sans faire échouer le build."""
     print(f"goatcounter-vues : {message}", file=sys.stderr)
@@ -71,7 +79,11 @@ def appeler(base, jeton, route, params):
                 return json.load(reponse)
         except urllib.error.HTTPError as erreur:
             if erreur.code != 429:
-                raise
+                # Le corps dit pourquoi (jeton refusé, paramètre invalide...).
+                corps = erreur.read().decode("utf-8", "replace")
+                corps = re.sub(r"<[^>]+>", " ", corps)
+                corps = " ".join(corps.split())[-200:]
+                raise ErreurAPI(erreur.code, f"{route} : HTTP {erreur.code}, {corps}") from None
             attente = int(erreur.headers.get("X-Rate-Limit-Reset", "1") or 1)
             time.sleep(attente + 0.5)
     raise RuntimeError(f"limite de débit toujours atteinte sur {route}")
@@ -84,7 +96,14 @@ def lister_chemins(base, jeton):
         params = {"limit": 200}
         if apres is not None:
             params["after"] = apres
-        lot = appeler(base, jeton, "paths", params)
+        try:
+            lot = appeler(base, jeton, "paths", params)
+        except ErreurAPI as erreur:
+            # Site sans aucune visite encore enregistrée : l'API répond 404.
+            if erreur.code == 404 and not chemins:
+                avertir(f"aucun chemin enregistré pour l'instant ({erreur})")
+                return []
+            raise
         nouveaux = [p for p in lot.get("paths", []) if p["id"] not in vus]
         if not nouveaux:
             break
