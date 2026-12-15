@@ -4,6 +4,9 @@ on:
   push:
     branches: [master, main]
   workflow_dispatch:
+  # Reconstruction quotidienne pour rafraîchir les compteurs de visites.
+  schedule:
+    - cron: "17 4 * * *"
 
 # Permissions nécessaires au déploiement Pages
 permissions:
@@ -43,6 +46,13 @@ jobs:
       - name: Configurer Pages
         id: pages
         uses: actions/configure-pages@v6
+
+      # Compteurs des cartes : data/vues.json depuis l'API GoatCounter. Le
+      # script n'échoue jamais ; sans jeton, le site sort sans compteurs.
+      - name: Récupérer les compteurs de visites
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: python3 scripts/goatcounter-vues.py
 
       - name: Construire le site
         env:

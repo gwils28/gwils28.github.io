@@ -68,3 +68,8 @@ transparence.texte: |-
   and so are any mistakes. [How I use AI]({{ .lien }})
 
 article.date_updated: "Last updated: {{ .Date }}"
+
+vues.titre: "Visits counted by GoatCounter, cookie-free (French and English versions combined)"
+vues.compte:
+  one: "{{ .Nombre }} view"
+  other: "{{ .Nombre }} views"

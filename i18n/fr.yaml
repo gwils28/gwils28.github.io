@@ -69,3 +69,8 @@ transparence.texte: |-
   miens, et j'en assume les erreurs. [Comment j'utilise l'IA]({{ .lien }})
 
 article.date_updated: "Dernière mise à jour : {{ .Date }}"
+
+vues.titre: "Visites comptées par GoatCounter, sans cookie (versions française et anglaise additionnées)"
+vues.compte:
+  one: "{{ .Nombre }} vue"
+  other: "{{ .Nombre }} vues"

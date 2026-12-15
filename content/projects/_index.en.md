@@ -6,6 +6,7 @@ groupByYear: false
 showSummary: true
 showDate: false
 cascade:
+  showViews: true
   showDate: true
   showDateUpdated: true
   showReadingTime: false

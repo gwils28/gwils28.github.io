@@ -11,3 +11,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Compteurs de visites, écrits au build par scripts/goatcounter-vues.py
+/data/vues.json

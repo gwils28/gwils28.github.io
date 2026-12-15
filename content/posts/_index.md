@@ -2,6 +2,7 @@
 title: "Articles & veille"
 description: "Notes de lecture, retours d'expérience et veille technique en data science."
 cascade:
+  showViews: true
   showEdit: false
   showSummary: true
 ---

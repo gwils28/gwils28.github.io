@@ -1,0 +1,23 @@
+{{/*
+  Nombre de visites d'une page, affiché dans les métadonnées de sa carte.
+
+  Les chiffres viennent de data/vues.json, écrit au build par
+  scripts/goatcounter-vues.py (voir .github/workflows/deploy.yml) : rien
+  n'est demandé à GoatCounter depuis le navigateur. Les visites de toutes les
+  traductions de la page (FR et EN) sont additionnées.
+
+  Ne renvoie rien sans données ou sous le seuil params.vues.seuil : un petit
+  chiffre dessert plus qu'il ne renseigne. Appelé par article-meta/basic.html,
+  qui n'ajoute le séparateur « · » que si ce partial renvoie quelque chose.
+*/}}
+{{- $pages := (hugo.Data.vues | default dict).pages | default dict -}}
+{{- $total := 0 -}}
+{{- range .AllTranslations -}}
+  {{- $total = add $total (index $pages .RelPermalink | default 0) -}}
+{{- end -}}
+{{- $seuil := site.Params.vues.seuil | default 50 -}}
+{{- if and (gt $total 0) (ge $total $seuil) -}}
+<span title="{{ i18n "vues.titre" }}">
+  {{- i18n "vues.compte" (dict "Count" $total "Nombre" (lang.FormatNumber 0 $total)) -}}
+</span>
+{{- end -}}

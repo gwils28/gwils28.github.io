@@ -41,3 +41,15 @@
     update();
   })();
 </script>
+
+{{/*
+  Mesure d'audience GoatCounter : pas de cookie, rien dans le navigateur, ni
+  IP ni User-Agent conservés. Seulement en production et si un code de site
+  est réglé (params.toml, [goatcounter] code) : le serveur local ne compte rien.
+  Les chiffres reviennent sur les cartes au build suivant (scripts/goatcounter-vues.py).
+*/}}
+{{ with site.Params.goatcounter.code }}
+  {{ if hugo.IsProduction }}
+<script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  {{ end }}
+{{ end }}

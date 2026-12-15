@@ -104,3 +104,18 @@ defaultSocialImage = "img/social-card.jpg"
 # Redirection automatique vers la langue du navigateur (site bilingue)
 [languageRedirect]
   enabled = false
+
+# -- Compteur de visites (GoatCounter, sans cookie) --
+# code : sous-domaine du site sur goatcounter.com (https://<code>.goatcounter.com).
+#        Vide = ni script de suivi, ni compteurs. Il n'est pas secret ; le jeton
+#        d'API, lui, est le secret GitHub GOATCOUNTER_TOKEN.
+# debut : date à partir de laquelle les visites sont additionnées.
+[goatcounter]
+  code = ""
+  debut = "2026-12-15"
+
+# Compteurs affichés sur les cartes des articles et des projets (showViews,
+# cascadé dans content/{posts,projects}/_index*.md). Sous le seuil, rien ne
+# s'affiche.
+[vues]
+  seuil = 50
