@@ -113,9 +113,3 @@ defaultSocialImage = "img/social-card.jpg"
 [goatcounter]
   code = "gwils28"
   debut = "2026-12-15"
-
-# Compteurs affichés sur les cartes des articles et des projets (showViews,
-# cascadé dans content/{posts,projects}/_index*.md). Sous le seuil, rien ne
-# s'affiche.
-[vues]
-  seuil = 50

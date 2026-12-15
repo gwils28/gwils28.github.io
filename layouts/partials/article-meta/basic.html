@@ -48,7 +48,7 @@
   {{ end }}
 
   {{/* Compteur de visites GoatCounter (partials/meta/vues.html), sur les cartes
-    seulement : vide sans données ou sous le seuil, il n'ajoute alors pas de « · ». */}}
+    seulement : vide sans données, il n'ajoute alors pas de « · ». */}}
   {{ if and (not .Params.externalURL) (ne $scope "single") (.Params.showViews | default (.Site.Params.article.showViews | default false)) }}
     {{ with partial "meta/vues.html" . | strings.TrimSpace }}
       {{ $meta.Add "partials" (slice (. | safeHTML)) }}
