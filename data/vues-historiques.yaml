@@ -1,0 +1,25 @@
+# Vues comptées avant GoatCounter, par l'ancien système de comptage, arrêtées
+# au 14 décembre 2026 (GoatCounter compte à partir du 15, voir params.toml
+# [goatcounter] debut). Ces chiffres ne bougent plus : partials/meta/vues.html
+# les ajoute aux visites GoatCounter (FR + EN) de la page.
+#
+# Une ligne par page, clé = adresse de la version française. Une page absente
+# vaut 0.
+arret: "2026-12-14"
+pages:
+  # Articles
+  /posts/agents-code-vps/: 11
+  /posts/fiabilite-agents-llm/: 0
+  /posts/graphe-prevision-spatio-temporelle/: 3
+  /posts/impact-causal-series-temporelles/: 1
+  /posts/observabilite-modele-prevision/: 7
+  /posts/reconciliation-hierarchique/: 3
+  /posts/tsfm-zero-shot-specialiste/: 6
+  # Projets
+  /projects/flexgrid-prevision-j1/: 0
+  /projects/kwak-finance/: 16
+  /projects/moi-electeur/: 2
+  /projects/novaretail-incrementalite-promos/: 1
+  /projects/shelterkwak/: 5
+  /projects/w37-reconciliation-hierarchique/: 0
+  /projects/zonefleet-observabilite/: 0

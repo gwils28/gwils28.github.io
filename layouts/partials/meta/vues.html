@@ -5,7 +5,8 @@
   Les chiffres viennent de data/vues.json, écrit au build par
   scripts/goatcounter-vues.py (voir .github/workflows/deploy.yml) : rien
   n'est demandé à GoatCounter depuis le navigateur. Les visites de toutes les
-  traductions de la page (FR et EN) sont additionnées.
+  traductions de la page (FR et EN) sont additionnées, puis les vues de
+  l'ancien système de comptage, figées dans data/vues-historiques.yaml.
 
   Pas de seuil : dès que data/vues.json existe, chaque page affiche son
   chiffre, 0 compris. Sans ce fichier (serveur local, API indisponible au
@@ -14,11 +15,17 @@
 */}}
 {{- with hugo.Data.vues -}}
   {{- $pages := .pages | default dict -}}
+  {{- $histo := (index hugo.Data "vues-historiques") | default dict -}}
+  {{- $anciennes := $histo.pages | default dict -}}
   {{- $total := 0 -}}
   {{- range $.AllTranslations -}}
-    {{- $total = add $total (index $pages .RelPermalink | default 0) -}}
+    {{- $total = add $total (index $pages .RelPermalink | default 0) (index $anciennes .RelPermalink | default 0) -}}
   {{- end -}}
-<span title="{{ i18n "vues.titre" }}">
+  {{- $titre := i18n "vues.titre" -}}
+  {{- with $histo.arret -}}
+    {{- $titre = i18n "vues.titre_cumul" (dict "Date" (time.Format ":date_long" (time.AsTime .))) -}}
+  {{- end -}}
+<span title="{{ $titre }}">
   <span class="inline-block align-text-bottom">{{ partial "icon.html" "eye" }}</span>
   {{ i18n "vues.compte" (dict "Count" $total "Nombre" (lang.FormatNumber 0 $total)) -}}
 </span>

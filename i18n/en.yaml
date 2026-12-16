@@ -70,6 +70,7 @@ transparence.texte: |-
 article.date_updated: "Last updated: {{ .Date }}"
 
 vues.titre: "Visits counted by GoatCounter, cookie-free (French and English versions combined)"
+vues.titre_cumul: "Cumulative visits: previous counter up to {{ .Date }}, then GoatCounter, cookie-free (French and English versions combined)"
 vues.compte:
   one: "{{ .Nombre }} view"
   other: "{{ .Nombre }} views"

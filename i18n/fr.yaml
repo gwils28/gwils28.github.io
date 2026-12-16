@@ -71,6 +71,7 @@ transparence.texte: |-
 article.date_updated: "Dernière mise à jour : {{ .Date }}"
 
 vues.titre: "Visites comptées par GoatCounter, sans cookie (versions française et anglaise additionnées)"
+vues.titre_cumul: "Visites cumulées : ancien compteur jusqu'au {{ .Date }}, puis GoatCounter, sans cookie (versions française et anglaise additionnées)"
 vues.compte:
   one: "{{ .Nombre }} vue"
   other: "{{ .Nombre }} vues"
