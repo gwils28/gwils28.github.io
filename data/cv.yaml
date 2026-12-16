@@ -15,6 +15,7 @@ experience:
     roles:
       - title: { fr: "Data Scientist & ML Engineer", en: "Data Scientist & ML Engineer" }
         debut: "2023-12"
+        fin: "2026-12"
         resume:
           fr: "Je conçois et industrialise les modèles de prévision qui aident Orange à anticiper la charge de ses techniciens sur tout le réseau télécom français, et j'explore les agents IA pour automatiser le back-office."
           en: "I design and productionise the forecasting models that help Orange anticipate its technicians' workload across the whole French telecom network, and I explore AI agents to automate back-office work."
@@ -23,10 +24,6 @@ experience:
             en: "**Nationwide forecasting**: time-series models that anticipate technician activity across every network domain, to size teams ahead of demand."
           - fr: "**IA générative (R&D)** : étude de faisabilité d'architectures d'agents IA et de LLM pour automatiser des processus métier et accélérer la prise de décision."
             en: "**Generative AI (R&D)**: feasibility study of AI-agent and LLM architectures to automate business processes and speed up decision-making."
-          - fr: "**MLOps sur GCP** : pipelines automatisés d'ingestion, de prétraitement et d'entraînement, avec versionnage, suivi de performance et déploiement continu."
-            en: "**MLOps on GCP**: automated ingestion, preprocessing and training pipelines, with versioning, performance monitoring and continuous deployment."
-          - fr: "**Hackathon interne** : prototype mesurant l'impact des formations des collaborateurs sur le ROI et la satisfaction client, par des méthodes d'inférence causale."
-            en: "**Internal hackathon**: prototype measuring how employee training affects ROI and customer satisfaction, using causal inference methods."
           - fr: "**Référent Data Science** : appui technique de l'équipe, encadrement de stagiaires et d'alternants."
             en: "**Data Science lead**: technical reference for the team, mentoring interns and apprentices."
         stack: ["Python", { fr: "Séries temporelles", en: "Time series" }, "LLM & agents", "GCP", "Airflow", "dbt", "CI/CD", "GitLab", "Docker", "Linux"]
