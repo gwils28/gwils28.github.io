@@ -33,8 +33,8 @@ un pool de contrôle à déclarer.
 {{< /alert >}}
 
 Cet article restitue **trois semaines de veille active** sur l'inférence causale appliquée aux
-séries temporelles, annoncées à la fin de [l'article sur la fréquence de
-réentraînement]({{< ref "/posts/frequence-reentrainement" >}}). Le plan de départ tenait en quatre
+séries temporelles, annoncées à la fin de l'article sur la fréquence de
+réentraînement. Le plan de départ tenait en quatre
 blocs : deux articles récents à lire à la source, un contrefactuel à construire et à valider par
 placebo, une décision d'architecture pour une mesure d'incrémentalité en continu, et l'article
 fondateur de Brodersen et ses collègues à relire. Son critère de réussite : un effet réel dont
