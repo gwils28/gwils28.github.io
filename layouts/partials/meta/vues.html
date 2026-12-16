@@ -1,12 +1,13 @@
 {{/*
-  Nombre de visites d'une page, affiché dans les métadonnées de sa carte.
+  Nombre de visites d'une page, affiché avec une icône d'œil dans les
+  métadonnées en tête de la page elle-même (jamais sur les cartes).
 
   Les chiffres viennent de data/vues.json, écrit au build par
   scripts/goatcounter-vues.py (voir .github/workflows/deploy.yml) : rien
   n'est demandé à GoatCounter depuis le navigateur. Les visites de toutes les
   traductions de la page (FR et EN) sont additionnées.
 
-  Pas de seuil : dès que data/vues.json existe, chaque carte affiche son
+  Pas de seuil : dès que data/vues.json existe, chaque page affiche son
   chiffre, 0 compris. Sans ce fichier (serveur local, API indisponible au
   build), rien ne s'affiche. Appelé par article-meta/basic.html, qui n'ajoute
   le séparateur « · » que si ce partial renvoie quelque chose.
@@ -18,6 +19,7 @@
     {{- $total = add $total (index $pages .RelPermalink | default 0) -}}
   {{- end -}}
 <span title="{{ i18n "vues.titre" }}">
-  {{- i18n "vues.compte" (dict "Count" $total "Nombre" (lang.FormatNumber 0 $total)) -}}
+  <span class="inline-block align-text-bottom">{{ partial "icon.html" "eye" }}</span>
+  {{ i18n "vues.compte" (dict "Count" $total "Nombre" (lang.FormatNumber 0 $total)) -}}
 </span>
 {{- end -}}
