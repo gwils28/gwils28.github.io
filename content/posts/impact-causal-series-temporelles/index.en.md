@@ -32,9 +32,8 @@ The project page shows what becomes of the design on real series, with campaigns
 a control pool to declare.
 {{< /alert >}}
 
-This article distils **three weeks of hands-on research** into causal inference for time series,
-announced at the end of the article on retraining
-frequency. The starting plan had four blocks: two
+This article distils **three weeks of hands-on research** into causal inference for time series.
+The starting plan had four blocks: two
 recent papers to read at the source, a counterfactual to build and validate by placebo, an
 architecture decision for a continuous incrementality measurement, and the founding paper by
 Brodersen and colleagues to reread. Its success criterion: a real effect whose interval excludes
