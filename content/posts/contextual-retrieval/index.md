@@ -80,9 +80,7 @@ projet de labo à part, et n'est pas abordé ici.
 
 ### Comment j'ai travaillé
 
-J'ai mené ce projet avec Claude Code, selon la méthode décrite dans
-[un article précédent]({{< ref "/posts/claude-code-data-science" >}}). Trois règles ont
-compté plus que les autres :
+J'ai mené ce projet avec Claude Code. Trois règles ont compté plus que les autres :
 
 - **le protocole avant les résultats** : pour le banc d'essai, toutes les décisions (données,
   métriques, tests statistiques) sont écrites dans un fichier YAML et figées *avant* de voir le

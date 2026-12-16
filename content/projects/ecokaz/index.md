@@ -140,8 +140,7 @@ identifiants de la base. Tous sont corrigés, et consignés dans le journal des 
 
 ### Développé avec un agent, sous contrôle
 
-Comme Kwak Finance, le projet applique la méthode décrite dans
-[mon article sur Claude Code](/posts/claude-code-data-science/) : ce qui doit toujours être vrai
+Comme Kwak Finance, le projet applique une règle simple : ce qui doit toujours être vrai
 devient un hook, pas une consigne.
 
 - **Je suis le seul auteur des commits.** L'agent prépare le changement et propose un message au

@@ -341,5 +341,4 @@ committing to it is simple: the tool has to convince me first.
 - **Cleaning the PDFs weighs as much as search.** Repeated folios and layout fragments degraded
   results more than any tuning of the fusion.
 - **Writing down departures from the plan as they happen.** Six technical choices changed from the
-  original note; the decision log keeps track of why, which also helped me write this page. The
-  project follows [my way of working with Claude Code](/en/posts/claude-code-methode-revisee/).
+  original note; the decision log keeps track of why, which also helped me write this page.

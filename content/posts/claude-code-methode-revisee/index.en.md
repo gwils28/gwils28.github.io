@@ -1,7 +1,7 @@
 ---
 title: "Claude Code for data science: what changes in my working method"
 date: 2026-10-29
-draft: false
+draft: true
 description: "One month after the first version of my working method with Claude Code, the doctrine has changed: fewer rules, context assembled at the right moment, mechanical guardrails and verification in several levels. What I keep, what I change, with my real files."
 summary: "The lever is no longer the prompt but the context: what goes in, when, and what is handed to mechanisms that do not depend on the model. My method, revised as of 29 October 2026."
 categories: ["Method"]

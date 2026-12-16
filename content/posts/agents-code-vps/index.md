@@ -21,7 +21,7 @@ comportements par défaut ont changé plusieurs fois cette année, chaque chiffr
 
 {{< note-ia >}}
 
-Dans [ma méthode de travail avec Claude Code]({{< ref "/posts/claude-code-methode-revisee" >}}),
+Dans ma façon de travailler avec Claude Code,
 l'agent tourne dans le terminal de mon portable. Ça suffit tant que je reste devant. Dès qu'une
 tâche dure, qu'on veut la suivre depuis un téléphone ou lancer plusieurs agents en parallèle, le
 portable devient la contrainte : il se met en veille, il contient mes clés et mes documents, et

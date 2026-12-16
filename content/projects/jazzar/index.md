@@ -352,5 +352,4 @@ critère pour s'y engager est simple : que l'outil me convainque d'abord, moi.
   mise en page dégradaient les résultats plus que n'importe quel réglage de la fusion.
 - **Écrire les écarts au plan au fur et à mesure.** Six choix techniques ont changé par
   rapport à la note de départ ; le journal des décisions garde la trace du pourquoi, ce qui m'a
-  aussi servi à écrire cette fiche. Le projet suit
-  [ma méthode de travail avec Claude Code](/posts/claude-code-methode-revisee/).
+  aussi servi à écrire cette fiche.

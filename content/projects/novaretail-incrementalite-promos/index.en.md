@@ -66,9 +66,7 @@ The work follows six blocks, one folder each, with a results README per block. T
 in one package (`src/novaretail`), a CLI `nr` chains the steps and writes its summaries to
 `data/results/*.json`, and the seven notebooks call the package with no logic of their own. The
 brief and the framing decisions are in `plan.md`, and the protocol (credibility thresholds,
-reference model, planted truth) was fixed there before the first result. The working method is
-the one in
-[Claude Code for data science: what changes in my working method]({{< relref "/posts/claude-code-methode-revisee" >}}).
+reference model, planted truth) was fixed there before the first result.
 
 {{< steps >}}
 {{< step number="1" title="Data" >}}

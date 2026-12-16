@@ -66,9 +66,7 @@ Le travail suit six blocs, un dossier chacun, avec un README de résultats par b
 dans un package (`src/novaretail`), un CLI `nr` enchaîne les étapes et écrit ses résumés dans
 `data/results/*.json`, et les sept notebooks appellent le package sans logique propre. Le cahier
 des charges et les décisions de cadrage sont dans `plan.md`, et le protocole (seuils de
-crédibilité, modèle de référence, vérité plantée) y a été fixé avant le premier résultat. La
-méthode de travail est celle de
-[Claude Code en data science : ce qui change dans ma méthode]({{< relref "/posts/claude-code-methode-revisee" >}}).
+crédibilité, modèle de référence, vérité plantée) y a été fixé avant le premier résultat.
 
 {{< steps >}}
 {{< step number="1" title="Données" >}}

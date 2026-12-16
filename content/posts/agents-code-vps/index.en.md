@@ -21,7 +21,7 @@ have changed several times this year, so every figure is dated.*
 
 {{< note-ia >}}
 
-In [my way of working with Claude Code]({{< ref "/posts/claude-code-methode-revisee" >}}), the
+In my way of working with Claude Code, the
 agent runs in my laptop's terminal. That's enough as long as I stay at the keyboard. As soon as a
 task runs long, you want to follow it from a phone, or run several agents in parallel, the laptop
 becomes the constraint: it goes to sleep, it holds my keys and documents, and a misplaced

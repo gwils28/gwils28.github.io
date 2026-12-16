@@ -1,7 +1,7 @@
 ---
 title: "Claude Code en data science : ce qui change dans ma méthode"
 date: 2026-10-29
-draft: false
+draft: true
 description: "Un mois après la première version de ma méthode de travail avec Claude Code, la doctrine a changé : moins de règles, un contexte assemblé au bon moment, des garde-fous mécaniques et une vérification en plusieurs niveaux. Ce que je garde, ce que je change, avec mes fichiers réels."
 summary: "Le levier n'est plus le prompt mais le contexte : ce qu'on y met, quand, et ce qu'on confie à des mécanismes qui ne dépendent pas du modèle. Ma méthode révisée au 29 octobre 2026."
 categories: ["Méthode"]

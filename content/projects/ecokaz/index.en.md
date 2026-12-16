@@ -135,8 +135,7 @@ deviation log.
 
 ### Built with an agent, under control
 
-Like Kwak Finance, the project applies the method described in
-[my post on Claude Code](/en/posts/claude-code-data-science/): whatever must always hold becomes a
+Like Kwak Finance, the project applies one simple rule: whatever must always hold becomes a
 hook, not an instruction.
 
 - **I am the sole author of every commit.** The agent prepares the change and proposes a

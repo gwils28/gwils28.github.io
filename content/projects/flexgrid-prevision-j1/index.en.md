@@ -63,9 +63,7 @@ What I wanted to learn came down to three questions:
 The work follows the brief's five blocks, each with its own folder and results README. The
 decisions made before writing code are in `SPEC.md`, with fourteen blind spots found in the
 data; the evaluation protocol was frozen in `configs/protocol.yaml` before the first
-computation, and every deviation is dated in `IMPLEMENTATION_NOTES.md`. The working method is
-the one in
-[Claude Code for data science: what changes in my working method]({{< relref "/posts/claude-code-methode-revisee" >}}).
+computation, and every deviation is dated in `IMPLEMENTATION_NOTES.md`.
 
 {{< steps >}}
 {{< step number="1" title="Data" >}}

@@ -65,9 +65,7 @@ Ce que je voulais apprendre tenait en trois questions :
 Le travail suit les cinq blocs du brief, un dossier et un README de résultats chacun. Les
 décisions prises avant d'écrire du code sont dans `SPEC.md`, avec quatorze angles morts repérés
 dans les données ; le protocole d'évaluation est figé dans `configs/protocol.yaml` avant le
-premier calcul, et chaque écart est daté dans `IMPLEMENTATION_NOTES.md`. La méthode de travail
-est celle de
-[Claude Code en data science : ce qui change dans ma méthode]({{< relref "/posts/claude-code-methode-revisee" >}}).
+premier calcul, et chaque écart est daté dans `IMPLEMENTATION_NOTES.md`.
 
 {{< steps >}}
 {{< step number="1" title="Données" >}}
