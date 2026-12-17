@@ -15,6 +15,8 @@
     <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title | emojify }}</h1>
   </header>
 
+  {{ partial "onglets-articles.html" . }}
+
   <section class="prose max-w-prose dark:prose-invert mb-10">
     {{ .Content }}
   </section>

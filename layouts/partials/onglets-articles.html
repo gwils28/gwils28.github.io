@@ -1,0 +1,14 @@
+{{/* Barre d'onglets de la rubrique Articles & veille, même style que le
+     carnet jazz (.jz-onglets) : « Veille » (/posts/, les cartes d'articles)
+     et « By the book » (/livres/). Chaque onglet est une vraie page ; le
+     titre commun de la rubrique vient de content/posts/_index.md. */}}
+<nav class="jz-onglets" aria-label="{{ i18n "articles.onglets" }}">
+  {{- range slice (dict "page" "/posts" "cle" "veille") (dict "page" "/livres" "cle" "livres") }}
+    {{- $cle := .cle }}
+    {{- with site.GetPage .page }}
+      {{- $actif := eq .RelPermalink $.RelPermalink }}
+      <a href="{{ .RelPermalink }}" class="jz-onglet{{ if $actif }} is-active{{ end }}"
+        {{- if $actif }} aria-current="page"{{ end }}>{{ i18n (printf "articles.onglet.%s" $cle) }}</a>
+    {{- end }}
+  {{- end }}
+</nav>

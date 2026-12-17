@@ -18,6 +18,8 @@
         {{ $actif := false }}
         {{ range $membres }}
           {{ if or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }}{{ $actif = true }}{{ end }}
+          {{/* By the book est un onglet de la rubrique Articles : son groupe reste actif. */}}
+          {{ if and (eq $page.Section "livres") (eq .PageRef "posts") }}{{ $actif = true }}{{ end }}
         {{ end }}
         {{ $id := printf "menu-groupe-%s" $g }}
         <div class="menu-deroulant{{ if $actif }} is-actif{{ end }}">

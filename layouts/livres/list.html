@@ -6,11 +6,15 @@
      typographique est dessinée. */}}
 {{ define "main" }}
   {{- $lang := .Language.Lang -}}
+  {{- /* Onglet « By the book » de la rubrique Articles & veille : le titre
+         est celui de la rubrique, puis la barre d'onglets. */}}
   <header>
-    <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
+    <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ with site.GetPage "/posts" }}{{ .Title }}{{ end }}</h1>
   </header>
 
-  <section class="jz-intro prose dark:prose-invert">
+  {{ partial "onglets-articles.html" . }}
+
+  <section class="prose dark:prose-invert">
     {{ .Content }}
   </section>
 
