@@ -3,8 +3,8 @@ title: "Shelterkwak: tracking a household's crisis preparedness, tier by tier"
 date: 2026-11-09
 draft: false
 nature: "produit"
-description: "A local, offline app to track how ready a household is for civil emergencies (outages, storms, evacuation): 280 goals across 14 areas, nine tiers that can be earned and lost, an inventory measured in days of self-sufficiency whose items prove goals, a screen for the day itself, and a public version that runs without a server."
-summary: "An app installed on the phone, with no account and no third-party service: 280 goals in nine blocking tiers, a level that drops when supplies expire, a card inventory that computes days of self-sufficiency and validates what it proves, buying guides, an offline Crisis screen for the day itself, and a public version on GitHub Pages where the data stays on the device."
+description: "A local, offline app to track how ready a household is for civil emergencies (outages, storms, evacuation): 286 goals across 14 areas, nine tiers that can be earned and lost, an inventory measured in days of self-sufficiency whose items prove goals, a screen for the day itself, and a public version that runs without a server."
+summary: "An app installed on the phone, with no account and no third-party service: 286 goals in nine blocking tiers, a level that drops when supplies expire, a card inventory that computes days of self-sufficiency and validates what it proves, buying guides, an offline Crisis screen for the day itself, and a public version on GitHub Pages where the data stays on the device."
 tags: ["python", "fastapi", "sqlite", "react", "typescript", "pwa", "claude code"]
 featureImage: "carte-en.png"
 showTableOfContents: true
@@ -20,24 +20,25 @@ sync with a PC at home, or do without one.
     statut="In development · public version without a server, catalogue reviewed at each council"
     periode="Since November 2026"
     role="Solo: specification, content framework, development"
-    stack="Python 3.13, FastAPI, SQLModel, SQLite, React, TypeScript, Vite, PWA, IndexedDB, GSAP, Tailscale"
+    stack="Python 3.13, FastAPI, SQLModel, SQLite, React, TypeScript, Vite, PWA, IndexedDB, Tailscale"
     code="https://github.com/gwils28/Shelterkwak"
     demo="https://gwils28.github.io/Shelterkwak/" >}}
 
 {{< stats >}}
-{{< stat value="280" label="goals" >}}across 14 areas and 9 tiers, written in YAML{{< /stat >}}
+{{< stat value="286" label="goals" >}}across 14 areas and 9 tiers, written in YAML{{< /stat >}}
 {{< stat value="2" label="scoring engines" >}}Python and TypeScript, kept identical by shared test cases{{< /stat >}}
-{{< stat value="155" label="automated tests" >}}98 on the server, 57 in the app{{< /stat >}}
+{{< stat value="161" label="automated tests" >}}102 on the server, 59 in the app{{< /stat >}}
 {{< /stats >}}
 
 {{< note-ia >}}
 
 {{< alert icon="circle-info" >}}
-**Work in progress.** This page describes the repository as of 26 November 2026, twenty-four
-days after the first commit (23 merged pull requests). Since the previous version of this page
-(14 November), the app has gained a **public version** on GitHub Pages that works without a
-server, sync has become optional, the Household tab explains how to share the app, and the Skills
-tab groups its nine trees into **three domains**. The figures are counted in the catalogue and
+**Work in progress.** This page describes the repository as of 17 December 2026, forty-five
+days after the first commit (27 merged pull requests). Since the previous version of this page
+(26 November), a **chess tower** has replaced the twenty-one monuments, a tenth skill tree has
+been added (Combat sports), the redundancy of life-saving skills is validated in three steps, the
+app covers getting out of a car caught in floodwater, and the first-aid sheets for children and
+infants follow the French national guidelines of July 2026. The figures are counted in the catalogue and
 the tests, and will be updated as the project moves on.
 {{< /alert >}}
 
@@ -122,14 +123,39 @@ The app is published on GitHub Pages and starts without a server. Syncing with t
 setting in the Household tab, protected by a token. The end-to-end scenario is fixed.
 {{< /timelineItem >}}
 
+{{< timelineItem icon="check" header="Life-saving skills in three steps" badge="3 December" subheader="The ninth council" >}}
+Tier 9 could be validated with a single talent mastered by two people. Redundancy becomes three
+goals: the first-minute skills at tier 5, every life-saving skill at tier 8, a drill without the
+person who knows best at tier 9.
+{{< /timelineItem >}}
+
+{{< timelineItem icon="check" header="Getting out of a car caught in floodwater" badge="4 December" subheader="The tenth council" >}}
+A goal for households with a car, a talent, window breakers in the car kit and a Crisis sheet.
+{{< /timelineItem >}}
+
+{{< timelineItem icon="check" header="The tower replaces the monuments" badge="4 and 5 December" subheader="The eleventh council, then several mock-ups" >}}
+A single chess tower with nine courses, whose brick colour can be chosen, replaces the
+twenty-one monuments and their animations.
+{{< /timelineItem >}}
+
+{{< timelineItem icon="check" header="Combat sports and new buying guides" badge="5 to 8 December" subheader="Three market reviews" >}}
+A tenth talent tree, self-defence cards shown on request, guides for the toolbox, the door, the
+alarm and the paper library.
+{{< /timelineItem >}}
+
+{{< timelineItem icon="check" header="First aid for children and infants" badge="8 December" subheader="The national guidelines of July 2026" >}}
+The Choking and Cardiac arrest sheets cover children and infants, following the gestures revised
+in July 2026. The end-to-end scenario starts its own server on a throwaway database.
+{{< /timelineItem >}}
+
 {{< /timeline >}}
 
 ## What the app does
 
-### A monument with nine tiers
+### A tower with nine courses
 
-The household's level is a monument with nine tiers, a Roman column by default. Each tier stands
-for a resilience horizon:
+The household's level is a chess tower with nine courses of bricks, laid one by one. Each course
+is a tier, and each tier stands for a resilience horizon:
 
 | Level | Name | What the household can withstand |
 |---|---|---|
@@ -147,17 +173,23 @@ The tiers are **blocking**: level 4 is reached only once every required goal of 
 validated, in every area. A household far ahead on water but with no evacuation plan stays at the
 tier of its weakest link, and the home screen says which one.
 
-![The home screen: the monument, the next step and self-sufficiency](monument.webp "The fictional household is at level 3, with 25 of the 38 goals of level 4. Drum III is cracked: the power-bank validation has expired and the household has until 8 December to redo it. On the right, the most useful actions and the days of self-sufficiency.")
+![The home screen: the tower, the next step and self-sufficiency](tour.webp "The fictional household is at level 3, with 22 of the 39 goals of level 4, shown by the golden bricks. Course III is cracked: the power-bank validation has expired and the household has until 3 January to redo it. On the right, the next step and the days of self-sufficiency. Fictional data.")
 
 Level 9 cannot be bought: it requires **testing** the household (7 days without mains water,
 72 hours with the main breaker off, a real evacuation in under 15 minutes, a surprise drill with
 one's group), and almost all its criteria must be redone every year.
 
-The monument is chosen from twenty-one: a pyramid, a tree, the Eiffel Tower, the Great Mosque of
-Djenné, a moai, a rocket, an undersea volcano, a lighthouse, the Iguazú Falls, the Burj Khalifa, a
-basketball hoop… Changing monument changes nothing about the level.
+Until 5 December, the level was shown as a monument chosen from twenty-one, all animated (a
+column, a pyramid, the Eiffel Tower, a moai, a rocket…), unrelated to each other or to preparing
+a household. The 4 December council assessed another idea: the household's home in cross-section,
+each area shown by an object in four states. The three experts approved the approach but pointed
+out a bias: "the drawing tells of a household that buys equipment, whereas the model is a
+household that gets organised". They also flagged objects that went against the catalogue, such
+as a camera, a backup server at home or an electric heater during a power cut. After the revised
+mock-up, a shelter, a dome, a fortress and a plain ladder, I settled on a single tower, with no
+animation and no scenery. The only customisation: the brick colour, out of ten shades.
 
-![The twenty-one monuments](monuments.webp "Each monument has its nine tiers and its crown, which lights up at level 9.")
+![The tower in four colours](tour-couleurs.webp "The same tower in brick, slate, moss and night: the colour changes nothing about the level. Fictional data.")
 
 ### A level that can drop
 
@@ -171,13 +203,13 @@ The level is not kept for good. It goes down when:
 - **the household changes**: one more member raises the needs and can make new goals apply.
 
 So that a single forgotten power bank does not bring down several tiers at once, an expired
-validation first enters a 30-day **grace period**: the drum cracks but stays up. Expired supplies
+validation first enters a 30-day **grace period**: the course cracks but stays up. Expired supplies
 get no grace period. That compromise came out of the first council: a supply that is not renewed
 does not exist, but a sudden drop makes people give up on the tool.
 
 ![The household's history](parcours.webp "The fictional household climbs to level 3 in early October, falls back to level 1 when a grandmother on a limited-supply prescription joins it (new goals become required), then climbs back up when she leaves. Below, the log of every action.")
 
-### 280 goals that fit the household
+### 286 goals that fit the household
 
 The goals are spread over 14 areas: water, food, energy, health, shelter, safety, communication,
 mobility, skills, finances, community, morale, self-defence and cybersecurity. Each has a level,
@@ -189,6 +221,10 @@ A goal only shows up for the households it concerns:
 - **where they live**: a flat does not need a campfire or fuel stored in the cellar, but must know
   how to use a camping stove without poisoning itself;
 - **the members**: child, baby, senior, pet;
+- **the car**: a household that declares one must know to turn back at a flooded road, postpone a
+  trip under an orange or red warning, and get out of a car caught in floodwater. In floods,
+  people die mostly trying to drive through, and there is about a minute to get out through the
+  window;
 - **health conditions**: twelve in total, from glasses to a prescription that is dispensed in
   limited amounts. For glasses: a spare pair and a copy of the prescription at level 2, a pair in
   the go-bag at level 3, two spare pairs and a repair kit at level 5;
@@ -224,9 +260,10 @@ Equipment takes the form of **101 cards** in ten categories, each with five grad
 confirmed, epic, legendary). A card's grade depends on its quality, its options, the quantity, the
 minimum contents (for a first-aid kit or a bag) or, for a supply, the days of self-sufficiency.
 Sensitive cards are kept aside: weapons only show for households that declare them; alcohol,
-tobacco and self-defence weapons are "on request", behind "See also".
+tobacco and self-defence weapons are "on request", behind "See also". A box in the Household tab
+shows them all, without counting them towards progress.
 
-![The card inventory](inventaire.webp "36 cards owned out of the 72 that concern this household, in colour with their grade; the others stay greyed out. Fictional data.")
+![The card inventory](inventaire.webp "40 cards owned out of the 73 that concern this household, in colour with their grade; the others stay greyed out. Fictional data.")
 
 ![A supply's card](fiche-objet.webp "The water supply: its grade follows from self-sufficiency (20 days, confirmed grade), and the card lists the goals it serves, validated or still to do. Fictional data.")
 
@@ -256,8 +293,9 @@ it was also validated by hand.
 
 For some cards, an item's sheet also opens **buying guides** grade by grade: the criteria that
 matter, then two or three models with a price range and the market where they are sold. They come
-from a separate expert, the Quartermaster, in charge of a market review: 70 grades across 23
-cards, checked on 9 November. The session was capped at 200 web searches and many sites refused
+from a separate expert, the Quartermaster, in charge of market reviews: 92 grades across 29
+cards, 70 of them checked on 9 November and the rest in December (car kit, toolbox, door, alarm,
+combat sports gear, paper library). The first session was capped at 200 web searches and many sites refused
 access: whatever could not be checked was left empty, nothing was filled in from memory. A command
 lists the guides checked more than a year ago.
 
@@ -266,9 +304,10 @@ lists the guides checked more than a year ago.
 The pantry has a **model basket** at the common grade: thirteen foods to hold out three days
 without cooking, with their share of the calories, how long they keep and precautions if the
 household has a child. Quantities are computed for the household, and a line is ticked when a
-linked item is in stock.
+linked item is in stock. On 3 December, dark chocolate gave way to nuts (almonds, hazelnuts,
+cashews): it duplicated an inventory card.
 
-![The pantry's model basket](panier-type.webp "The pantry at 15 days: the supply's five grades, then the model basket, three lines out of thirteen already covered. Fictional data.")
+![The pantry's model basket](panier-type.webp "The model basket for this household: 18,300 kcal over three days, with each food's quantity, how long it keeps and a precaution for Léa when one is needed. Fictional data.")
 
 The overview sums up the inventory: the weakest link, self-sufficiency per category against the
 3-day, 14-day, 3-month and 6-month marks, a **twelve-month projection** showing when
@@ -277,11 +316,10 @@ useful purchases.
 
 ![The inventory overview](etat-des-lieux.webp "The weakest link is cooking fuel (5 days). In the projection, water drops to zero in autumn 2027, when the water jugs expire. Fictional data.")
 
-### Nine skill trees, in three domains
+### Ten skill trees, in three domains
 
-Skills are grouped into nine specialities (physical fitness, healer, handyman, cook, protector,
-gatherer…), each a talent tree with five ranks, on three or four branches: 121 talents in the
-grid. A talent can be ticked once its prerequisites are acquired, with what proves it (a
+Skills are grouped into ten specialities (physical fitness, healer, handyman, cook, protector,
+gatherer…), each a talent tree with five ranks, on three or four branches: 136 talents in all. A talent can be ticked once its prerequisites are acquired, with what proves it (a
 certificate, a test), a date and the **number of people in the household** who master it.
 
 Nine trees side by side were a lot to follow. The 26 November council grouped them into three
@@ -293,13 +331,32 @@ garden, preserving) whose chain of prerequisites is the teaching itself. No tale
 so that nobody loses a rank already earned. Each domain shows its progress and "within reach": at
 most six available talents, life-saving ones first.
 
+On 5 December, a tenth tree joined Protect: **Combat sports**, in three branches (striking,
+grappling and ground work, realistic self-defence). Its three goals are bonuses: they block no
+tier, and the rule of the self-defence area is still to flee and raise the alarm.
+
+![The Skills tab](competences.webp "17 talents acquired out of 133 for a flat; eight critical talents acquired, five of them with a stand-in. The Protect domain is open, with its talents within reach and its four trees. Fictional data.")
+
+![The Combat sports tree](combat.webp "Rank I acquired on two branches: guard and falling safely. The top rank, fighting under stress, proves the bonus sparring goal. Fictional data.")
+
 Nine life-saving skills are **critical** (raising the alarm, basic life-saving, PSC1 first aid,
 cutting off water and power, the camping stove, a fire starting, getting out of smoke, heat and
-cold, treating water): at the top of the tab, the app says how many have a stand-in, and a
-household that doubles them all validates the redundancy goal. Some talents get a "keep it up"
-badge after a year, without anything being removed.
+cold, treating water): at the top of the tab, the app says how many have a stand-in. The
+3 December council found that the redundancy goal, at tier 9, could be validated with "raising
+the alarm" alone ticked for two people: the household chose what it doubled. It became three
+steps:
 
-![The Skills tab](competences.webp "Twelve talents acquired out of 119 for a flat; five critical talents out of six have a stand-in, only one person knows how to get out of smoke. The Protect domain is open, with its talents within reach and its three trees. Fictional data.")
+- **tier 5**: the first-minute skills (raising the alarm, cutting off the essentials, a fire
+  starting, getting out of smoke, safe combustion) mastered by at least two people. "In a fire or
+  carbon monoxide poisoning, the only person who knows is often the victim";
+- **tier 8**: every life-saving skill for the home mastered by two people. A targeted skill that
+  is not acquired now blocks the proof;
+- **tier 9**: a yearly drill where a fire, a power cut and an injury are handled without the
+  person who knows best.
+
+For an adult living alone, a trained relative who can arrive within minutes counts among the
+people who master a skill. Some talents get a "keep it up" badge after a year, without anything
+being removed.
 
 ![The Healer's tree](competences-soigneur.webp "The Healer and its fourth branch, Accidents and climate: \"×2\" when two people master a skill, an orange \"1\" when only one does. Fictional data.")
 
@@ -311,19 +368,27 @@ stress, which works offline and can be printed:
 - call buttons (15, 112, 18, 17, and 114 by text message, the French emergency numbers) and a
   breathing reminder;
 - folded reflex sheets: **first aid** (cardiac arrest, bleeding, carbon monoxide, heatstroke…) then
-  **situations** (water cut, flood, evacuation, intrusion, lost or hacked phone…), filtered by the
-  household's risks and members;
+  **situations** (water cut, flood, car in floodwater, evacuation, intrusion, lost or hacked
+  phone…), filtered by the household's risks and members;
 - the household's own sheets: contacts, meeting points, who does what, medical sheets;
 - where the equipment is, from the inventory, and the drinking-water supply.
 
-![The Crisis screen on a computer](crise.webp "Emergency numbers first, then the first-aid sheets and the situations that concern this household. Fictional data.")
+![The Crisis screen on a computer](crise.webp "Emergency numbers first, then the first-aid sheets and the situations that concern this household, including the car in floodwater since it declared a car. Fictional data.")
+
+On 8 December, the review of first-aid books found that the French national first-aid
+guidelines, revised in July 2026, change some gestures for children and infants (infant
+compressions with two overlapping thumbs, no more five initial rescue breaths). The Choking and
+Cardiac arrest sheets were rewritten accordingly. No bookshop manual followed them yet: to be
+checked again in early 2027.
+
+![The Car in floodwater sheet](crise-voiture.webp "Five short steps, written to be read under stress: give up on driving through, get out through the window, children from oldest to youngest, and call once outside. The app is in French only.")
 
 ### On the phone, without a network
 
 The app installs on Android like a native app. The engine, the catalogue and the data live on the
 phone: in airplane mode, everything works.
 
-![The app on a phone](telephone.webp "Left, the home screen and its tab bar; right, the Crisis screen with the cardiac-arrest sheet open. Fictional data.")
+![The app on a phone](telephone.webp "Left, the tower and the tab bar; right, the Crisis screen with the cardiac-arrest sheet open, which also covers children. Fictional data.")
 
 It can be installed in two ways, which can be combined:
 
@@ -423,8 +488,8 @@ dangerous. I had it reviewed by a **council of three AI agents**, each with an a
 (self-reliance in rural settings), the Tactician (urban crisis and logistics) and the Sentinel
 (health, vulnerable people, psychology). Each analyses alone, without knowing the others' views;
 the main agent checks their findings in the code, leads the debate and writes a summary that I
-approve or not. Eight councils each have their dated report in the repository, as does the
-Quartermaster's market review.
+approve or not. Eleven councils each have their dated report in the repository, as do the
+Quartermaster's five market reviews.
 
 A few corrections that came out of it:
 
@@ -439,6 +504,9 @@ A few corrections that came out of it:
 | Weapon, alcohol and tobacco cards offered to every household | Weapons only with the matching tag; alcohol, tobacco and self-defence weapons on request |
 | Pepper spray kept in the safe room | Advised against with an asthmatic or a baby, kept out of the confinement room |
 | A ticked talent did not say how many people master it | Now it does; an "every adult" goal is proven only when they are as many as the adults |
+| Tier 9 could be validated with "raising the alarm" alone mastered by two people | Three steps: first-minute skills (tier 5), every life-saving skill (tier 8), a drill without the go-to person (tier 9) |
+| Nothing covered getting out of a car caught in floodwater | A tier 3 goal for households with a car, a talent, window breakers and a Crisis sheet |
+| A home in cross-section proposed to replace the monuments, with a car at tier 7 and a backup server at home | Objects against the catalogue (falling back by bike, a copy away from home); I ended up choosing a plain tower |
 
 {{< alert icon="triangle-exclamation" >}}
 **Known limitation**: these reviews are done by AI agents, not by first-aiders, doctors or
@@ -450,15 +518,16 @@ training nor the authorities' instructions.
 
 ## What's next
 
-The councils left postponed work: lightening level 4 (34 required goals in a flat), tracking
-talents member by member, adapted variants for physical talents (reduced mobility, pregnancy,
+The councils left postponed work: lightening level 4, tracking talents member by member, really
+counting close contacts in the redundancy of life-saving skills, doubling slow skills too
+(preserving, wood heating), explaining in the app a tier lost after a rule change, adapted variants for physical talents (reduced mobility, pregnancy,
 respiratory illness), ordering a domain's trees by living situation, saying where to learn each
 talent, and above all a **review by a first-aider** of the first-aid sheets and the
-Healer's tree. About thirty cards still await their buying guides, and the six new declarable
+Healer's tree. Other cards still await their buying guides, and the six new declarable
 risks do not change the goals offered yet.
 
-The end-to-end scenario (phone and PC, airplane mode, sync) follows the app again; it still has
-to run in continuous integration, where only the front-end tests run today, before each
+The end-to-end scenario (phone and PC, airplane mode, sync) now starts its own server on a
+throwaway database; it still has to run in continuous integration, where only the front-end tests run today, before each
 publication on GitHub Pages. The app has not been tried on an iPhone yet. Then come revalidation
 reminders and a trial on a small home server.
 

@@ -3,8 +3,8 @@ title: "Shelterkwak : la préparation d'un foyer aux crises, suivie palier par p
 date: 2026-11-09
 draft: false
 nature: "produit"
-description: "Une application locale et hors ligne pour suivre la préparation d'un foyer aux crises civiles (coupures, intempéries, évacuation) : 280 objectifs sur 14 axes, neuf paliers qui se gagnent et se perdent, un inventaire en jours d'autonomie dont les objets prouvent les objectifs, un écran pour le jour J, et une version publique qui tourne sans serveur."
-summary: "Application installable sur téléphone, sans compte ni service tiers : un référentiel de 280 objectifs en neuf paliers bloquants, un niveau qui baisse quand les stocks périment, un inventaire en cartes qui calcule les jours d'autonomie et valide ce qu'il prouve, des repères d'achat, un écran Crise hors ligne pour le jour J, et une version publique sur GitHub Pages où les données restent sur l'appareil."
+description: "Une application locale et hors ligne pour suivre la préparation d'un foyer aux crises civiles (coupures, intempéries, évacuation) : 286 objectifs sur 14 axes, neuf paliers qui se gagnent et se perdent, un inventaire en jours d'autonomie dont les objets prouvent les objectifs, un écran pour le jour J, et une version publique qui tourne sans serveur."
+summary: "Application installable sur téléphone, sans compte ni service tiers : un référentiel de 286 objectifs en neuf paliers bloquants, un niveau qui baisse quand les stocks périment, un inventaire en cartes qui calcule les jours d'autonomie et valide ce qu'il prouve, des repères d'achat, un écran Crise hors ligne pour le jour J, et une version publique sur GitHub Pages où les données restent sur l'appareil."
 tags: ["python", "fastapi", "sqlite", "react", "typescript", "pwa", "claude code"]
 featureImage: "carte.png"
 showTableOfContents: true
@@ -20,25 +20,26 @@ peut se synchroniser avec un PC de la maison, ou s'en passer.
     statut="En développement · version publique sans serveur, catalogue revu à chaque conseil"
     periode="Depuis novembre 2026"
     role="Solo : spécification, référentiel, développement"
-    stack="Python 3.13, FastAPI, SQLModel, SQLite, React, TypeScript, Vite, PWA, IndexedDB, GSAP, Tailscale"
+    stack="Python 3.13, FastAPI, SQLModel, SQLite, React, TypeScript, Vite, PWA, IndexedDB, Tailscale"
     code="https://github.com/gwils28/Shelterkwak"
     demo="https://gwils28.github.io/Shelterkwak/" >}}
 
 {{< stats >}}
-{{< stat value="280" label="objectifs" >}}sur 14 axes et 9 paliers, décrits en YAML{{< /stat >}}
+{{< stat value="286" label="objectifs" >}}sur 14 axes et 9 paliers, décrits en YAML{{< /stat >}}
 {{< stat value="2" label="moteurs de calcul" >}}Python et TypeScript, tenus identiques par des cas de test partagés{{< /stat >}}
-{{< stat value="155" label="tests automatisés" >}}98 côté serveur, 57 côté application{{< /stat >}}
+{{< stat value="161" label="tests automatisés" >}}102 côté serveur, 59 côté application{{< /stat >}}
 {{< /stats >}}
 
 {{< note-ia >}}
 
 {{< alert icon="circle-info" >}}
-**Projet en cours.** Cette fiche décrit l'état du dépôt au 26 novembre 2026, vingt-quatre jours
-après le premier commit (23 pull requests fusionnées). Depuis la version précédente de cette fiche
-(14 novembre), l'application a une **version publique** sur GitHub Pages qui fonctionne sans
-serveur, la synchronisation est devenue facultative, l'onglet Foyer explique comment la partager,
-et l'onglet Compétences regroupe ses neuf arbres en **trois domaines**. Les chiffres sont comptés
-dans le catalogue et les tests, et seront mis à jour avec le projet.
+**Projet en cours.** Cette fiche décrit l'état du dépôt au 17 décembre 2026, quarante-cinq jours
+après le premier commit (27 pull requests fusionnées). Depuis la version précédente de cette fiche
+(26 novembre), une **tour d'échecs** remplace les vingt et un monuments, un dixième arbre de
+compétences s'ajoute (Sports de combat), la redondance des gestes vitaux se valide en trois
+marches, l'application apprend à sortir d'une voiture prise par l'eau, et les fiches de premiers
+secours de l'enfant et du nourrisson suivent les références nationales de juillet 2026. Les
+chiffres sont comptés dans le catalogue et les tests, et seront mis à jour avec le projet.
 {{< /alert >}}
 
 {{< alert icon="image" >}}
@@ -122,14 +123,40 @@ L'application est publiée sur GitHub Pages et démarre sans serveur. La synchro
 devient un réglage de l'onglet Foyer, protégé par un jeton. Le scénario de bout en bout est réparé.
 {{< /timelineItem >}}
 
+{{< timelineItem icon="check" header="Les gestes vitaux en trois marches" badge="3 décembre" subheader="Le neuvième conseil" >}}
+Le palier 9 se validait avec un seul talent maîtrisé à deux. La redondance devient trois
+objectifs : les gestes de la première minute au palier 5, tous les gestes vitaux au palier 8, un
+exercice sans la personne qui sait le mieux au palier 9.
+{{< /timelineItem >}}
+
+{{< timelineItem icon="check" header="Sortir d'une voiture prise par l'eau" badge="4 décembre" subheader="Le dixième conseil" >}}
+Un objectif pour les foyers motorisés, un talent, des brise-vitres dans le kit véhicule et une
+fiche Crise.
+{{< /timelineItem >}}
+
+{{< timelineItem icon="check" header="La tour remplace les monuments" badge="4 et 5 décembre" subheader="Le onzième conseil, puis plusieurs maquettes" >}}
+Une seule tour d'échecs de neuf assises, dont on choisit la couleur des briques, remplace les
+vingt et un monuments et leurs animations.
+{{< /timelineItem >}}
+
+{{< timelineItem icon="check" header="Sports de combat et nouveaux repères d'achat" badge="5 au 8 décembre" subheader="Trois revues du marché" >}}
+Un dixième arbre de talents, des cartes de défense visibles sur demande, des repères pour la
+caisse à outils, la porte, l'alarme et la bibliothèque papier.
+{{< /timelineItem >}}
+
+{{< timelineItem icon="check" header="Premiers secours de l'enfant et du nourrisson" badge="8 décembre" subheader="Les références nationales de juillet 2026" >}}
+Les fiches Étouffement et Arrêt cardiaque couvrent l'enfant et le nourrisson, selon les gestes
+révisés en juillet 2026. Le scénario de bout en bout démarre son propre serveur sur une base jetable.
+{{< /timelineItem >}}
+
 {{< /timeline >}}
 
 ## Ce que fait l'application
 
-### Un monument de neuf paliers
+### Une tour de neuf assises
 
-Le niveau du foyer est un monument de neuf paliers, une colonne romaine par défaut. Chaque palier
-correspond à un horizon de résilience :
+Le niveau du foyer est une tour d'échecs de neuf assises, posées une à une. Chaque assise
+correspond à un palier, et chaque palier à un horizon de résilience :
 
 | Niveau | Nom | Ce que le foyer tient |
 |---|---|---|
@@ -147,17 +174,23 @@ Les paliers sont **bloquants** : le niveau 4 n'est atteint que si tous les objec
 niveaux 1 à 4 sont validés, sur tous les axes. Un foyer très avancé sur l'eau mais sans plan
 d'évacuation reste donc au palier de son maillon faible, et l'accueil dit lequel.
 
-![L'accueil : le monument, la prochaine étape et l'autonomie](monument.webp "Le foyer fictif est au niveau 3, à 25 objectifs sur 38 du niveau 4. Le tambour III est fissuré : la validation des batteries externes a expiré et le foyer a jusqu'au 8 décembre pour la refaire. À droite, les actions les plus utiles et les jours d'autonomie.")
+![L'accueil : la tour, la prochaine étape et l'autonomie](tour.webp "Le foyer fictif est au niveau 3, à 22 objectifs sur 39 du niveau 4, dont les briques dorées montrent l'avancement. L'assise III est fissurée : la validation des batteries externes a expiré et le foyer a jusqu'au 3 janvier pour la refaire. À droite, la prochaine étape et les jours d'autonomie. Données fictives.")
 
 Le niveau 9 ne s'achète pas : il demande d'**éprouver** le foyer (7 jours sans eau du réseau,
 72 heures disjoncteur coupé, une évacuation réelle en moins de 15 minutes, un exercice inopiné
 avec son groupe), et presque tous ses critères sont à refaire chaque année.
 
-Le monument se choisit parmi vingt et un : pyramide, arbre, tour Eiffel, Grande Mosquée de
-Djenné, moaï, fusée, volcan sous-marin, phare, chutes d'Iguazú, Burj Khalifa, panier de basket…
-Changer de monument ne change rien au niveau.
+Jusqu'au 5 décembre, le niveau se montrait sous la forme d'un monument au choix parmi vingt et
+un, animés (colonne, pyramide, tour Eiffel, moaï, fusée…), sans lien entre eux ni avec la
+préparation d'un foyer. Le conseil du 4 décembre a jugé une autre idée : le logement du foyer vu
+en coupe, chaque axe représenté par un objet en quatre états. Les trois experts ont approuvé la
+démarche, mais relevé un biais : « le dessin raconte un foyer qui s'équipe, alors que le modèle
+est un foyer qui s'organise ». Ils ont aussi relevé des objets contraires au catalogue, comme une
+caméra, un serveur de sauvegarde à la maison ou un radiateur électrique pendant une coupure. Après
+la maquette révisée, un abri, un dôme, une forteresse et une échelle sobre, j'ai retenu une seule
+tour, sans animation ni décor. Seule personnalisation : la couleur des briques, parmi dix teintes.
 
-![Les vingt et un monuments](monuments.webp "Chaque monument a ses neuf paliers et son couronnement, qui s'illumine au niveau 9.")
+![La tour en quatre couleurs](tour-couleurs.webp "La même tour en brique, ardoise, mousse et nuit : la couleur ne change rien au niveau. Données fictives.")
 
 ### Un niveau qui peut baisser
 
@@ -171,13 +204,13 @@ Le niveau ne se garde pas une fois pour toutes. Il redescend quand :
   nouveaux objectifs.
 
 Pour éviter qu'une seule batterie oubliée fasse tomber plusieurs paliers d'un coup, une validation
-expirée entre d'abord en **sursis** de 30 jours : le tambour se fissure mais reste debout. Les
+expirée entre d'abord en **sursis** de 30 jours : l'assise se fissure mais reste debout. Les
 stocks périmés, eux, n'ont pas de sursis. Ce compromis est sorti du premier conseil : un stock
 non renouvelé n'existe pas, mais une chute brutale fait abandonner l'outil.
 
 ![Le parcours du foyer](parcours.webp "Le foyer fictif monte au niveau 3 début octobre, retombe au niveau 1 quand une grand-mère sous traitement à délivrance limitée le rejoint (de nouveaux objectifs deviennent requis), puis remonte quand elle repart. En dessous, le journal de chaque action.")
 
-### 280 objectifs adaptés au foyer
+### 286 objectifs adaptés au foyer
 
 Les objectifs sont répartis sur 14 axes : eau, alimentation, énergie, santé, abri, sécurité,
 communication, mobilité, compétences, finances, communauté, moral, défense personnelle et
@@ -189,6 +222,10 @@ Un objectif ne s'affiche qu'aux foyers qu'il concerne :
 - **le lieu de vie** : un appartement n'a pas à faire de feu de camp ni à stocker du carburant à
   la cave, mais doit savoir utiliser un réchaud sans s'intoxiquer ;
 - **les membres** : enfant, bébé, senior, animal ;
+- **le véhicule** : un foyer qui déclare une voiture doit savoir faire demi-tour devant une route
+  inondée, reporter un trajet en vigilance orange ou rouge et sortir d'une voiture prise par l'eau.
+  En crue, on meurt surtout en voulant passer, et il reste environ une minute pour sortir par la
+  vitre ;
 - **les particularités de santé** : douze au total, des lunettes au traitement à délivrance
   limitée. Pour les lunettes, une paire de secours et une ordonnance copiée au niveau 2, une paire
   dans le sac d'évacuation au niveau 3, deux paires et un kit de réparation au niveau 5 ;
@@ -205,7 +242,7 @@ la progression des requis, puis des onglets À faire, À revalider et Validés, 
 des groupes repliables. Chaque ligne se déplie sur le pourquoi, le rythme de revalidation, les
 dates et ce qui l'a validée.
 
-![L'onglet Objectifs](objectifs.webp "Le palier IV, Prévoyant, en cours : 25 requis sur 38, quatorze objectifs à faire, filtrables par axe. Données fictives.")
+![L'onglet Objectifs](objectifs.webp "Le palier IV, Prévoyant, en cours : 22 requis sur 39, dix-neuf objectifs à faire, filtrables par axe. Données fictives.")
 
 ![Des objectifs validés par l'inventaire](objectif-preuve.webp "Le palier II, entièrement validé : plusieurs objectifs l'ont été grâce à un objet possédé, au niveau indiqué. Données fictives.")
 
@@ -226,9 +263,10 @@ niveaux (rustique, commun, confirmé, épique, légendaire). Le niveau d'une car
 qualité, de ses options, de la quantité, du contenu minimal (pour une trousse ou un sac) ou, pour
 une réserve, des jours d'autonomie. Les cartes sensibles restent à l'écart : les armes ne
 s'affichent qu'aux foyers qui le déclarent, l'alcool, le tabac et les armes de défense sont « sur
-demande », derrière « Voir aussi ».
+demande », derrière « Voir aussi ». Une case de l'onglet Foyer les affiche toutes, sans les
+compter dans l'avancement.
 
-![L'inventaire en cartes](inventaire.webp "36 cartes possédées sur les 72 qui concernent ce foyer, en couleur avec leur niveau ; les autres restent grisées. Données fictives.")
+![L'inventaire en cartes](inventaire.webp "40 cartes possédées sur les 73 qui concernent ce foyer, en couleur avec leur niveau ; les autres restent grisées. Données fictives.")
 
 ![La fiche d'une réserve](fiche-objet.webp "La réserve d'eau : son niveau découle de l'autonomie (20 jours, niveau confirmé), et la fiche liste les objectifs qu'elle sert, validés ou à faire. Données fictives.")
 
@@ -258,19 +296,21 @@ l'objectif, sauf s'il a aussi été validé à la main.
 Une fiche d'objet ouvre aussi, pour une partie des cartes, des **repères d'achat** palier par
 palier : les critères qui comptent, puis deux ou trois modèles avec une fourchette de prix et le
 marché où on les trouve. Ils viennent d'un expert à part, le Fourrier, chargé d'une revue du
-marché : 70 paliers sur 23 cartes, vérifiés le 9 novembre. La session plafonnait à 200
-recherches web et beaucoup de sites ont refusé l'accès : ce qui n'a pas pu être vérifié est
-resté vide, rien n'a été rempli de mémoire. Une commande liste les repères vérifiés il y a plus
-d'un an.
+marché : 92 paliers sur 29 cartes, dont 70 vérifiés le 9 novembre et les autres en décembre
+(kit véhicule, caisse à outils, porte, alarme, équipement de combat, bibliothèque papier). La
+première session plafonnait à 200 recherches web et beaucoup de sites ont refusé l'accès : ce qui
+n'a pas pu être vérifié est resté vide, rien n'a été rempli de mémoire. Une commande liste les
+repères vérifiés il y a plus d'un an.
 
 ![Les repères d'achat d'une carte](reperes-achat.webp "La radio, au palier confirmé : les critères, le choix du Fourrier et deux autres modèles, avec leur prix et leur marché. « Des repères, pas des obligations. » Données fictives.")
 
 Le garde-manger a un **panier type** au niveau commun : treize denrées pour tenir trois jours sans
 cuisson, avec leur part des calories, leur durée de conservation et des précautions si le foyer
 compte un enfant. Les quantités sont calculées pour le foyer, et une ligne se coche quand un
-article relié est en stock.
+article relié est en stock. Le 3 décembre, le chocolat noir a laissé sa place aux oléagineux
+(amandes, noisettes, noix de cajou) : il doublait une carte de l'inventaire.
 
-![Le panier type du garde-manger](panier-type.webp "Le garde-manger à 15 jours : les cinq niveaux de la réserve, puis le panier type, trois lignes sur treize déjà couvertes. Données fictives.")
+![Le panier type du garde-manger](panier-type.webp "Le panier type pour ce foyer : 18 300 kcal sur trois jours, avec pour chaque denrée sa quantité, sa durée de conservation et une précaution pour Léa quand il en faut une. Données fictives.")
 
 L'état des lieux résume l'inventaire : le maillon faible, l'autonomie par catégorie face aux
 repères de 3 jours, 14 jours, 3 mois et 6 mois, une **projection sur douze mois** qui montre
@@ -279,11 +319,11 @@ les plus utiles.
 
 ![L'état des lieux de l'inventaire](etat-des-lieux.webp "Le maillon faible est le combustible de cuisson (5 jours). Dans la projection, l'eau tombe à zéro à l'automne 2027, quand les bonbonnes périment. Données fictives.")
 
-### Neuf arbres de compétences, en trois domaines
+### Dix arbres de compétences, en trois domaines
 
-Les compétences sont rangées en neuf spécialités (condition physique, soigneur, bricoleur,
+Les compétences sont rangées en dix spécialités (condition physique, soigneur, bricoleur,
 cuisinier, protecteur, rassembleur…), chacune un arbre de talents en cinq rangs, sur trois ou
-quatre branches : 121 talents dans la grille. Un talent se coche quand ses prérequis sont acquis,
+quatre branches : 136 talents en tout. Un talent se coche quand ses prérequis sont acquis,
 avec ce qui le prouve (un diplôme, une épreuve), une date et le **nombre de personnes du foyer**
 qui le maîtrisent.
 
@@ -296,13 +336,31 @@ trois grilles de 20 cases n'en offrent que 60 pour 121 talents, et les premiers 
 talent n'a changé d'arbre, pour que personne ne perde un rang déjà gagné. Chaque domaine affiche
 sa progression et « À ta portée » : six talents disponibles au plus, les gestes vitaux d'abord.
 
+Le 5 décembre, un dixième arbre rejoint Protéger : **Sports de combat**, en trois branches
+(pieds-poings, corps à corps et sol, self-défense réaliste). Ses trois objectifs sont des bonus :
+ils ne bloquent aucun palier, et la règle de l'axe Défense reste de fuir et d'alerter.
+
+![L'onglet Compétences](competences.webp "17 talents acquis sur 133 pour un appartement ; huit talents critiques acquis, dont cinq ont un remplaçant. Le domaine Protéger est ouvert, avec ses talents à portée et ses quatre arbres. Données fictives.")
+
+![L'arbre Sports de combat](combat.webp "Rang I acquis sur deux branches : la garde et les chutes. Le dernier rang, le combat sous stress, prouve l'objectif bonus de sparring. Données fictives.")
+
 Neuf gestes vitaux sont **critiques** (alerter, gestes qui sauvent, PSC1, couper l'eau et
 l'électricité, le réchaud, un feu qui démarre, sortir de la fumée, chaleur et froid, traiter
-l'eau) : en tête de l'onglet, l'application dit combien ont un remplaçant, et le foyer qui les
-double tous valide l'objectif de redondance. Certains talents portent un badge « à entretenir »
-au bout d'un an, sans rien retirer.
+l'eau) : en tête de l'onglet, l'application dit combien ont un remplaçant. Le conseil du
+3 décembre a constaté que l'objectif de redondance, au palier 9, se validait avec le seul talent
+« Alerter » coché à deux : le foyer choisissait ce qu'il doublait. Il est devenu trois marches :
 
-![L'onglet Compétences](competences.webp "Douze talents acquis sur 119 pour un appartement ; cinq talents critiques sur six ont un remplaçant, une seule personne sait sortir de la fumée. Le domaine Protéger est ouvert, avec ses talents à portée et ses trois arbres. Données fictives.")
+- **palier 5** : les gestes de la première minute (alerter, couper l'essentiel, un feu qui
+  démarre, sortir de la fumée, la combustion en sécurité) maîtrisés par au moins deux personnes. « Dans un
+  incendie ou une intoxication au CO, la seule personne qui sait est souvent la victime » ;
+- **palier 8** : tous les gestes vitaux du lieu de vie maîtrisés à deux. Un geste visé et non
+  acquis bloque désormais la preuve ;
+- **palier 9** : un exercice annuel où un départ de feu, une coupure et un blessé sont gérés sans
+  la personne qui sait le mieux.
+
+Pour un adulte seul, un proche formé et joignable en quelques minutes compte parmi les personnes
+qui maîtrisent un geste. Certains talents portent un badge « à entretenir » au bout d'un an, sans
+rien retirer.
 
 ![L'arbre du Soigneur](competences-soigneur.webp "Le Soigneur et sa quatrième branche, Accidents et climat : « ×2 » quand deux personnes maîtrisent un geste, « 1 » en orange quand une seule le sait. Données fictives.")
 
@@ -313,19 +371,28 @@ personne sous stress, qui fonctionne hors ligne et s'imprime :
 
 - les boutons d'appel (15, 112, 18, 17, et le 114 par SMS) et un rappel de respiration ;
 - les fiches réflexes, repliées : **premiers secours** (arrêt cardiaque, hémorragie, monoxyde de
-  carbone, coup de chaleur…) puis **situations** (coupure d'eau, inondation, évacuation,
-  intrusion, téléphone perdu ou piratage…), filtrées selon les risques et les membres du foyer ;
+  carbone, coup de chaleur…) puis **situations** (coupure d'eau, inondation, voiture dans l'eau,
+  évacuation, intrusion, téléphone perdu ou piratage…), filtrées selon les risques et les membres
+  du foyer ;
 - les fiches du foyer : contacts, points de rendez-vous, qui fait quoi, fiches médicales ;
 - où est le matériel, d'après l'inventaire, et les réserves en eau de boisson seule.
 
-![L'écran Crise sur ordinateur](crise.webp "Les numéros d'urgence d'abord, puis les fiches de premiers secours et les situations qui concernent ce foyer. Données fictives.")
+![L'écran Crise sur ordinateur](crise.webp "Les numéros d'urgence d'abord, puis les fiches de premiers secours et les situations qui concernent ce foyer, dont la voiture dans l'eau puisqu'il a déclaré un véhicule. Données fictives.")
+
+Le 8 décembre, la revue des livres de secourisme a relevé que les références nationales des
+premiers secours citoyens, révisées en juillet 2026, changent des gestes chez l'enfant et le
+nourrisson (compressions du nourrisson avec deux pouces superposés, plus de cinq insufflations
+au départ). Les fiches Étouffement et Arrêt cardiaque ont été réécrites en conséquence. Aucun
+manuel de librairie conforme n'existait encore : c'est à revérifier début 2027.
+
+![La fiche Voiture dans l'eau](crise-voiture.webp "Cinq étapes courtes, pensées pour être lues sous stress : renoncer à passer, sortir par la vitre, les enfants du plus grand au plus petit, et appeler une fois dehors.")
 
 ### Sur le téléphone, sans réseau
 
 L'application s'installe sur Android comme une application. Le moteur, le catalogue et les
 données vivent sur le téléphone : en mode avion, tout fonctionne.
 
-![L'application sur téléphone](telephone.webp "À gauche, l'accueil et sa barre d'onglets ; à droite, l'écran Crise avec la fiche Arrêt cardiaque ouverte. Données fictives.")
+![L'application sur téléphone](telephone.webp "À gauche, la tour et la barre d'onglets ; à droite, l'écran Crise avec la fiche Arrêt cardiaque ouverte, qui couvre aussi l'enfant. Données fictives.")
 
 Elle s'installe de deux façons, cumulables :
 
@@ -431,8 +498,8 @@ peut être dangereux. Je l'ai fait relire par un **conseil de trois agents IA**,
 angle : le Pisteur (autonomie en milieu rural), le Tacticien (crise urbaine et logistique) et la
 Sentinelle (santé, publics vulnérables, psychologie). Chacun analyse seul, sans connaître l'avis
 des autres ; l'agent principal vérifie leurs constats dans le code, mène le débat et rédige une
-synthèse que je valide ou non. Huit conseils ont chacun leur compte rendu daté dans le dépôt,
-comme la revue du marché du Fourrier.
+synthèse que je valide ou non. Onze conseils ont chacun leur compte rendu daté dans le dépôt,
+comme les cinq revues du marché du Fourrier.
 
 Quelques corrections qui en sont sorties :
 
@@ -447,6 +514,9 @@ Quelques corrections qui en sont sorties :
 | Des cartes d'armes, d'alcool et de tabac proposées à tous les foyers | Les armes seulement avec le tag correspondant ; alcool, tabac et armes de défense sur demande |
 | Une bombe lacrymogène rangée dans la pièce refuge | Déconseillée avec un asthmatique ou un bébé, hors de la pièce de confinement |
 | Un talent coché ne disait pas combien de personnes le maîtrisent | On l'indique ; un objectif « chaque adulte » n'est prouvé que si elles sont aussi nombreuses que les adultes |
+| Le palier 9 se validait avec le seul talent « Alerter » maîtrisé à deux | Trois marches : gestes de la première minute (palier 5), tous les gestes vitaux (palier 8), exercice sans le référent (palier 9) |
+| Rien ne couvrait la sortie d'une voiture prise par l'eau | Un objectif au palier 3 pour les foyers motorisés, un talent, des brise-vitres et une fiche Crise |
+| Un logement en coupe proposé pour remplacer les monuments, avec une voiture au palier 7 et un serveur de sauvegarde à la maison | Objets contraires au catalogue (repli à vélo, copie hors du domicile) ; j'ai fini par choisir une tour sobre |
 
 {{< alert icon="triangle-exclamation" >}}
 **Limite connue** : ces relectures sont faites par des agents IA, pas par des secouristes, des
@@ -459,17 +529,19 @@ des autorités.
 
 ## La suite
 
-Les conseils ont laissé des chantiers reportés : alléger le niveau 4 (34 objectifs requis en
-appartement), suivre les talents membre par membre, des variantes adaptées pour les talents
+Les conseils ont laissé des chantiers reportés : alléger le niveau 4, suivre les talents membre
+par membre, compter vraiment le réseau proche dans la redondance des gestes vitaux, doubler aussi
+les savoirs lents (conserves, chauffage au bois), des variantes adaptées pour les talents
 physiques (mobilité réduite, grossesse, maladie respiratoire), ordonner les arbres d'un domaine
-selon le lieu de vie, dire où apprendre chaque talent, et surtout une **relecture par un
-secouriste** des fiches de premiers secours et de l'arbre du Soigneur. Une trentaine de cartes
-attendent encore leurs repères d'achat, et les six nouveaux risques déclarables ne changent pas
-encore les objectifs proposés.
+selon le lieu de vie, dire où apprendre chaque talent,
+expliquer dans l'application une redescente de palier due à un changement de règle, et surtout
+une **relecture par un secouriste** des fiches de premiers secours et de l'arbre du Soigneur.
+D'autres cartes attendent leurs repères d'achat, et les six nouveaux risques déclarables ne
+changent pas encore les objectifs proposés.
 
-Le scénario de bout en bout (téléphone et PC, mode avion, synchronisation) suit de nouveau
-l'application ; il reste à le faire tourner en intégration continue, où seuls les tests du front
-passent aujourd'hui, avant chaque publication sur GitHub Pages. L'application n'a pas encore été
+Le scénario de bout en bout (téléphone et PC, mode avion, synchronisation) démarre désormais son
+propre serveur sur une base jetable ; il reste à le faire tourner en intégration continue, où
+seuls les tests du front passent aujourd'hui, avant chaque publication sur GitHub Pages. L'application n'a pas encore été
 essayée sur iPhone. Restent ensuite les rappels de revalidation et un essai sur un petit serveur
 domestique.
 
