@@ -8,9 +8,9 @@
         {{ .Title | emojify }}
       </h1>
     </header>
-    <div class="mt-8">
+    <div class="mt-8 vc-entete">
       {{ partial "video-contrebasse.html" (dict "format" "scene") }}
-      <div class="mt-6">
+      <div>
         <div class="font-semibold leading-6 text-neutral-800 dark:text-neutral-300">
           {{ site.Params.Author.name }}
         </div>

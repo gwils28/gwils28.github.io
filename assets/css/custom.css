@@ -2491,7 +2491,13 @@ span.menu-groupe { display: contents; }
 }
 .vc--rond { width: 11rem; height: 11rem; margin-bottom: 0.75rem; }
 .vc--rond video { border-radius: 50%; }
-.vc--scene { max-width: 48rem; aspect-ratio: 16 / 9; }
+.vc--scene { width: 100%; max-width: 30rem; aspect-ratio: 16 / 9; }
+/* À propos : identité à droite de la scène, dessous sur petit écran, pour que
+   le premier paragraphe soit visible sans défiler. */
+.vc-entete { display: grid; gap: 1.25rem; }
+@media (min-width: 768px) {
+  .vc-entete { grid-template-columns: 30rem 1fr; gap: 1.75rem; align-items: center; }
+}
 .vc--scene video { border-radius: 1rem; }
 .vc-bouton {
   position: absolute;
