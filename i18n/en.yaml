@@ -12,9 +12,10 @@ accueil.articles: "Latest posts"
 accueil.projets: "Recent projects"
 accueil.voir_tout: "See all"
 
-projets.produit.titre: "Products"
+projets.onglets: "Projects sections"
+projets.produit.titre: "Products & SaaS"
 projets.produit.intro: "Projects designed to meet a real need (finished or in progress...)"
-projets.labo.titre: "Lab"
+projets.labo.titre: "R&D Lab"
 projets.labo.intro: "Projects to learn and master a technology or a concept."
 
 articles.veille.titre: "Tech watch"

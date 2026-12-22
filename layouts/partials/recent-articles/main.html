@@ -3,9 +3,10 @@
   projets, au lieu d'une grille unique qui mélangeait les deux sections.
   Chaque bloc a son titre et son lien « Voir tout » vers sa section.
 
-  Le bloc projets se lit en deux rangées, Produits puis Labo (paramètre
-  « nature », défaut produit), comme la page Projets ; chaque rangée a un
-  intertitre repris de l'étiquette des cartes (losange plein ou évidé).
+  Le bloc projets se lit en deux rangées, Produits & SaaS puis R&D Lab
+  (paramètre « nature », défaut produit), comme les deux onglets de la page
+  Projets ; chaque rangée a un intertitre au style de l'étiquette des cartes
+  (losange plein ou évidé), qui mène à son onglet.
 
   Le bloc articles ne montre que la veille (genre « veille » d'après la
   première catégorie, partials/functions/genre-article.html) : les articles
@@ -41,10 +42,10 @@
               {{ $produits = $produits | append . }}
             {{ end }}
           {{ end }}
-          {{ range $rangee := slice (dict "nature" "produit" "pages" $produits) (dict "nature" "labo" "pages" $labos) }}
+          {{ range $rangee := slice (dict "nature" "produit" "page" "/projects" "pages" $produits) (dict "nature" "labo" "page" "/projects/lab" "pages" $labos) }}
             {{ with $rangee.pages }}
               <div class="accueil-rangee">
-                <h3 class="type-contenu type-contenu--projet type-contenu--{{ $rangee.nature }}">{{ i18n (printf "projets.%s.titre" $rangee.nature) }}</h3>
+                <h3 class="type-contenu type-contenu--projet type-contenu--{{ $rangee.nature }}"><a class="hover:underline" href="{{ (site.GetPage $rangee.page).RelPermalink }}">{{ i18n (printf "projets.%s.titre" $rangee.nature) }}</a></h3>
                 <div class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
                   {{ range first $n . }}
                     {{ partial "article-link/card.html" . }}

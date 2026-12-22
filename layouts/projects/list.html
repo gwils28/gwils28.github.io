@@ -1,52 +1,48 @@
-{{/* Projets : deux blocs au lieu d'une grille unique, choisis par le
-     paramètre « nature » de chaque projet (défaut : produit).
-       produit  projet abouti, jusqu'au SaaS : en premier, grandes cartes ;
-       labo     projet pour apprendre une techno ou un concept : en dessous,
-                cartes plus compactes.
-     L'en-tête et l'intro reprennent _default/list.html du thème. Pas de
-     pagination : la section reste courte. Un bloc vide n'est pas affiché. */}}
+{{/* Projets : deux pages, présentées en onglets (partials/onglets-projets),
+     qui se partagent les projets selon leur paramètre « nature » (défaut :
+     produit).
+       /projects/      Produits & SaaS : nature « produit », grandes cartes ;
+       /projects/lab/  R&D Lab : nature « labo », cartes plus compactes.
+     Les fiches restent toutes dans content/projects/<slug>/ : changer la
+     nature d'un projet le change d'onglet, pas d'adresse. Le titre et
+     l'intro communs viennent de content/projects/_index.md, l'accroche de
+     chaque onglet de projets.<nature>.intro (i18n). Pas de pagination, ni de
+     fil d'Ariane : il décalerait la barre d'onglets d'une page à l'autre. */}}
 {{ define "main" }}
+  {{ $rubrique := site.GetPage "/projects" }}
+  {{ $nature := "produit" }}
+  {{ $grille := "sm:grid-cols-2" }}
+  {{ if ne .RelPermalink $rubrique.RelPermalink }}
+    {{ $nature = "labo" }}
+    {{ $grille = "sm:grid-cols-2 md:grid-cols-3" }}
+  {{ end }}
+
   <header>
-    {{ if .Params.showBreadcrumbs | default (site.Params.list.showBreadcrumbs | default false) }}
-      {{ partial "breadcrumbs.html" . }}
-    {{ end }}
-    <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title | emojify }}</h1>
+    <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ $rubrique.Title | emojify }}</h1>
   </header>
 
-  <section class="prose max-w-prose dark:prose-invert mb-10">
-    {{ .Content }}
+  {{ partial "onglets-projets.html" . }}
+
+  <section class="prose max-w-prose dark:prose-invert">
+    {{ $rubrique.Content }}
   </section>
 
-  {{ $projets := .Pages.ByDate.Reverse }}
-  {{ $produits := slice }}
-  {{ $labos := slice }}
-  {{ range $projets }}
-    {{ if eq (.Params.nature | default "produit") "labo" }}
-      {{ $labos = $labos | append . }}
-    {{ else }}
-      {{ $produits = $produits | append . }}
+  <p class="jz-accroche bk-accroche">{{ i18n (printf "projets.%s.intro" $nature) }}</p>
+
+  {{ $projets := slice }}
+  {{ range $rubrique.RegularPages.ByDate.Reverse }}
+    {{ if eq (.Params.nature | default "produit") $nature }}
+      {{ $projets = $projets | append . }}
     {{ end }}
   {{ end }}
 
-  {{ range $bloc := slice
-      (dict "nature" "produit" "pages" $produits "grille" "sm:grid-cols-2")
-      (dict "nature" "labo" "pages" $labos "grille" "sm:grid-cols-2 md:grid-cols-3") }}
-    {{ with $bloc.pages }}
-      <section class="projets-bloc projets-bloc--{{ $bloc.nature }}">
-        <div class="projets-bloc-entete">
-          <h2 class="text-2xl font-extrabold">{{ i18n (printf "projets.%s.titre" $bloc.nature) }}</h2>
-          <p>{{ i18n (printf "projets.%s.intro" $bloc.nature) }}</p>
-        </div>
-        <div class="w-full grid gap-4 {{ $bloc.grille }}">
-          {{ range . }}
-            {{ partial "article-link/card.html" . }}
-          {{ end }}
-        </div>
-      </section>
-    {{ end }}
-  {{ end }}
-
-  {{ if not $projets }}
+  {{ with $projets }}
+    <section class="w-full grid gap-4 {{ $grille }}">
+      {{ range . }}
+        {{ partial "article-link/card.html" . }}
+      {{ end }}
+    </section>
+  {{ else }}
     <section class="mt-10 prose dark:prose-invert">
       <p class="py-8 border-t"><em>{{ i18n "list.no_articles" | emojify }}</em></p>
     </section>

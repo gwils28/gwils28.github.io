@@ -856,9 +856,7 @@ button.portrait-carte:focus-visible { outline: none; }
 }
 .dark .type-contenu--labo::before { box-shadow: inset 0 0 0 1.5px rgb(var(--color-primary-400)); }
 
-/* --- Pages Projets et Articles : blocs Produits puis Labo
-   (layouts/projects/list.html), Veille puis Méthode (layouts/posts/list.html,
-   qui reprend les mêmes classes). */
+/* --- Page Articles : blocs Veille puis Méthode (layouts/posts/list.html). */
 .projets-bloc + .projets-bloc { margin-top: 3.5rem; }
 .projets-bloc-entete { margin-bottom: 1.5rem; }
 .projets-bloc-entete p {

@@ -1,0 +1,14 @@
+{{/* Barre d'onglets de la rubrique Projets, même style que le carnet jazz
+     (.jz-onglets) : « Produits & SaaS » (/projects/) et « R&D Lab »
+     (/projects/lab/). Chaque onglet est une vraie page ; les libellés
+     viennent de projets.<nature>.titre (i18n). */}}
+<nav class="jz-onglets" aria-label="{{ i18n "projets.onglets" }}">
+  {{- range slice (dict "page" "/projects" "nature" "produit") (dict "page" "/projects/lab" "nature" "labo") }}
+    {{- $nature := .nature }}
+    {{- with site.GetPage .page }}
+      {{- $actif := eq .RelPermalink $.RelPermalink }}
+      <a href="{{ .RelPermalink }}" class="jz-onglet{{ if $actif }} is-active{{ end }}"
+        {{- if $actif }} aria-current="page"{{ end }}>{{ i18n (printf "projets.%s.titre" $nature) }}</a>
+    {{- end }}
+  {{- end }}
+</nav>

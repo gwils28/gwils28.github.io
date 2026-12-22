@@ -2,7 +2,7 @@
 title: "{{ replace .File.ContentBaseName "-" " " | title }}"
 date: {{ .Date }}
 draft: true
-nature: "labo"           # projet d'apprentissage : bloc Labo de /projects
+nature: "labo"           # projet d'apprentissage : onglet R&D Lab, /projects/lab/
 description: ""          # une phrase : ce que je voulais apprendre
 summary: ""
 tags: []                 # la techno visée : ["rust", "wasm"]

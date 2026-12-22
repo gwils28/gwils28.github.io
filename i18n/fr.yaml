@@ -12,9 +12,10 @@ accueil.articles: "Derniers articles"
 accueil.projets: "Projets récents"
 accueil.voir_tout: "Voir tout"
 
-projets.produit.titre: "Produits"
+projets.onglets: "Rubriques des projets"
+projets.produit.titre: "Produits & SaaS"
 projets.produit.intro: "Des projets, pensés pour couvrir un besoin réel (aboutis ou en cours...)"
-projets.labo.titre: "Labo"
+projets.labo.titre: "R&D Lab"
 projets.labo.intro: "Des projets pour apprendre et maîtriser une techno ou un concept."
 
 articles.veille.titre: "Veille"
