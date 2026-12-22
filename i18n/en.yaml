@@ -77,3 +77,9 @@ vues.titre_cumul: "Cumulative visits: previous counter up to {{ .Date }}, then G
 vues.compte:
   one: "{{ .Nombre }} view"
   other: "{{ .Nombre }} views"
+
+video.description: "Duck in a straw hat playing the double bass on a jazz stage"
+video.lire: "Play the video"
+video.pause: "Pause the video"
+video.son_activer: "Listen to the double bass"
+video.son_couper: "Mute"

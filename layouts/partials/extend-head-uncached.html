@@ -10,6 +10,7 @@
   jazz-tri.js    mélange ou trie les disques de l'onglet Albums.
   cv-bascule.js  bascule du CV entre expériences salariées et freelance.
   portrait-retourne.js  retourne les cartes du portrait chinois (À propos).
+  video-contrebasse.js  lecture et son de la vidéo (accueil et À propos).
 */}}
 {{ if or (eq .Section "jazz") (eq .Path "/charte") }}
 <link
@@ -30,6 +31,11 @@
 {{ end }}
 {{ if eq .Path "/about" }}
 {{ with resources.Get "js/portrait-retourne.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}
+{{ end }}
+{{ if or .IsHome (eq .Path "/about") }}
+{{ with resources.Get "js/video-contrebasse.js" | minify | fingerprint }}
 <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
 {{ end }}
 {{ end }}

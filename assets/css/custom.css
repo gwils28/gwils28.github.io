@@ -2478,3 +2478,46 @@ span.menu-groupe { display: contents; }
   color: rgb(var(--color-primary-300));
   background: rgba(var(--color-primary-500), 0.2);
 }
+
+/* Vidéo du contrebassiste : ronde sur l'accueil, scène large sur À propos
+   (partials/video-contrebasse.html). */
+.vc { position: relative; }
+.vc video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+}
+.vc--rond { width: 11rem; height: 11rem; margin-bottom: 0.75rem; }
+.vc--rond video { border-radius: 50%; }
+.vc--scene { max-width: 48rem; aspect-ratio: 16 / 9; }
+.vc--scene video { border-radius: 1rem; }
+.vc-bouton {
+  position: absolute;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid #f3e6cf;
+  border-radius: 50%;
+  background: #2b2118;
+  color: #f3e6cf;
+  cursor: pointer;
+}
+.vc-bouton[hidden] { display: none; }
+.vc-bouton:hover { background: #4a3826; }
+.vc-bouton:focus-visible {
+  outline: 3px solid rgb(var(--color-primary-500));
+  outline-offset: 2px;
+}
+.vc-bouton svg { width: 1.2rem; height: 1.2rem; }
+.vc-lecture { left: 0; }
+.vc-son { right: 0; }
+.vc--scene .vc-bouton { bottom: 0.75rem; }
+.vc--scene .vc-lecture { left: auto; right: 3.75rem; }
+.vc--scene .vc-son { right: 0.75rem; }
+.vc-bouton .vc-actif,
+.vc-bouton.est-actif .vc-inactif { display: none; }
+.vc-bouton.est-actif .vc-actif { display: block; }

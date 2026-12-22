@@ -78,3 +78,9 @@ vues.titre_cumul: "Visites cumulées : ancien compteur jusqu'au {{ .Date }}, pui
 vues.compte:
   one: "{{ .Nombre }} vue"
   other: "{{ .Nombre }} vues"
+
+video.description: "Canard au chapeau de paille jouant de la contrebasse sur une scène de jazz"
+video.lire: "Lire la vidéo"
+video.pause: "Mettre la vidéo en pause"
+video.son_activer: "Écouter la contrebasse"
+video.son_couper: "Couper le son"

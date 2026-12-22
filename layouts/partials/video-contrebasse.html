@@ -1,0 +1,36 @@
+{{/*
+  Le canard contrebassiste animé, en boucle et muet au départ.
+  Paramètre `format` : "rond" (accueil, à la place de la photo de profil)
+  ou "scene" (page À propos, décor complet).
+
+  Les navigateurs bloquent la lecture automatique avec son : le bouton
+  haut-parleur active le son et reprend le morceau au début. Sans JavaScript,
+  ou si le visiteur demande moins d'animations, l'image fixe reste affichée.
+  Comportement : assets/js/video-contrebasse.js ; styles : .vc-* (custom.css).
+*/}}
+{{ $format := .format }}
+{{ $video := resources.Get (printf "video/contrebasse-%s.mp4" $format) | fingerprint }}
+{{ $affiche := resources.Get (printf "video/contrebasse-%s.jpg" $format) }}
+{{ $webp := $affiche.Resize (printf "%dx webp q85" $affiche.Width) }}
+<div class="vc vc--{{ $format }}" data-vc>
+  <video
+    muted
+    loop
+    playsinline
+    preload="none"
+    width="{{ $affiche.Width }}"
+    height="{{ $affiche.Height }}"
+    poster="{{ $webp.RelPermalink }}"
+    src="{{ $video.RelPermalink }}"
+    aria-label="{{ i18n "video.description" }}"></video>
+  <button type="button" class="vc-bouton vc-lecture" hidden
+    aria-label="{{ i18n "video.lire" }}" data-actif="{{ i18n "video.pause" }}" data-inactif="{{ i18n "video.lire" }}">
+    <svg class="vc-inactif" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+    <svg class="vc-actif" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+  </button>
+  <button type="button" class="vc-bouton vc-son" hidden
+    aria-label="{{ i18n "video.son_activer" }}" data-actif="{{ i18n "video.son_couper" }}" data-inactif="{{ i18n "video.son_activer" }}">
+    <svg class="vc-inactif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+    <svg class="vc-actif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/></svg>
+  </button>
+</div>
