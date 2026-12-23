@@ -23,7 +23,11 @@ layer by layer, and what is left to repair afterwards?
 This post distils **two weeks of hands-on research** (15 to 29 July 2026, 31 commits) into
 **information retrieval for RAG** (*Retrieval-Augmented Generation*: search for passages, paste them
 into the prompt, let the model answer). I am comfortable with statistics and machine learning, but I
-was a beginner in information retrieval. So I worked in four stages: read the sources and rewrite the
+was close to a beginner in information retrieval. I had picked up the basics by studying Chip Huyen's
+*AI Engineering*, and put my
+[practical work online](https://github.com/gwils28/AI_Engineering__ByTheBook): BM25, hybrid search,
+reranking, tried out on a small corpus of ten documents. I still had to test them on real reports, with
+a measurement protocol. I worked in four stages: read the sources and rewrite the
 building blocks, set up a benchmark on financial reports, plug in a generator and an agent, then
 compare the whole with a literature survey. The code, protocols and results are in the
 [contextual-retrieval](https://github.com/gwils28/contextual-retrieval) repository. The figures are

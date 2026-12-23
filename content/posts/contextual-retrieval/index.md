@@ -23,7 +23,11 @@ réparer la recherche, couche par couche, et que reste-t-il à réparer ensuite 
 Cet article restitue **deux semaines de veille active** (du 15 au 29 juillet 2026, 31 commits) sur la
 **recherche d'information pour le RAG** (*Retrieval-Augmented Generation* : on cherche des passages,
 on les colle dans le prompt, le modèle répond). Je suis à l'aise avec la statistique et le machine
-learning, mais je partais débutant en recherche d'information. J'ai donc procédé en quatre temps :
+learning, mais je partais presque débutant en recherche d'information. J'en avais acquis les notions en
+étudiant *AI Engineering* de Chip Huyen, dont j'ai mis les
+[travaux pratiques en ligne](https://github.com/gwils28/AI_Engineering__ByTheBook) : BM25, recherche
+hybride, reranking, essayés sur un petit corpus de dix documents. Il me restait à les éprouver sur de
+vrais rapports, avec un protocole de mesure. J'ai procédé en quatre temps :
 lire les sources et réécrire les briques de base, monter un banc d'essai sur des rapports financiers,
 brancher un générateur et un agent, puis confronter le tout à une revue de littérature. Le code, les
 protocoles et les résultats sont dans le dépôt
