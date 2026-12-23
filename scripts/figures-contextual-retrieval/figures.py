@@ -3,9 +3,10 @@
 Usage, depuis un dossier de travail qui contient toy.json (à côté de ce script) et le dépôt
 gwils28/contextual-retrieval cloné sous le nom « cr » (uv sync) :
     mkdir figs && cr/.venv/bin/python figures.py [nom_de_figure ...]
+    cr/.venv/bin/python figures.py --en    (version anglaise, suffixe -en, libellés dans labels_en.json)
 Les PNG sortent dans figs/, à convertir en WebP pour le bundle de l'article.
 """
-import json, sys
+import json, re, sys
 from pathlib import Path
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, numpy as np, pandas as pd
@@ -27,15 +28,45 @@ def title(fig,t,s=None):
     fig.text(.03,1-.18/h,t,fontsize=16.5,fontweight="bold",va="top")
     if s: fig.text(.03,1-.58/h,s,fontsize=11,color=INK2,va="top")
 from matplotlib.text import Text
+def tr(f,name):
+    """Version anglaise d'un texte : libellé exact (labels_en.json), sinon conversion des nombres et des unités."""
+    if not f.strip(): return f
+    e=EN.get(f)
+    if e is None:
+        e=re.sub(r"(?<=\d),(?=\d)",".",f)
+        e=re.sub(r"(?<=\d) (?=\d{3}\b)",",",e).replace(" %","%")
+        e=re.sub(r"(\d[\d.]*) \$",r"$\1",e) if re.match(r"\d[\d.]* \$,",e) else e
+        for x,y in EN_PARTS.items(): e=e.replace(x,y)
+    if re.search(r"[à-ÿÀ-ÖØ-Ý«»]| [:;?!]|\b(le|la|les|des|une|par|sur|et|contexte|hybride|recherches|lectures|ligne|rachat)\b",e): MISSING.append((name,f))
+    return e
+def translate(fig,name):
+    """Traduit textes et graduations ; les graduations passent par leur formateur, qui les régénère à chaque tracé."""
+    from matplotlib.ticker import FixedFormatter, FuncFormatter
+    fig.canvas.draw(); ticks,done=set(),set()
+    for ax in fig.axes:
+        for a in (ax.xaxis,ax.yaxis):
+            ticks|={id(t) for t in a.get_ticklabels()}
+            f=a.get_major_formatter()
+            if id(f) in done: continue
+            done.add(id(f))
+            if isinstance(f,FixedFormatter): f.seq=[tr(str(x),name) for x in f.seq]
+            elif isinstance(f,FuncFormatter): f.func=lambda x,p,g=f.func: tr(g(x,p),name)
+            elif any(re.search("[a-zA-Z]{2}|,",t.get_text()) for t in a.get_ticklabels()): MISSING.append((name,"graduations "+type(f).__name__))
+    for t in fig.findobj(Text):
+        if id(t) not in ticks: t.set_text(tr(t.get_text(),name))
 def save(fig,name):
+    if LANG=="en": translate(fig,name)
     for t in fig.findobj(Text): t.set_fontsize(t.get_fontsize()*(1.0 if "Mono" in str(t.get_fontfamily()) else 1.13))
-    fig.savefig(OUT/f"{name}.png",dpi=160); plt.close(fig)
+    fig.savefig(OUT/f"{name}{'-en' if LANG=='en' else ''}.png",dpi=160); plt.close(fig)
 def canvas(w,h):
     fig=plt.figure(figsize=(w,h)); ax=fig.add_axes([0,0,1,1]); ax.set_xlim(0,w); ax.set_ylim(0,h); ax.axis("off"); return fig,ax
 def box(ax,x,y,w,h,fc="white",ec=GRID,lw=1.4,r=.09,**k):
     ax.add_patch(FancyBboxPatch((x+r,y+r),w-2*r,h-2*r,boxstyle=f"round,pad={r},rounding_size={r}",fc=fc,ec=ec,lw=lw,**k))
 def arrow(ax,a,b,c=INK2,lw=1.8,**k): ax.add_patch(FancyArrowPatch(a,b,arrowstyle="-|>",mutation_scale=15,color=c,lw=lw,shrinkA=0,shrinkB=0,**k))
-F={}
+F={}; MISSING=[]
+LANG="en" if "--en" in sys.argv else "fr"
+_L=json.load(open(Path(__file__).with_name("labels_en.json"))) if LANG=="en" else {}
+EN,EN_PARTS=_L.get("exact",{}),_L.get("parts",{})
 def figure(f): F[f.__name__]=f; return f
 
 @figure
@@ -386,4 +417,5 @@ def layer_economics():
     for a,t in zip(axs,("Gain (non significatif pour l'agent)","Latence médiane ajoutée (échelle log)")): a.set_xticks([]); a.spines[["left","bottom"]].set_visible(False); a.set_title(t,loc="left",fontsize=12.5,fontweight="bold")
     save(fig,"layer_economics")
 
-for n in (sys.argv[1:] or F): F[n]()
+for n in ([a for a in sys.argv[1:] if a!="--en"] or F): F[n]()
+for m in dict.fromkeys(MISSING): print("non traduit :",m)

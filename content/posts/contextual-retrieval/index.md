@@ -348,8 +348,13 @@ chaque nombre cite le chunk dont il est tiré, et du code l'exécute.
 
 ```json
 {"status": "answer",
- "steps": [{"op": "subtract", "arg1": "5829", "arg1_chunk": 2, "arg2": "5735", "arg2_chunk": 2},
-           {"op": "divide",   "arg1": "#0",   "arg1_chunk": 0, "arg2": "5735", "arg2_chunk": 2}]}
+ "steps": [
+  {"op": "subtract",
+   "arg1": "5829", "arg1_chunk": 2,
+   "arg2": "5735", "arg2_chunk": 2},
+  {"op": "divide",
+   "arg1": "#0", "arg1_chunk": 0,
+   "arg2": "5735", "arg2_chunk": 2}]}
 ```
 
 Ce format vient de quatre versions du prompt, mises au point sur 100 questions de développement. Les
