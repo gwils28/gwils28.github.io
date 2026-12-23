@@ -481,6 +481,10 @@ only act on the remaining 6%: it is the reading that needs work.
 
 ## Reproduce and go further
 
+The next step is in the
+[Armor Gestion Lab page]({{< relref "/projects/armor-gestion-chiffres-sources" >}}): a fictional client who
+requires a source for every number, a stronger generator, and complete annual reports.
+
 The code, the protocols and the question-by-question results are in the
 [gwils28/contextual-retrieval](https://github.com/gwils28/contextual-retrieval) repository. `uv sync`
 then `make test` check the installation, `make b2-data` downloads FinQA, and `make course` re-runs the

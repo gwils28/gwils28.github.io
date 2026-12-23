@@ -493,6 +493,10 @@ ici, il ne peut agir que sur les 6 % restants : c'est la lecture qu'il faut tra
 
 ## Reproduire et aller plus loin
 
+La suite est dans la
+[fiche Labo Armor Gestion]({{< relref "/projects/armor-gestion-chiffres-sources" >}}) : un client fictif qui
+exige que chaque chiffre soit sourcé, un générateur plus fort, et des rapports annuels complets.
+
 Le code, les protocoles et les résultats question par question sont dans le dépôt
 [gwils28/contextual-retrieval](https://github.com/gwils28/contextual-retrieval). `uv sync` puis
 `make test` vérifient l'installation, `make b2-data` télécharge FinQA, et `make course` réexécute les
