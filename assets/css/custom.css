@@ -856,16 +856,6 @@ button.portrait-carte:focus-visible { outline: none; }
 }
 .dark .type-contenu--labo::before { box-shadow: inset 0 0 0 1.5px rgb(var(--color-primary-400)); }
 
-/* --- Page Articles : blocs Veille puis Méthode (layouts/posts/list.html). */
-.projets-bloc + .projets-bloc { margin-top: 3.5rem; }
-.projets-bloc-entete { margin-bottom: 1.5rem; }
-.projets-bloc-entete p {
-  margin-top: 0.25rem;
-  font-size: 0.95rem;
-  color: rgb(var(--color-neutral-500));
-}
-.dark .projets-bloc-entete p { color: rgb(var(--color-neutral-400)); }
-
 /* --- Menu : groupes « Tech » et « À côté » ------------------------------
    Le menu se lit en trois temps : l'identité (À propos, CV), le technique
    (Articles, Projets), les à-côtés (Jazz, Migration). Chaque groupe est

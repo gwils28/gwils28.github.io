@@ -18,12 +18,11 @@ projets.produit.intro: "Des projets, pensés pour couvrir un besoin réel (about
 projets.labo.titre: "R&D Lab"
 projets.labo.intro: "Des projets pour apprendre et maîtriser une techno ou un concept."
 
-articles.veille.titre: "Veille"
 articles.veille.intro: "Un outil, un concept, un papier : testé avec un dépôt et des mesures."
-articles.methode.titre: "Méthode"
 articles.methode.intro: "Ma façon de travailler avec un outil ou une organisation."
 articles.onglets: "Rubriques des articles"
 articles.onglet.veille: "Veille"
+articles.onglet.methode: "Méthode"
 articles.onglet.livres: "By the book"
 
 nav.groupe.apropos: "À propos"
