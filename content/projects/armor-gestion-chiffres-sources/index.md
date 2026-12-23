@@ -16,8 +16,7 @@ garantir que chaque nombre vient d'un document, et que vaut cette garantie une f
 {{< /lead >}}
 
 {{< fiche-projet
-    statut="Terminé · étude sur 100 questions, puis application locale"
-    periode="31 juillet – 10 août 2026"
+    statut="Terminé le 23 décembre 2026 · étude sur 100 questions, puis application locale"
     stack="Python, Claude Sonnet 5.5, Qwen 2.5 7B, Docling, PostgreSQL + pgvector, OpenSearch, LangGraph, FastAPI, Docker, GitHub Actions"
     code="https://github.com/gwils28/contextual-retrieval/tree/main/deliverable-2-armor-gestion" >}}
 

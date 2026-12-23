@@ -2,7 +2,7 @@
 title: "Contextual Retrieval: from naive RAG to contextualised chunks"
 date: 2026-10-16
 draft: false
-description: "Two weeks of hands-on research into document retrieval for LLMs: BM25, hybrid search, a reranker and contextualised chunks measured one by one on 1,147 financial questions, then a fixed pipeline compared with an agent that runs its own search. What each layer brings, what it costs, and where the problem moves."
+description: "Hands-on research into document retrieval for LLMs: BM25, hybrid search, a reranker and contextualised chunks measured one by one on 1,147 financial questions, then a fixed pipeline compared with an agent that runs its own search. What each layer brings, what it costs, and where the problem moves."
 summary: "On financial reports, vector search alone gathers all the evidence for 67% of the questions; with three more layers, 94%. What I observed by measuring each layer, then by letting an agent search instead of the pipeline."
 categories: ["Tech watch"]
 featureImage: "cover.png"
@@ -20,7 +20,7 @@ layer by layer, and what is left to repair afterwards?
 
 {{< note-ia >}}
 
-This post distils **two weeks of hands-on research** (15 to 29 July 2026, 31 commits) into
+This post distils **hands-on research** into
 **information retrieval for RAG** (*Retrieval-Augmented Generation*: search for passages, paste them
 into the prompt, let the model answer). I am comfortable with statistics and machine learning, but I
 was close to a beginner in information retrieval. I had picked up the basics by studying Chip Huyen's

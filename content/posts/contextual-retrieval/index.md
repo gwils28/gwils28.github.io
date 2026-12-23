@@ -2,7 +2,7 @@
 title: "Contextual Retrieval : du RAG naïf aux chunks contextualisés"
 date: 2026-10-16
 draft: false
-description: "Deux semaines de veille active sur la recherche documentaire pour LLM : BM25, recherche hybride, reranker et chunks contextualisés mesurés un par un sur 1 147 questions financières, puis un pipeline fixe comparé à un agent qui pilote sa propre recherche. Ce que rapporte chaque couche, ce qu'elle coûte, et où se déplace le problème."
+description: "Une veille active sur la recherche documentaire pour LLM : BM25, recherche hybride, reranker et chunks contextualisés mesurés un par un sur 1 147 questions financières, puis un pipeline fixe comparé à un agent qui pilote sa propre recherche. Ce que rapporte chaque couche, ce qu'elle coûte, et où se déplace le problème."
 summary: "Sur des rapports financiers, une recherche vectorielle seule réunit toutes les preuves pour 67 % des questions ; avec trois couches de plus, 94 %. Ce que j'ai observé en mesurant chaque couche, puis en laissant un agent chercher à la place du pipeline."
 categories: ["Veille"]
 featureImage: "cover.png"
@@ -20,7 +20,7 @@ réparer la recherche, couche par couche, et que reste-t-il à réparer ensuite 
 
 {{< note-ia >}}
 
-Cet article restitue **deux semaines de veille active** (du 15 au 29 juillet 2026, 31 commits) sur la
+Cet article restitue une **veille active** sur la
 **recherche d'information pour le RAG** (*Retrieval-Augmented Generation* : on cherche des passages,
 on les colle dans le prompt, le modèle répond). Je suis à l'aise avec la statistique et le machine
 learning, mais je partais presque débutant en recherche d'information. J'en avais acquis les notions en

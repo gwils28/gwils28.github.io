@@ -16,8 +16,7 @@ that every number comes from a document, and what is that guarantee worth once w
 {{< /lead >}}
 
 {{< fiche-projet
-    statut="Completed · study on 100 questions, then a local application"
-    periode="31 July – 10 August 2026"
+    statut="Completed on 23 December 2026 · study on 100 questions, then a local application"
     stack="Python, Claude Sonnet 5.5, Qwen 2.5 7B, Docling, PostgreSQL + pgvector, OpenSearch, LangGraph, FastAPI, Docker, GitHub Actions"
     code="https://github.com/gwils28/contextual-retrieval/tree/main/deliverable-2-armor-gestion" >}}
 
