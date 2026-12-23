@@ -1,7 +1,7 @@
 ---
 title: "Contextual Retrieval: from naive RAG to contextualised chunks"
 date: 2026-10-16
-draft: true
+draft: false
 description: "Two weeks of hands-on research into document retrieval for LLMs: BM25, hybrid search, a reranker and contextualised chunks measured one by one on 1,147 financial questions, then a fixed pipeline compared with an agent that runs its own search. What each layer brings, what it costs, and where the problem moves."
 summary: "On financial reports, vector search alone gathers all the evidence for 67% of the questions; with three more layers, 94%. What I observed by measuring each layer, then by letting an agent search instead of the pipeline."
 categories: ["Tech watch"]

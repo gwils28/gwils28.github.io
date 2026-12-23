@@ -1,7 +1,7 @@
 ---
 title: "Contextual Retrieval : du RAG naïf aux chunks contextualisés"
 date: 2026-10-16
-draft: true
+draft: false
 description: "Deux semaines de veille active sur la recherche documentaire pour LLM : BM25, recherche hybride, reranker et chunks contextualisés mesurés un par un sur 1 147 questions financières, puis un pipeline fixe comparé à un agent qui pilote sa propre recherche. Ce que rapporte chaque couche, ce qu'elle coûte, et où se déplace le problème."
 summary: "Sur des rapports financiers, une recherche vectorielle seule réunit toutes les preuves pour 67 % des questions ; avec trois couches de plus, 94 %. Ce que j'ai observé en mesurant chaque couche, puis en laissant un agent chercher à la place du pipeline."
 categories: ["Veille"]
