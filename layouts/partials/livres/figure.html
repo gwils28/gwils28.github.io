@@ -1,0 +1,13 @@
+{{- /* Figure tirée des notebooks, prise dans le dossier de la fiche.
+       Paramètres : page (la fiche), figure ({ image, legende }), lien (true :
+       un clic ouvre la figure en taille réelle). */ -}}
+{{- $src := .page.Resources.GetMatch .figure.image }}
+{{- if not $src }}{{ errorf "By the book : figure %q introuvable dans %s" .figure.image .page.Path }}{{ end }}
+{{- $img := $src }}
+{{- if gt $src.Width 720 }}{{ $img = $src.Resize "720x webp q85" }}{{ end -}}
+<figure class="bk-figure">
+  {{ if .lien }}<a href="{{ $src.RelPermalink }}">{{ end -}}
+  <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .figure.legende }}" loading="lazy">
+  {{- if .lien }}</a>{{ end }}
+  <figcaption>{{ .figure.legende }}</figcaption>
+</figure>

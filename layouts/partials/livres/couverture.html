@@ -1,0 +1,16 @@
+{{- /* Couverture d'un livre de data/livres.yaml, sans jamais agrandir la source.
+       Sans image, une couverture typographique est dessinée. Paramètres : livre, titre, auteurs, indice
+       (teinte de la couverture dessinée). */ -}}
+{{- $c := false }}
+{{- with and .livre.image (resources.Get (printf "img/livres/%s" .livre.image)) }}
+  {{- if gt .Width 560 }}{{ $c = .Resize "560x webp q82" }}{{ else }}{{ $c = .Process "webp q82" }}{{ end }}
+{{- end }}
+{{- if $c -}}
+  <img class="bk-couverture" src="{{ $c.RelPermalink }}" width="{{ $c.Width }}" height="{{ $c.Height }}" alt="{{ printf (i18n "livres.couverture") .titre }}" loading="lazy">
+{{- else -}}
+  <div class="bk-couverture bk-couverture--dessinee bk-teinte-{{ mod .indice 4 }}" aria-hidden="true">
+    <span class="bk-couv-titre">{{ .titre }}</span>
+    <span class="bk-couv-filet"></span>
+    <span class="bk-couv-auteurs">{{ .auteurs }}</span>
+  </div>
+{{- end -}}

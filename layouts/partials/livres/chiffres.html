@@ -1,0 +1,7 @@
+{{- /* Rangée de chiffres : une valeur et son libellé i18n (livres.<cle>).
+       Paramètre : liste de dict { cle, n }. */ -}}
+<dl class="bk-chiffres">
+  {{- range . }}
+  <div><dt>{{ i18n (printf "livres.%s" .cle) }}</dt><dd>{{ lang.FormatNumber 0 .n }}</dd></div>
+  {{- end }}
+</dl>

@@ -1,0 +1,116 @@
+# Chapitres des livres de la page By the book, affichés sur chaque fiche et liés au
+# dossier de notebooks du dépôt. Clé : la « fiche » du livre dans data/livres.yaml.
+# Un titre de chapitre peut être une chaîne, ou une table { fr, en }.
+
+hands-on-ml:
+  - partie: { fr: "Les fondamentaux du machine learning", en: "Machine learning fundamentals" }
+    chapitres:
+      - { num: "1", dossier: "notebooks/ch01_paysage_du_ml", titre: { fr: "Le paysage du Machine Learning", en: "The machine learning landscape" } }
+      - { num: "2", dossier: "notebooks/ch02_projet_de_bout_en_bout", titre: { fr: "Un projet de bout en bout", en: "An end-to-end project" } }
+      - { num: "3", dossier: "notebooks/ch03_classification", titre: { fr: "Classification", en: "Classification" } }
+      - { num: "4", dossier: "notebooks/ch04_entrainer_des_modeles", titre: { fr: "Entraîner des modèles", en: "Training models" } }
+      - { num: "5", dossier: "notebooks/ch05_arbres_de_decision", titre: { fr: "Arbres de décision", en: "Decision trees" } }
+      - { num: "6", dossier: "notebooks/ch06_ensembles_et_forets_aleatoires", titre: { fr: "Apprentissage d'ensemble et forêts aléatoires", en: "Ensemble learning and random forests" } }
+      - { num: "7", dossier: "notebooks/ch07_reduction_de_dimension", titre: { fr: "Réduction de dimension", en: "Dimensionality reduction" } }
+      - { num: "8", dossier: "notebooks/ch08_apprentissage_non_supervise", titre: { fr: "Apprentissage non supervisé", en: "Unsupervised learning" } }
+  - partie: { fr: "Réseaux de neurones et deep learning", en: "Neural networks and deep learning" }
+    chapitres:
+      - { num: "A", dossier: "notebooks/annexeA_differentiation_automatique", titre: { fr: "Annexe A : différentiation automatique", en: "Appendix A: automatic differentiation" } }
+      - { num: "9", dossier: "notebooks/ch09_reseaux_de_neurones_artificiels", titre: { fr: "Introduction aux réseaux de neurones artificiels", en: "Introduction to artificial neural networks" } }
+      - { num: "10", dossier: "notebooks/ch10_reseaux_avec_pytorch", titre: { fr: "Construire des réseaux de neurones avec PyTorch", en: "Building neural networks with PyTorch" } }
+      - { num: "11", dossier: "notebooks/ch11_entrainer_des_reseaux_profonds", titre: { fr: "Entraîner des réseaux de neurones profonds", en: "Training deep neural networks" } }
+      - { num: "12", dossier: "notebooks/ch12_vision_par_cnn", titre: { fr: "Vision par ordinateur avec des CNN", en: "Computer vision with CNNs" } }
+      - { num: "13", dossier: "notebooks/ch13_sequences_rnn_et_cnn", titre: { fr: "Traiter des séquences avec des RNN et des CNN", en: "Processing sequences with RNNs and CNNs" } }
+      - { num: "14", dossier: "notebooks/ch14_nlp_rnn_et_attention", titre: { fr: "NLP avec des RNN et l'attention", en: "NLP with RNNs and attention" } }
+      - { num: "15", dossier: "notebooks/ch15_transformers_nlp_et_chatbots", titre: { fr: "Transformers pour le NLP et les chatbots", en: "Transformers for NLP and chatbots" } }
+      - { num: "16", dossier: "notebooks/ch16_transformers_vision_et_multimodal", titre: { fr: "Transformers pour la vision et le multimodal", en: "Transformers for vision and multimodal" } }
+      - { num: "17", dossier: "notebooks/ch17_accelerer_les_transformers", titre: { fr: "Accélérer les transformers", en: "Speeding up transformers" } }
+      - { num: "18", dossier: "notebooks/ch18_autoencodeurs_gan_diffusion", titre: { fr: "Autoencodeurs, GAN et modèles de diffusion", en: "Autoencoders, GANs and diffusion models" } }
+      - { num: "19", dossier: "notebooks/ch19_apprentissage_par_renforcement", titre: { fr: "Apprentissage par renforcement", en: "Reinforcement learning" } }
+      - { num: "B", dossier: "notebooks/annexeB_precision_mixte_et_quantification", titre: { fr: "Annexe B : précision mixte et quantification", en: "Appendix B: mixed precision and quantization" } }
+
+elements-of-statistical-learning:
+  - partie: { fr: "Chapitres 1 à 9", en: "Chapters 1 to 9" }
+    chapitres:
+      - { num: "1", dossier: "notebooks/ch01_introduction", titre: { fr: "Introduction", en: "Introduction" } }
+      - { num: "2", dossier: "notebooks/ch02_apprentissage_supervise", titre: { fr: "Vue d'ensemble de l'apprentissage supervisé", en: "Overview of supervised learning" } }
+      - { num: "3", dossier: "notebooks/ch03_regression_lineaire", titre: { fr: "Méthodes linéaires pour la régression", en: "Linear methods for regression" } }
+      - { num: "4", dossier: "notebooks/ch04_classification_lineaire", titre: { fr: "Méthodes linéaires pour la classification", en: "Linear methods for classification" } }
+      - { num: "5", dossier: "notebooks/ch05_bases_et_regularisation", titre: { fr: "Expansions de bases et régularisation", en: "Basis expansions and regularization" } }
+      - { num: "6", dossier: "notebooks/ch06_lissage_par_noyaux", titre: { fr: "Méthodes de lissage par noyaux", en: "Kernel smoothing methods" } }
+      - { num: "7", dossier: "notebooks/ch07_evaluation_selection_modeles", titre: { fr: "Évaluation et sélection de modèles", en: "Model assessment and selection" } }
+      - { num: "8", dossier: "notebooks/ch08_inference_et_moyennage", titre: { fr: "Inférence et moyennage de modèles", en: "Model inference and averaging" } }
+      - { num: "9", dossier: "notebooks/ch09_modeles_additifs_arbres", titre: { fr: "Modèles additifs, arbres et méthodes apparentées", en: "Additive models, trees and related methods" } }
+  - partie: { fr: "Chapitres 10 à 18", en: "Chapters 10 to 18" }
+    chapitres:
+      - { num: "10", dossier: "notebooks/ch10_boosting", titre: { fr: "Boosting et arbres additifs", en: "Boosting and additive trees" } }
+      - { num: "11", dossier: "notebooks/ch11_reseaux_de_neurones", titre: { fr: "Réseaux de neurones", en: "Neural networks" } }
+      - { num: "12", dossier: "notebooks/ch12_svm_discriminants_flexibles", titre: { fr: "SVM et discriminants flexibles", en: "SVMs and flexible discriminants" } }
+      - { num: "13", dossier: "notebooks/ch13_prototypes_plus_proches_voisins", titre: { fr: "Méthodes de prototypes et plus proches voisins", en: "Prototype methods and nearest neighbors" } }
+      - { num: "14", dossier: "notebooks/ch14_apprentissage_non_supervise", titre: { fr: "Apprentissage non supervisé", en: "Unsupervised learning" } }
+      - { num: "15", dossier: "notebooks/ch15_forets_aleatoires", titre: { fr: "Forêts aléatoires", en: "Random forests" } }
+      - { num: "16", dossier: "notebooks/ch16_apprentissage_ensembliste", titre: { fr: "Apprentissage ensembliste", en: "Ensemble learning" } }
+      - { num: "17", dossier: "notebooks/ch17_modeles_graphiques_non_orientes", titre: { fr: "Modèles graphiques non orientés", en: "Undirected graphical models" } }
+      - { num: "18", dossier: "notebooks/ch18_grande_dimension", titre: { fr: "Problèmes en grande dimension (p ≫ N)", en: "High-dimensional problems (p ≫ N)" } }
+
+designing-data-intensive-applications:
+  - partie: { fr: "Fondements des systèmes de données", en: "Foundations of data systems" }
+    chapitres:
+      - { num: "1", dossier: "notebooks/ch01_compromis_architecture", titre: { fr: "Compromis dans l'architecture des systèmes de données", en: "Trade-offs in data systems architecture" } }
+      - { num: "2", dossier: "notebooks/ch02_exigences_non_fonctionnelles", titre: { fr: "Définir les exigences non fonctionnelles", en: "Defining nonfunctional requirements" } }
+      - { num: "3", dossier: "notebooks/ch03_modeles_de_donnees", titre: { fr: "Modèles de données et langages de requête", en: "Data models and query languages" } }
+      - { num: "4", dossier: "notebooks/ch04_stockage_et_recherche", titre: { fr: "Stockage et recherche", en: "Storage and retrieval" } }
+      - { num: "5", dossier: "notebooks/ch05_encodage_et_evolution", titre: { fr: "Encodage et évolution", en: "Encoding and evolution" } }
+  - partie: { fr: "Données distribuées", en: "Distributed data" }
+    chapitres:
+      - { num: "6", dossier: "notebooks/ch06_replication", titre: { fr: "Réplication", en: "Replication" } }
+      - { num: "7", dossier: "notebooks/ch07_sharding", titre: { fr: "Sharding", en: "Sharding" } }
+      - { num: "8", dossier: "notebooks/ch08_transactions", titre: { fr: "Transactions", en: "Transactions" } }
+      - { num: "9", dossier: "notebooks/ch09_problemes_systemes_distribues", titre: { fr: "Les problèmes des systèmes distribués", en: "The trouble with distributed systems" } }
+      - { num: "10", dossier: "notebooks/ch10_coherence_et_consensus", titre: { fr: "Cohérence et consensus", en: "Consistency and consensus" } }
+  - partie: { fr: "Données dérivées", en: "Derived data" }
+    chapitres:
+      - { num: "11", dossier: "notebooks/ch11_traitement_par_lots", titre: { fr: "Traitement par lots", en: "Batch processing" } }
+      - { num: "12", dossier: "notebooks/ch12_traitement_de_flux", titre: { fr: "Traitement de flux", en: "Stream processing" } }
+      - { num: "13", dossier: "notebooks/ch13_philosophie_streaming", titre: { fr: "Une philosophie des systèmes de streaming", en: "A philosophy of streaming systems" } }
+      - { num: "14", dossier: "notebooks/ch14_faire_ce_qui_est_juste", titre: { fr: "Faire ce qui est juste", en: "Doing the right thing" } }
+
+ai-engineering:
+  - partie: { fr: "Chapitres 1 à 5", en: "Chapters 1 to 5" }
+    chapitres:
+      - { num: "1", dossier: "notebooks/ch01_introduction_ai_engineering", titre: { fr: "Introduction : construire des applications avec des modèles de fondation", en: "Introduction: building applications with foundation models" } }
+      - { num: "2", dossier: "notebooks/ch02_comprendre_modeles_fondation", titre: { fr: "Comprendre les modèles de fondation", en: "Understanding foundation models" } }
+      - { num: "3", dossier: "notebooks/ch03_methodologie_evaluation", titre: { fr: "Méthodologie d'évaluation", en: "Evaluation methodology" } }
+      - { num: "4", dossier: "notebooks/ch04_evaluer_systemes_ia", titre: { fr: "Évaluer des systèmes d'IA", en: "Evaluating AI systems" } }
+      - { num: "5", dossier: "notebooks/ch05_prompt_engineering", titre: { fr: "Prompt engineering", en: "Prompt engineering" } }
+  - partie: { fr: "Chapitres 6 à 10", en: "Chapters 6 to 10" }
+    chapitres:
+      - { num: "6", dossier: "notebooks/ch06_rag_et_agents", titre: { fr: "RAG et agents", en: "RAG and agents" } }
+      - { num: "7", dossier: "notebooks/ch07_finetuning", titre: { fr: "Finetuning", en: "Fine-tuning" } }
+      - { num: "8", dossier: "notebooks/ch08_ingenierie_donnees", titre: { fr: "Ingénierie des jeux de données", en: "Dataset engineering" } }
+      - { num: "9", dossier: "notebooks/ch09_optimisation_inference", titre: { fr: "Optimisation de l'inférence", en: "Inference optimization" } }
+      - { num: "10", dossier: "notebooks/ch10_architecture_et_feedback", titre: { fr: "Architecture d'une application IA et retours utilisateurs", en: "AI application architecture and user feedback" } }
+
+causal-inference-in-python:
+  - partie: { fr: "Fondamentaux", en: "Fundamentals" }
+    chapitres:
+      - { num: "1", dossier: "notebooks/ch01_introduction_inference_causale", titre: { fr: "Introduction à l'inférence causale", en: "Introduction to causal inference" } }
+      - { num: "2", dossier: "notebooks/ch02_experiences_aleatoires_statistiques", titre: { fr: "Expériences randomisées et rappels de statistique", en: "Randomized experiments and statistics review" } }
+      - { num: "3", dossier: "notebooks/ch03_modeles_causaux_graphiques", titre: { fr: "Modèles causaux graphiques", en: "Graphical causal models" } }
+  - partie: { fr: "Corriger les biais", en: "Adjusting for bias" }
+    chapitres:
+      - { num: "4", dossier: "notebooks/ch04_regression_lineaire", titre: { fr: "L'efficacité déraisonnable de la régression linéaire", en: "The unreasonable effectiveness of linear regression" } }
+      - { num: "5", dossier: "notebooks/ch05_score_de_propension", titre: { fr: "Score de propension", en: "Propensity score" } }
+  - partie: { fr: "Hétérogénéité et personnalisation", en: "Effect heterogeneity and personalization" }
+    chapitres:
+      - { num: "6", dossier: "notebooks/ch06_heterogeneite_des_effets", titre: { fr: "Hétérogénéité des effets", en: "Effect heterogeneity" } }
+      - { num: "7", dossier: "notebooks/ch07_metalearners", titre: { fr: "Métalearners", en: "Metalearners" } }
+  - partie: { fr: "Données de panel", en: "Panel data" }
+    chapitres:
+      - { num: "8", dossier: "notebooks/ch08_difference_de_differences", titre: { fr: "Différence de différences", en: "Difference-in-differences" } }
+      - { num: "9", dossier: "notebooks/ch09_controle_synthetique", titre: { fr: "Contrôle synthétique", en: "Synthetic control" } }
+  - partie: { fr: "Plans d'expérience alternatifs", en: "Alternative experimental designs" }
+    chapitres:
+      - { num: "10", dossier: "notebooks/ch10_experiences_geo_et_switchback", titre: { fr: "Expériences géographiques et switchback", en: "Geo and switchback experiments" } }
+      - { num: "11", dossier: "notebooks/ch11_non_conformite_et_instruments", titre: { fr: "Non-conformité et variables instrumentales", en: "Noncompliance and instruments" } }
+      - { num: "12", dossier: "notebooks/ch12_pour_aller_plus_loin", titre: { fr: "Pour aller plus loin", en: "Going further" } }

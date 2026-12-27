@@ -1,52 +1,44 @@
 # Page « By the book » (/livres/) : une carte par livre, dans l'ordre de ce fichier.
 #
-#   titre    : titre du livre
-#   auteurs  : un nom, ou une liste de noms
-#   annee    : année de l'édition lue (facultatif)
-#   premiere : année de la première édition, affichée si elle diffère de « annee »
-#              (facultatif)
-#   editeur  : maison d'édition (facultatif), chaîne ou { fr, en } (ex. pour préciser l'édition)
-#   domaine  : thème du livre, ex. « Statistique », « Architecture logicielle » (facultatif)
-#   image    : couverture, dans assets/img/livres/ (format portrait, ~3:4, le cadre
-#              suit ses proportions ;
-#              publiée en WebP, sans EXIF). Sans image, une couverture
-#              typographique est dessinée à partir du titre et des auteurs.
-#   lien     : page de l'éditeur ou de l'auteur (facultatif) : rend le titre cliquable
-#   depot    : mon dépôt de travail sur ce livre (facultatif) : la carte entière
-#              y mène (prioritaire sur « lien ») et affiche « Mon dépôt de travail »
-#   note     : de 0 à 5, par pas de 0,5, affichée en étoiles (facultatif)
-#   dore     : true pour un livre phare : étoiles en ambre doré (facultatif)
-#   statut   : « reference » (livre de chevet, marqué d'un signet ambre),
-#              « en-cours » (lecture en cours) ou rien (lu)
-#   pourquoi : mon mot personnel sur le livre, en Markdown, affiché en citation
-#              comme les témoignages du Panthéon jazz ({ fr, en }, facultatif)
+#   titre      : titre du livre
+#   sous_titre : sous-titre (facultatif)
+#   fiche      : dossier de la fiche dans content/livres/<fiche>/ (facultatif). La fiche
+#                porte le public visé, les figures (la première illustre la carte) et,
+#                en Markdown, « Ce que j'ai construit ». Ses chapitres sont dans
+#                data/livres_chapitres.yaml.
+#   auteurs    : un nom, ou une liste de noms
+#   annee      : année de l'édition lue (facultatif)
+#   premiere   : année de la première édition, affichée si elle diffère de « annee »
+#   editeur    : maison d'édition (facultatif)
+#   domaine    : thème du livre, ex. « Statistique » (facultatif)
+#   image      : couverture, dans assets/img/livres/ (portrait, ~3:4, publiée en WebP).
+#                Sans image, une couverture typographique est dessinée.
+#   depot      : dépôt GitHub des notebooks. Ses chiffres (chapitres, notebooks,
+#                exercices, tests) viennent de data/livres_chiffres.json, à recalculer
+#                avec : python3 scripts/livres-chiffres.py
+#   lien       : page de l'éditeur, utilisée s'il n'y a ni fiche ni dépôt (facultatif)
+#   fait       : une phrase sur le travail réalisé, affichée sur la carte et la fiche
+#   mot        : l'avis en une phrase, sur la carte
+#   pourquoi   : l'avis complet, en Markdown, sur la fiche
 #
 # Un texte peut être une chaîne, ou une table { fr, en } selon la langue.
-#
-# Exemple :
-#
-# - titre: "Designing Data-Intensive Applications"
-#   auteurs: "Martin Kleppmann"
-#   annee: 2017
-#   editeur: "O'Reilly"
-#   domaine: { fr: "Systèmes de données", en: "Data systems" }
-#   image: "kleppmann-ddia.jpg"
-#   statut: reference
-#   pourquoi:
-#     fr: "La carte du terrain dès qu'il faut stocker, répliquer ou faire circuler des données."
-#     en: "The map of the territory whenever data has to be stored, replicated or moved."
 
-
-- titre: "Hands-On Machine Learning with Scikit-Learn and PyTorch"
+- titre: "Hands-On Machine Learning"
+  sous_titre: "with Scikit-Learn and PyTorch"
+  fiche: hands-on-ml
   auteurs: "Aurélien Géron"
   annee: 2025
   premiere: 2017
   editeur: "O'Reilly"
   domaine: "Machine learning"
-  note: 5
-  dore: true
   image: "geron-hands-on-ml-pytorch.jpg"
   depot: "https://github.com/gwils28/Hands_On_ML__ByTheBook"
+  fait:
+    fr: "Tout le livre retravaillé en notebooks : cours illustrés, algorithmes recodés à la main puis comparés à Scikit-Learn et PyTorch."
+    en: "The whole book reworked as notebooks: illustrated lessons, algorithms coded by hand, then compared with Scikit-Learn and PyTorch."
+  mot:
+    fr: "Mon point d'ancrage depuis la 1ʳᵉ édition en 2017. C'est pour moi la référence la plus pragmatique du domaine."
+    en: "My anchor since the first edition in 2017. To me it is the most pragmatic reference in the field."
   pourquoi:
     fr: >-
       Mon point d'ancrage depuis la 1ʳᵉ édition en 2017. C'est pour moi la
@@ -59,14 +51,20 @@
       crystal-clear code and has been a great support throughout my career.
 
 - titre: "The Elements of Statistical Learning"
+  fiche: elements-of-statistical-learning
   auteurs: ["Trevor Hastie", "Robert Tibshirani", "Jerome Friedman"]
   annee: 2009
   premiere: 2001
   editeur: { fr: "Springer, 2ᵉ édition", en: "Springer, 2nd edition" }
   domaine: { fr: "Apprentissage statistique", en: "Statistical learning" }
-  note: 4
   image: "hastie-tibshirani-friedman-esl-2e.jpg"
   depot: "https://github.com/gwils28/Elements_of_Statistical_Learning__ByTheBook"
+  fait:
+    fr: "Les 18 chapitres expliqués, les figures principales reproduites et les exercices résolus pas à pas, avec vérification numérique."
+    en: "All 18 chapters explained, the main figures reproduced and the exercises solved step by step, with numerical checks."
+  mot:
+    fr: "La fameuse bible théorique du domaine : un sacré test d'humilité mathématique, mais on en ressort meilleur praticien."
+    en: "The famous theoretical bible of the field: quite a test of mathematical humility, but you come out of it a better practitioner."
   pourquoi:
     fr: >-
       La fameuse bible théorique du domaine, moins « plug-and-play » qu'un
@@ -82,14 +80,20 @@
       practitioner.
 
 - titre: "Designing Data-Intensive Applications"
+  fiche: designing-data-intensive-applications
   auteurs: ["Martin Kleppmann", "Chris Riccomini"]
   annee: 2026
   premiere: 2017
   editeur: { fr: "O'Reilly, 2ᵉ édition", en: "O'Reilly, 2nd edition" }
   domaine: { fr: "Systèmes de données", en: "Data systems" }
-  note: 4.5
   image: "kleppmann-riccomini-ddia-2e.jpg"
   depot: "https://github.com/gwils28/Designing_Data_Intensive_Applications__ByTheBook"
+  fait:
+    fr: "Les mécanismes des bases de données et des systèmes distribués recodés en Python, puis confrontés à PostgreSQL, Kafka et Redis."
+    en: "The mechanisms behind databases and distributed systems coded in Python, then compared with PostgreSQL, Kafka and Redis."
+  mot:
+    fr: "Parfait pour passer d'un modèle prometteur en local à une infrastructure IA qui tient la charge en production."
+    en: "Perfect for going from a promising local model to AI infrastructure that holds up under production load."
   pourquoi:
     fr: >-
       Parfait pour passer d'un modèle prometteur en local à une infrastructure
@@ -104,14 +108,21 @@
       understanding (and taming) our dear allies, the Data Engineers, while
       shipping scalable systems.
 
-- titre: "AI Engineering: Building Applications with Foundation Models"
+- titre: "AI Engineering"
+  sous_titre: "Building Applications with Foundation Models"
+  fiche: ai-engineering
   auteurs: "Chip Huyen"
   annee: 2025
   editeur: "O'Reilly"
   domaine: { fr: "IA générative", en: "Generative AI" }
-  note: 4.5
   image: "huyen-ai-engineering.jpg"
   depot: "https://github.com/gwils28/AI_Engineering__ByTheBook"
+  fait:
+    fr: "Les idées du livre testées sur de petits modèles ouverts, en local et sans clé d'API : évaluation, RAG, agents, finetuning."
+    en: "The ideas of the book tested on small open models, locally and without an API key: evaluation, RAG, agents, fine-tuning."
+  mot:
+    fr: "Ma boussole lors du grand virage du ML traditionnel vers l'ingénierie des modèles de fondation."
+    en: "My compass through the big shift from traditional ML to foundation model engineering."
   pourquoi:
     fr: >-
       Ma boussole lors du grand virage du ML traditionnel vers l'ingénierie
@@ -126,14 +137,21 @@
       agents, fine-tuning, costs) to turn LLM demos into real, reliable
       products.
 
-- titre: "Causal Inference in Python: Applying Causal Inference in the Tech Industry"
+- titre: "Causal Inference in Python"
+  sous_titre: "Applying Causal Inference in the Tech Industry"
+  fiche: causal-inference-in-python
   auteurs: "Matheus Facure"
   annee: 2023
   editeur: "O'Reilly"
   domaine: { fr: "Inférence causale", en: "Causal inference" }
-  note: 4.5
   image: "facure-causal-inference-python.jpg"
-  depot: "https://github.com/gwils28/Causal_Inference_in_Python__ByTheBook/tree/main"
+  depot: "https://github.com/gwils28/Causal_Inference_in_Python__ByTheBook"
+  fait:
+    fr: "Chaque estimateur recodé à la main, puis validé sur des simulations où le vrai effet est connu."
+    en: "Every estimator coded by hand, then validated on simulations where the true effect is known."
+  mot:
+    fr: "La référence idéale pour sortir du piège classique « corrélation vaut causalité »."
+    en: "The ideal reference for escaping the classic \"correlation implies causation\" trap."
   pourquoi:
     fr: >-
       La référence idéale pour sortir du piège classique « corrélation vaut

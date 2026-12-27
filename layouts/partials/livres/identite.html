@@ -1,0 +1,15 @@
+{{- /* Domaine, titre, sous-titre, auteurs et édition d'un livre : communs à la carte et à la fiche.
+       Paramètres : livre, titre, auteurs, lang, balise (h1 ou h2), cible (lien du titre, facultatif). */ -}}
+{{- $l := .livre }}
+{{- with $l.domaine }}<p class="bk-domaine">{{ partial "cv-t.html" (dict "v" . "lang" $.lang) }}</p>{{ end }}
+{{- $titre := .titre }}
+{{- with .cible }}{{ $titre = printf `<a class="bk-lien" href="%s">%s</a>` . (htmlEscape $.titre) | safeHTML }}{{ end }}
+{{- if eq .balise "h1" }}
+<h1 class="bk-titre">{{ $titre }}</h1>
+{{- else }}
+<h2 class="bk-titre">{{ $titre }}</h2>
+{{- end }}
+{{- with $l.sous_titre }}<p class="bk-sous-titre">{{ . }}</p>{{ end }}
+<p class="bk-edition">{{ .auteurs }}
+  {{- if or $l.annee $l.editeur }}<br>{{ with $l.editeur }}{{ partial "cv-t.html" (dict "v" . "lang" $.lang) }}{{ end }}{{ if and $l.editeur $l.annee }} · {{ end }}{{ with $l.annee }}{{ . }}{{ end }}{{ end }}
+  {{- with $l.premiere }}{{ if ne . $l.annee }} · {{ printf (i18n "livres.premiere") . }}{{ end }}{{ end }}</p>

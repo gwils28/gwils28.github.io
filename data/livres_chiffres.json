@@ -1,0 +1,32 @@
+{
+  "Hands_On_ML__ByTheBook": {
+    "chapitres": 19,
+    "notebooks": 180,
+    "exercices": 240,
+    "tests": 279
+  },
+  "Elements_of_Statistical_Learning__ByTheBook": {
+    "chapitres": 18,
+    "notebooks": 91,
+    "exercices": 208,
+    "tests": 331
+  },
+  "Designing_Data_Intensive_Applications__ByTheBook": {
+    "chapitres": 14,
+    "notebooks": 117,
+    "exercices": 160,
+    "tests": 331
+  },
+  "AI_Engineering__ByTheBook": {
+    "chapitres": 10,
+    "notebooks": 59,
+    "exercices": 114,
+    "tests": 234
+  },
+  "Causal_Inference_in_Python__ByTheBook": {
+    "chapitres": 12,
+    "notebooks": 63,
+    "exercices": 138,
+    "tests": 142
+  }
+}

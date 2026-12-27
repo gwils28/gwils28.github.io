@@ -1,0 +1,80 @@
+{{/* Fiche d'un livre (By the book) : identité et avis de data/livres.yaml,
+     chiffres de data/livres_chiffres.json, chapitres de
+     data/livres_chapitres.yaml ; public, figures et « Ce que j'ai construit »
+     (le contenu Markdown) viennent de la fiche elle-même. */}}
+{{ define "main" }}
+  {{- $lang := .Language.Lang }}
+  {{- $slug := path.Base .File.Dir }}
+  {{- $indice := 0 }}{{ $l := false }}
+  {{- range $i, $x := hugo.Data.livres }}{{ if eq $x.fiche $slug }}{{ $l = $x }}{{ $indice = $i }}{{ end }}{{ end }}
+  {{- if not $l }}{{ errorf "By the book : aucun livre de data/livres.yaml n'a la fiche %q" $slug }}{{ end }}
+  {{- $titre := partial "cv-t.html" (dict "v" $l.titre "lang" $lang) }}
+  {{- $auteurs := $l.auteurs }}
+  {{- if reflect.IsSlice $auteurs }}{{ $auteurs = delimit $auteurs ", " }}{{ end }}
+
+  <article class="bk-fiche">
+    {{- with site.GetPage "/livres" }}
+    <a class="bk-retour" href="{{ .RelPermalink }}"><span aria-hidden="true">← </span>{{ .Title }}</a>
+    {{- end }}
+
+    <header class="bk-panneau bk-livre">
+      {{ partial "livres/couverture.html" (dict "livre" $l "titre" $titre "auteurs" $auteurs "indice" $indice) }}
+      <div class="bk-texte">
+        {{ partial "livres/identite.html" (dict "livre" $l "titre" $titre "auteurs" $auteurs "lang" $lang "balise" "h1") }}
+        {{- with $l.fait }}<p class="bk-fait">{{ partial "cv-t.html" (dict "v" . "lang" $lang) }}</p>{{ end }}
+        {{- with $l.depot }}
+        {{- with index (hugo.Data.livres_chiffres | default dict) (path.Base .) }}
+        {{ partial "livres/chiffres.html" (slice (dict "cle" "chapitres" "n" .chapitres) (dict "cle" "notebooks" "n" .notebooks) (dict "cle" "exercices" "n" .exercices) (dict "cle" "tests" "n" .tests)) }}
+        {{- end }}
+        <p class="bk-actions"><a class="bk-bouton" href="{{ . }}" target="_blank" rel="noopener">{{ i18n "livres.github" }}<span aria-hidden="true"> ↗</span></a></p>
+        {{- end }}
+      </div>
+    </header>
+
+    <section class="bk-panneau bk-section bk-section--deux">
+      <div class="bk-construit">
+        <h2>{{ i18n "livres.construit" }}</h2>
+        {{ .Content }}
+      </div>
+      <div>
+        <h2>{{ i18n "livres.public" }}</h2>
+        {{ with .Params.public }}<p>{{ . }}</p>{{ end }}
+        <p>{{ i18n "livres.executes" }}</p>
+      </div>
+    </section>
+
+    {{- with after 1 (.Params.figures | default slice) }}
+    <section class="bk-panneau bk-section">
+      <h2>{{ i18n "livres.extraits" }}</h2>
+      <div class="bk-figures">
+        {{- range . }}{{ partial "livres/figure.html" (dict "page" $ "figure" . "lien" true) }}{{ end }}
+      </div>
+    </section>
+    {{- end }}
+
+    {{- with index hugo.Data.livres_chapitres $slug }}
+    <section class="bk-panneau bk-section">
+      <h2>{{ i18n "livres.les_chapitres" }}</h2>
+      <div class="bk-parties">
+        {{- range . }}
+        <div>
+          <h3>{{ partial "cv-t.html" (dict "v" .partie "lang" $lang) }}</h3>
+          <ul>
+            {{- range .chapitres }}
+            <li><a href="{{ $l.depot }}/tree/HEAD/{{ .dossier }}" target="_blank" rel="noopener"><span class="bk-num">{{ .num }}</span><span>{{ partial "cv-t.html" (dict "v" .titre "lang" $lang) }}</span></a></li>
+            {{- end }}
+          </ul>
+        </div>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+
+    {{- with $l.pourquoi }}
+    <section class="bk-panneau bk-section">
+      <h2>{{ i18n "livres.mot" }}</h2>
+      <blockquote class="bk-avis">{{ partial "cv-t.html" (dict "v" . "lang" $lang) | markdownify }}</blockquote>
+    </section>
+    {{- end }}
+  </article>
+{{ end }}

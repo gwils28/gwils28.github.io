@@ -1340,17 +1340,13 @@ span.menu-groupe { display: contents; }
    le jaune doré de la palette Mousse, au lieu du vert. */
 .jz-degrade-dore-haut { stop-color: rgb(var(--color-secondary-200)); }
 .jz-degrade-dore-bas  { stop-color: rgb(var(--color-secondary-500)); }
-.jz-disque--dore .jz-etoile-plein path,
-.bk-livre--dore .jz-etoile-plein path {
+.jz-disque--dore .jz-etoile-plein path {
   fill: url(#jz-etoile-degrade-dore);
   stroke: rgb(var(--color-secondary-700));
 }
-.dark .jz-disque--dore .jz-etoile-plein path,
-.dark .bk-livre--dore .jz-etoile-plein path { stroke: rgb(var(--color-secondary-400)); }
+.dark .jz-disque--dore .jz-etoile-plein path { stroke: rgb(var(--color-secondary-400)); }
 .jz-disque--dore .jz-etoile-plein,
-.jz-disque--dore:hover .jz-etoile-plein,
-.bk-livre--dore .jz-etoile-plein,
-.bk-livre--dore:hover .jz-etoile-plein {
+.jz-disque--dore:hover .jz-etoile-plein {
   filter: drop-shadow(0 0 4px rgba(var(--color-secondary-400), 0.7))
           drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
 }
@@ -1360,8 +1356,7 @@ span.menu-groupe { display: contents; }
 
 /* Au survol de la carte, les étoiles pleines scintillent l'une après
    l'autre (désactivé par prefers-reduced-motion, plus haut). */
-.jz-disque:hover .jz-etoile-plein,
-.bk-livre:hover .jz-etoile-plein {
+.jz-disque:hover .jz-etoile-plein {
   transform: scale(1.15);
   filter: drop-shadow(0 0 6px rgba(var(--color-primary-400), 0.85))
           drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
@@ -2194,278 +2189,186 @@ span.menu-groupe { display: contents; }
   to { opacity: 1; transform: none; }
 }
 
-/* --- By the book : étagère de livres techniques -------------------------
-   layouts/livres/list.html. Reprend l'en-tête du carnet jazz (.jz-intro,
-   .jz-accroche) et la carte en verre dépoli des albums. Chaque livre est
-   montré de face, sa couverture centrée dans la vitrine. Un livre
-   « reference » porte un signet ambre. */
+/* --- By the book : les livres étudiés -----------------------------------
+   layouts/livres/list.html (une carte par livre) et single.html (la fiche).
+   Les deux partagent le panneau, la couverture, l'identité du livre et la
+   rangée de chiffres (partials/livres/). */
 .bk-accroche { margin-top: 0.25rem; }
+
+.bk-panneau {
+  --bk-filet: rgba(var(--color-neutral-400), 0.45);
+  --bk-fort: rgb(var(--color-neutral-900));
+  --bk-accent: rgb(var(--color-primary-700));
+  border: 1px solid var(--bk-filet);
+  border-radius: 0.5rem;
+  color: rgb(var(--color-neutral-700));
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(24px);
+}
+.dark .bk-panneau {
+  --bk-filet: rgba(var(--color-neutral-500), 0.45);
+  --bk-fort: rgb(var(--color-neutral-100));
+  --bk-accent: rgb(var(--color-primary-400));
+  color: rgb(var(--color-neutral-300));
+  background: rgba(var(--color-neutral-900), 0.72);
+}
+
+/* Chiffres : la valeur au-dessus de son libellé (dt avant dd dans le HTML). */
+.bk-chiffres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  margin: 0;
+}
+.bk-chiffres div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.bk-chiffres dt { font-size: 0.8rem; }
+.bk-chiffres dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--bk-fort);
+}
+.bk-total { margin: 1.5rem 0 1.75rem; padding: 1.1rem 1.6rem; }
+.bk-total .bk-chiffres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bk-total dd { font-size: 1.9rem; }
+@media (min-width: 640px) {
+  .bk-total .bk-chiffres { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+}
 
 .bk-etagere {
   display: grid;
-  gap: 2.5rem;
+  gap: 1.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
 .bk-livre {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  overflow: hidden;
-  border: 1px solid rgba(var(--color-neutral-300), 0.8);
-  border-radius: 0.5rem;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(24px);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  gap: 1.1rem 2rem;
+  padding: 1.25rem;
 }
-.dark .bk-livre {
-  border-color: rgba(var(--color-neutral-600), 0.8);
-  background: rgba(var(--color-neutral-900), 0.5);
+@media (min-width: 640px) {
+  .bk-livre { grid-template-columns: minmax(9rem, 15.5rem) minmax(0, 1fr); padding: 1.6rem; }
 }
-/* Comme le Panthéon jazz : une carte par ligne, vitrine et texte côte à
-   côte sur desktop, alternés d'un livre à l'autre. */
-@media (min-width: 768px) {
-  /* Toutes les cartes à la hauteur de la plus haute (le texte y est centré). */
-  .bk-etagere { grid-auto-rows: 1fr; }
-  .bk-livre { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .bk-livre:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .bk-livre:nth-child(even) .bk-vitrine { order: 2; }
-}
-.bk-livre:hover {
-  z-index: 2;
-  transform: translateY(-3px);
-  box-shadow: 0 18px 32px -18px rgba(0, 0, 0, 0.5);
-}
-
-/* Vitrine : même lumière que celle des albums. */
-.bk-vitrine {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  background:
-    radial-gradient(120% 70% at 40% 0%, rgba(255, 255, 255, 0.75), transparent 70%),
-    linear-gradient(180deg, rgb(var(--color-neutral-100)), rgb(var(--color-neutral-200)));
-}
-.dark .bk-vitrine {
-  background:
-    radial-gradient(120% 70% at 40% 0%, rgba(var(--color-primary-400), 0.12), transparent 70%),
-    linear-gradient(180deg, rgb(var(--color-neutral-800)), rgb(var(--color-neutral-900)));
-}
-
-@media (min-width: 768px) {
-  .bk-vitrine { aspect-ratio: auto; min-height: 22rem; }
-}
-/* Le livre est dimensionné sur la hauteur de la vitrine et centré. */
-.bk-objet {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  height: 80%;
-  aspect-ratio: 25 / 33; /* format O'Reilly, ~3:4 ; une image impose le sien */
-  transform: translate(-50%, -50%);
-}
-@media (prefers-reduced-motion: reduce) {
-  .bk-livre { transition: none; }
-}
+li.bk-livre { transition: border-color 0.2s; }
+li.bk-livre:hover { border-color: var(--bk-accent); }
 
 .bk-couverture {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
+  justify-self: center;
+  align-self: start;
+  width: 11rem;
+  height: auto;
   border-radius: 2px;
-  background: rgb(var(--color-neutral-300));
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.15),
-    0 12px 22px -10px rgba(0, 0, 0, 0.5);
+    0 12px 24px -10px rgba(0, 0, 0, 0.55);
 }
-.bk-couverture img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-/* Signet des livres de référence : un ruban ambre glissé entre les pages,
-   qui ne dépasse que par le bas (il ne masque pas la couverture). */
-.bk-signet {
-  position: absolute;
-  top: 88%;
-  right: 9%;
-  width: 0.55rem;
-  height: calc(12% + 0.9rem);
-  background: linear-gradient(90deg, rgb(var(--color-secondary-500)), rgb(var(--color-secondary-400)) 50%, rgb(var(--color-secondary-600)));
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.35rem), 0 100%);
-  box-shadow: 1px 0 2px rgba(0, 0, 0, 0.3);
-}
+@media (min-width: 640px) { .bk-couverture { width: 100%; } }
 
 /* Couverture dessinée, quand le livre n'a pas d'image : quatre teintes
    accordées au schéma (mousse, ambre, terre cuite, lichen), en alternance. */
 .bk-couverture--dessinee {
   display: flex;
   flex-direction: column;
-  padding: 12% 11% 11% 15%;
+  aspect-ratio: 25 / 33;
+  padding: 1.5rem 1.25rem;
   color: #f7f3e8;
-  background: var(--bk-teinte);
-  background-image:
+  background:
     radial-gradient(120% 80% at 30% 10%, rgba(255, 255, 255, 0.14), transparent 60%),
-    linear-gradient(var(--bk-teinte), var(--bk-teinte));
+    var(--bk-teinte);
 }
 .bk-teinte-0 { --bk-teinte: rgb(var(--color-primary-800)); }
 .bk-teinte-1 { --bk-teinte: rgb(var(--color-secondary-700)); }
 .bk-teinte-2 { --bk-teinte: rgb(148, 58, 32); }
 .bk-teinte-3 { --bk-teinte: rgb(66, 88, 82); }
-.bk-couv-titre {
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(0.75rem, 1.2vw, 0.95rem);
-  flex-shrink: 0;
-  font-weight: 700;
-  line-height: 1.2;
-  hyphens: auto;
-}
-.bk-couv-filet {
-  width: 2rem;
-  height: 2px;
-  margin: 0.6rem 0;
-  background: currentColor;
-  opacity: 0.6;
-}
-.bk-couv-auteurs {
-  margin-top: auto;
-  font-size: 0.68rem;
-  line-height: 1.35;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  opacity: 0.85;
-}
+.bk-couv-titre { font-size: 1.15rem; font-weight: 700; line-height: 1.2; hyphens: auto; }
+.bk-couv-filet { width: 2rem; height: 2px; margin: 0.6rem 0; background: currentColor; opacity: 0.6; }
+.bk-couv-auteurs { margin-top: auto; font-size: 0.75rem; line-height: 1.35; }
 
-/* Texte de la carte, façon cartel du Panthéon : domaine, grand titre,
-   auteurs, édition, puis le mot personnel en citation et le dépôt. */
-.bk-texte {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.2rem;
-  padding: 1.75rem 1.5rem 1.6rem;
-}
-@media (min-width: 768px) {
-  .bk-texte { padding: 2.5rem 2.5rem 2.25rem; }
-}
-.bk-texte p { margin: 0; }
-.bk-domaine {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgb(var(--color-primary-700));
-}
-.dark .bk-domaine { color: rgb(var(--color-primary-400)); }
+.bk-domaine { margin: 0; font-family: var(--font-mono); font-size: 0.75rem; color: var(--bk-accent); }
 .bk-titre {
-  margin-top: 0.35rem !important;
-  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  color: rgb(var(--color-neutral-900));
+  margin: 0.25rem 0 0;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--bk-fort);
 }
-.dark .bk-titre { color: rgb(var(--color-neutral-100)); }
-.bk-titre a { color: inherit; text-decoration: none; }
-/* Carte cliquable : le lien du titre s'étend à toute la carte, livre compris.
-   Au clic, le livre s'enfonce un instant avant d'ouvrir le lien. */
-.bk-lien::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border-radius: 0.5rem;
-}
+.bk-fiche .bk-titre { font-size: clamp(1.8rem, 4vw, 2.3rem); }
+.bk-lien { color: inherit; text-decoration: none; }
+/* Le lien du titre s'étend à toute la carte ; ceux du bas passent au-dessus. */
+.bk-lien::after { content: ""; position: absolute; inset: 0; border-radius: 0.5rem; }
 .bk-lien:focus-visible { outline: none; }
-.bk-livre:has(.bk-lien:focus-visible) {
-  outline: 2px solid rgb(var(--color-primary-600));
-  outline-offset: 2px;
+.bk-livre:has(.bk-lien:focus-visible) { outline: 2px solid var(--bk-accent); outline-offset: 2px; }
+.bk-sous-titre { margin: 0.15rem 0 0; }
+.bk-edition { margin: 0.4rem 0 0; font-size: 0.85rem; line-height: 1.7; }
+
+.bk-corps { display: grid; gap: 1.5rem; margin-top: 1.1rem; }
+@media (min-width: 900px) {
+  .bk-corps { grid-template-columns: minmax(0, 1fr) 17rem; }
 }
-.bk-depot {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  margin-top: 1.5rem !important;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: rgb(var(--color-primary-700));
-}
-.dark .bk-depot { color: rgb(var(--color-primary-400)); }
-.bk-depot + .bk-statut { margin-top: 0.5rem !important; }
-.bk-depot-icone { display: inline-flex; width: 0.95rem; height: 0.95rem; }
-.bk-depot-icone svg { width: 100%; height: 100%; }
-.bk-livre--lien:hover .bk-depot { text-decoration: underline; text-underline-offset: 3px; }
-.bk-titre a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.bk-auteurs {
-  margin-top: 0.6rem !important;
-  font-size: 1rem;
-  font-weight: 600;
-  color: rgb(var(--color-neutral-700));
-}
-.dark .bk-auteurs { color: rgb(var(--color-neutral-300)); }
-.bk-edition {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: rgb(var(--color-neutral-500));
-}
-.bk-annee { font-family: var(--font-mono); }
-/* Note en étoiles : celles des albums jazz (partials/jazz/note.html). */
-.bk-texte .jz-note { margin-top: 0.9rem; font-size: 1.4rem; }
-/* Mot personnel : la citation du Panthéon jazz, en format carte (filet
-   vert à gauche, grand guillemet ouvrant). */
-.bk-pourquoi {
-  position: relative;
-  margin: 2rem 0 0.2rem;
-  padding: 0.2rem 0 0 1.25rem;
-  border-inline-start: 2px solid rgb(var(--color-primary-500));
-  font-size: 1.05rem;
-  line-height: 1.65;
-  color: rgb(var(--color-neutral-700));
-}
-.dark .bk-pourquoi { color: rgb(var(--color-neutral-300)); }
-.bk-pourquoi::before {
-  content: "\201C";
-  position: absolute;
-  top: -1.6rem;
-  left: 0.6rem;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 3.5rem;
-  line-height: 1;
-  color: rgb(var(--color-primary-500));
-}
-.bk-pourquoi p { margin: 0; }
-.bk-pourquoi p + p { margin-top: 0.6rem; }
-.bk-statut {
-  align-self: flex-start;
-  margin-top: 1rem !important;
-  padding: 0.1rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.7rem;
+.bk-fait { margin: 0 0 1rem; line-height: 1.55; color: var(--bk-fort); }
+.bk-fiche .bk-fait { margin-top: 1.2rem; }
+.bk-mot { margin: 1rem 0 0; font-size: 0.95rem; font-style: italic; line-height: 1.5; }
+.bk-mot:lang(fr) { quotes: "«\202F" "\202F»"; }
+.bk-mot::before { content: open-quote; }
+.bk-mot::after { content: close-quote; }
+.bk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+  margin: 1.25rem 0 0;
+  font-size: 0.92rem;
   font-weight: 600;
 }
-.bk-statut--reference {
-  color: rgb(var(--color-secondary-800));
-  background: rgba(var(--color-secondary-400), 0.3);
+.bk-actions a { position: relative; z-index: 1; color: var(--bk-accent); }
+.bk-actions a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.bk-actions .bk-bouton {
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.375rem;
+  color: #fff;
+  background: rgb(var(--color-primary-700));
 }
-.dark .bk-statut--reference {
-  color: rgb(var(--color-secondary-300));
-  background: rgba(var(--color-secondary-500), 0.2);
+.bk-actions .bk-bouton:hover { background: rgb(var(--color-primary-800)); }
+
+.bk-figure { margin: 0; }
+.bk-figure img {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 1px solid var(--bk-filet);
+  border-radius: 0.3rem;
 }
-.bk-statut--en-cours {
-  color: rgb(var(--color-primary-800));
-  background: rgba(var(--color-primary-400), 0.25);
+.bk-figure figcaption { margin-top: 0.35rem; font-size: 0.8rem; line-height: 1.35; }
+
+/* Fiche d'un livre. */
+.bk-fiche { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin: 1.25rem 0 3rem; }
+.bk-retour { justify-self: start; font-size: 0.92rem; font-weight: 600; color: rgb(var(--color-primary-700)); }
+.dark .bk-retour { color: rgb(var(--color-primary-400)); }
+.bk-retour:hover { text-decoration: underline; text-underline-offset: 3px; }
+.bk-section { padding: 1.25rem; line-height: 1.6; }
+@media (min-width: 640px) { .bk-section { padding: 1.75rem; } }
+.bk-section h2 { margin: 0 0 0.9rem; font-size: 1.35rem; font-weight: 800; line-height: 1.2; color: var(--bk-fort); }
+.bk-section h3 { margin: 0 0 0.3rem; font-size: 0.95rem; font-weight: 700; color: var(--bk-fort); }
+.bk-section p { margin: 0 0 0.7rem; }
+.bk-construit ul { display: grid; gap: 0.45rem; margin: 0; padding-inline-start: 1.2rem; list-style: disc; }
+.bk-construit code { font-family: var(--font-mono); font-size: 0.9em; color: var(--bk-fort); }
+.bk-avis { max-width: 68ch; margin: 0; line-height: 1.65; }
+.bk-section--deux, .bk-figures, .bk-parties { display: grid; gap: 1.4rem; align-items: start; }
+@media (min-width: 768px) {
+  .bk-section--deux { grid-template-columns: 3fr 2fr; gap: 2.25rem; }
+  .bk-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bk-parties { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
 }
-.dark .bk-statut--en-cours {
-  color: rgb(var(--color-primary-300));
-  background: rgba(var(--color-primary-500), 0.2);
-}
+.bk-parties ul { margin: 0; padding: 0; list-style: none; }
+.bk-parties a { display: flex; gap: 0.8rem; padding: 0.4rem 0; border-bottom: 1px solid var(--bk-filet); color: inherit; }
+.bk-parties a:hover { color: var(--bk-accent); }
+.bk-num { min-width: 1.4rem; font-family: var(--font-mono); color: var(--bk-accent); }
 
 /* Vidéo du contrebassiste : ronde sur l'accueil, scène large sur À propos
    (partials/video-contrebasse.html). */
