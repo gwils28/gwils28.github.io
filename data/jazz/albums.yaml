@@ -66,12 +66,6 @@
   annee: 2025
   image: "kokoroko-tuff-times-never-last.jpg"
 
-- titre: "Pithecanthropus Erectus"
-  artiste: "Charles Mingus"
-  annee: 1956
-  note: 4.5
-  image: "charles-mingus-pithecanthropus-erectus.jpg"
-
 - titre: "Time Out"
   artiste: "The Dave Brubeck Quartet"
   annee: 1959
@@ -101,12 +95,6 @@
   annee: 2023
   note: 4.5
   image: "endea-owens-feel-good-music.jpg"
-
-- titre: "This Is All I Ask"
-  artiste: "NHØP"
-  annee: 1998
-  note: 5
-  image: "nhop-this-is-all-i-ask.jpg"
 
 - titre: "Blue Giant"
   artiste: "Hiromi Uehara"
@@ -259,18 +247,6 @@
   annee: 2024
   note: 5
   image: "cassie-kinoshi-gratitude.jpg"
-
-- titre: "Bird and Diz"
-  artiste: "Charlie Parker & Dizzy Gillespie"
-  annee: 1952
-  note: 5
-  image: "charlie-parker-dizzy-gillespie-bird-and-diz.jpg"
-
-- titre: "The Clown"
-  artiste: "Charles Mingus"
-  annee: 1957
-  note: 5
-  image: "charles-mingus-the-clown.jpg"
 
 - titre: "Go!"
   artiste: "Dexter Gordon"
