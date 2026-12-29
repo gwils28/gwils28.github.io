@@ -2,6 +2,7 @@
        Paramètres : livre, titre, auteurs, lang, balise (h1 ou h2), cible (lien du titre, facultatif). */ -}}
 {{- $l := .livre }}
 {{- with $l.domaine }}<p class="bk-domaine">{{ partial "cv-t.html" (dict "v" . "lang" $.lang) }}</p>{{ end }}
+{{- if $l.en_cours }}<p class="bk-statut">{{ i18n "livres.en_cours" }}</p>{{ end }}
 {{- $titre := .titre }}
 {{- with .cible }}{{ $titre = printf `<a class="bk-lien" href="%s">%s</a>` . (htmlEscape $.titre) | safeHTML }}{{ end }}
 {{- if eq .balise "h1" }}

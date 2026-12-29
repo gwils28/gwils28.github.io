@@ -19,16 +19,17 @@
   </section>
 
   {{- with hugo.Data.livres }}
-  {{- /* Total des dépôts présentés. */}}
-  {{- $nb := 0 }}{{ $ex := 0 }}{{ $te := 0 }}
+  {{- /* Total des dépôts présentés ; un livre en cours d'étude n'est pas compté. */}}
+  {{- $etudies := 0 }}{{ $nb := 0 }}{{ $ex := 0 }}{{ $te := 0 }}
   {{- range . }}
+    {{- if not .en_cours }}{{ $etudies = add $etudies 1 }}{{ end }}
     {{- with .depot }}{{ with index $chiffres (path.Base .) }}
       {{- $nb = add $nb .notebooks }}{{ $ex = add $ex .exercices }}{{ $te = add $te .tests }}
     {{- end }}{{ end }}
   {{- end }}
   {{- if $nb }}
   <div class="bk-panneau bk-total">
-    {{ partial "livres/chiffres.html" (slice (dict "cle" "total" "n" (len .)) (dict "cle" "notebooks" "n" $nb) (dict "cle" "exercices" "n" $ex) (dict "cle" "tests" "n" $te)) }}
+    {{ partial "livres/chiffres.html" (slice (dict "cle" "total" "n" $etudies) (dict "cle" "notebooks" "n" $nb) (dict "cle" "exercices" "n" $ex) (dict "cle" "tests" "n" $te)) }}
   </div>
   {{- end }}
 
@@ -62,6 +63,7 @@
         <p class="bk-actions">
           {{- with $fiche }}<a href="{{ .RelPermalink }}" aria-label="{{ i18n "livres.voir_fiche" }} : {{ $titre }}">{{ i18n "livres.voir_fiche" }}</a>{{ end }}
           {{- with .depot }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ i18n "livres.github" }} : {{ $titre }}">{{ i18n "livres.github" }}<span aria-hidden="true"> ↗</span></a>{{ end }}
+          {{- if not (or $fiche .depot) }}{{ with .lien }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ i18n "livres.editeur" }} : {{ $titre }}">{{ i18n "livres.editeur" }}<span aria-hidden="true"> ↗</span></a>{{ end }}{{ end }}
         </p>
       </div>
     </li>

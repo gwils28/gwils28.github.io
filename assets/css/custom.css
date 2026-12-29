@@ -2291,6 +2291,18 @@ li.bk-livre:hover { border-color: var(--bk-accent); }
 .bk-couv-auteurs { margin-top: auto; font-size: 0.75rem; line-height: 1.35; }
 
 .bk-domaine { margin: 0; font-family: var(--font-mono); font-size: 0.75rem; color: var(--bk-accent); }
+/* Mention « En cours d'étude », en ambre. */
+.bk-statut {
+  width: fit-content;
+  margin: 0.5rem 0;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgb(var(--color-secondary-700));
+}
+.dark .bk-statut { color: rgb(var(--color-secondary-400)); }
 .bk-titre {
   margin: 0.25rem 0 0;
   font-size: 1.7rem;

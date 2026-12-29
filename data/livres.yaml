@@ -17,6 +17,8 @@
 #                exercices, tests) viennent de data/livres_chiffres.json, à recalculer
 #                avec : python3 scripts/livres-chiffres.py
 #   lien       : page de l'éditeur, utilisée s'il n'y a ni fiche ni dépôt (facultatif)
+#   en_cours   : true pour un livre en cours d'étude : la carte porte la mention et le
+#                livre n'entre pas dans le total « livres étudiés » (facultatif)
 #   fait       : une phrase sur le travail réalisé, affichée sur la carte et la fiche
 #   mot        : l'avis en une phrase, sur la carte
 #   pourquoi   : l'avis complet, en Markdown, sur la fiche
@@ -165,3 +167,16 @@
       modeling, pricing, selection bias), it gives you the tools to measure
       the real impact of an action when an A/B test is impossible, and to
       avoid beautiful statistical mirages.
+
+- titre: "Evals for AI Engineers"
+  sous_titre: "Systematically Measuring and Improving AI Applications"
+  en_cours: true
+  auteurs: ["Shreya Shankar", "Hamel Husain"]
+  annee: 2026
+  editeur: "O'Reilly"
+  domaine: { fr: "Évaluation de l'IA", en: "AI evaluation" }
+  image: "shankar-husain-evals-ai-engineers.jpg"
+  lien: "https://www.oreilly.com/library/view/evals-for-ai/9798341660717/"
+  fait:
+    fr: "Au programme du livre : analyse d'erreurs, évaluateurs automatiques (tests en code et LLM juges) et suivi des applications d'IA en production."
+    en: "What the book covers: error analysis, automated evaluators (code-based checks and LLM judges) and monitoring of AI applications in production."
