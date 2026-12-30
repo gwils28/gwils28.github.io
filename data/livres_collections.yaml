@@ -1,5 +1,6 @@
-# Collections de la page « By the book » : une seule carte pour des travaux tirés de
-# plusieurs livres, dans une section à part sous les cartes de data/livres.yaml.
+# Collections « By the book » : une seule carte pour des travaux tirés de plusieurs
+# livres. NON PUBLIÉES : la carte (content/livres/travaux-anterieurs/) et la fiche sont
+# en brouillon (draft: true), visibles seulement avec « hugo server -D ».
 #
 #   titre, sous_titre, domaine, periode, fait : textes de la carte et de la fiche
 #   fiche    : dossier de la fiche dans content/livres/<fiche>/ (layout: collection)

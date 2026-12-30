@@ -3,6 +3,8 @@ title: "Biostatistics, by the book"
 description: "Ten domains of biostatistics studied from 13 reference books: illustrated lessons, estimators coded by hand and solved exercises."
 # Livres, domaines, chiffres et figures : data/livres_collections.yaml.
 layout: collection
+# Fiche non publiée : visible seulement avec « hugo server -D ».
+draft: true
 public: "Undergraduate and first-year master's level readers approaching statistics in health. Prerequisites: probability, statistical inference and basic Python."
 showEdit: false
 ---

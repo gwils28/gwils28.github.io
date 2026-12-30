@@ -3,6 +3,8 @@ title: "Biostatistique, by the book"
 description: "Dix domaines de la biostatistique étudiés à partir de 13 ouvrages de référence : cours illustrés, estimateurs recodés à la main et exercices corrigés."
 # Livres, domaines, chiffres et figures : data/livres_collections.yaml.
 layout: collection
+# Fiche non publiée : visible seulement avec « hugo server -D ».
+draft: true
 public: "Les personnes de niveau Licence ou Master 1 qui abordent la statistique en santé. Prérequis : probabilités, statistique inférentielle et Python de base."
 showEdit: false
 ---

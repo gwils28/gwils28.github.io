@@ -1,0 +1,14 @@
+{{/* Cartes des collections (data/livres_collections.yaml) : des travaux tirés de
+     plusieurs livres. Page en brouillon, content/livres/travaux-anterieurs/. */}}
+{{ define "main" }}
+  {{- with hugo.Data.livres_collections }}
+  <section class="bk-collections" aria-labelledby="collections">
+    <h1 id="collections">{{ i18n "livres.collections.titre" }}</h1>
+    <p>{{ i18n "livres.collections.intro" }}</p>
+    {{- range . }}{{ partial "livres/collection.html" (dict "collection" . "page" $) }}{{ end }}
+  </section>
+  {{- with resources.Get "js/livres-collection.js" | minify | fingerprint }}
+  <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{- end }}
+  {{- end }}
+{{ end }}

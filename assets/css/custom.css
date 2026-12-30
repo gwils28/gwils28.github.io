@@ -2385,8 +2385,8 @@ li.bk-livre:hover { border-color: var(--bk-accent); }
 /* Collection : une carte pour plusieurs livres (partials/livres/collection.html),
    avec une pile de tranches et un dessin par domaine, et sa fiche
    (layouts/livres/collection.html). */
-.bk-collections { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid rgba(var(--color-neutral-400), 0.45); }
-.bk-collections > h2 { margin: 0; font-size: 1.6rem; font-weight: 800; line-height: 1.2; }
+.bk-collections { margin: 1.25rem 0 3rem; }
+.bk-collections > h1 { margin: 0; font-size: 1.6rem; font-weight: 800; line-height: 1.2; }
 .bk-collections > p { max-width: 65ch; margin: 0.5rem 0 1.5rem; }
 .bk-collection { position: relative; padding: 1.25rem; transition: border-color 0.2s; }
 .bk-collection:hover { border-color: var(--bk-accent); }
