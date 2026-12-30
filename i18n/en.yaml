@@ -47,6 +47,12 @@ livres.executes: "The notebooks are written in French and already executed: ever
 livres.extraits: "From the notebooks (in French)"
 livres.les_chapitres: "Chapters"
 livres.mot: "My take on the book"
+livres.domaines: "domains"
+livres.les_domaines: "The domains"
+livres.bilingue: "The notebooks are available in French and in English."
+livres.collections.titre: "Earlier work: biostatistics"
+livres.collections.intro: "Work from 2018 on statistics in health, drawn from several reference books and reworked in 2026."
+livres.collections.github: "Notebooks on GitHub"
 
 jazz.onglets: "Jazz notebook sections"
 jazz.onglet.albums: "Albums"

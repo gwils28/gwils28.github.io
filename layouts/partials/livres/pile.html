@@ -1,0 +1,10 @@
+{{- /* Pile de livres d'une collection : une tranche par ouvrage, reliée à son domaine
+       par data-domaine. Paramètre : la collection. Largeur et retrait varient d'une
+       tranche à l'autre, sans hasard, pour un rendu stable. */ -}}
+{{- $i := 0 -}}
+<ul class="bk-pile">
+  {{- range $d := .domaines }}{{ range .livres }}
+  {{- $l := sub 100 (mod (mul $i 5) 14) }}{{ $r := div (mul (sub 100 $l) (mod (mul $i 7) 5)) 5 }}
+  <li class="bk-tranche bk-teinte-{{ mod $i 4 }}" data-domaine="{{ $d.cle }}" style="width: {{ $l }}%; margin-inline-start: {{ $r }}%"><b>{{ index .dos 0 }}</b><span>{{ index .dos 1 }}</span></li>
+  {{- $i = add $i 1 }}{{ end }}{{ end }}
+</ul>

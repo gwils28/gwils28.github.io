@@ -1,0 +1,18 @@
+{{- /* Domaine, période, titre et présentation d'une collection : communs à la carte et à
+       la fiche. Paramètres : collection, lang, balise (h1 ou h3), cible (facultatif),
+       cles (chiffres affichés). */ -}}
+{{- $c := .collection }}
+{{- $t := partial "cv-t.html" (dict "v" $c.titre "lang" .lang) }}
+{{- $titre := $t }}
+{{- with .cible }}{{ $titre = printf `<a class="bk-lien" href="%s">%s</a>` . (htmlEscape $t) | safeHTML }}{{ end }}
+<p class="bk-domaine">{{ partial "cv-t.html" (dict "v" $c.domaine "lang" .lang) }} · {{ partial "cv-t.html" (dict "v" $c.periode "lang" .lang) }}</p>
+{{- if eq .balise "h1" }}
+<h1 class="bk-titre">{{ $titre }}</h1>
+{{- else }}
+<h3 class="bk-titre">{{ $titre }}</h3>
+{{- end }}
+<p class="bk-sous-titre">{{ partial "cv-t.html" (dict "v" $c.sous_titre "lang" .lang) }}</p>
+<p class="bk-fait">{{ partial "cv-t.html" (dict "v" $c.fait "lang" .lang) }}</p>
+{{- $chiffres := slice }}
+{{- range .cles }}{{ $chiffres = $chiffres | append (dict "cle" . "n" (index $c.chiffres .)) }}{{ end }}
+{{ partial "livres/chiffres.html" $chiffres }}

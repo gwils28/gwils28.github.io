@@ -72,4 +72,16 @@
   {{- else }}
   <p class="jz-vide">{{ i18n "livres.vide" }}</p>
   {{- end }}
+
+  {{- /* Collections : des travaux tirés de plusieurs livres, hors du total. */}}
+  {{- with hugo.Data.livres_collections }}
+  <section class="bk-collections" aria-labelledby="collections">
+    <h2 id="collections">{{ i18n "livres.collections.titre" }}</h2>
+    <p>{{ i18n "livres.collections.intro" }}</p>
+    {{- range . }}{{ partial "livres/collection.html" (dict "collection" . "page" $) }}{{ end }}
+  </section>
+  {{- with resources.Get "js/livres-collection.js" | minify | fingerprint }}
+  <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{- end }}
+  {{- end }}
 {{ end }}

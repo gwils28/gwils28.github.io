@@ -2382,6 +2382,113 @@ li.bk-livre:hover { border-color: var(--bk-accent); }
 .bk-parties a:hover { color: var(--bk-accent); }
 .bk-num { min-width: 1.4rem; font-family: var(--font-mono); color: var(--bk-accent); }
 
+/* Collection : une carte pour plusieurs livres (partials/livres/collection.html),
+   avec une pile de tranches et un dessin par domaine, et sa fiche
+   (layouts/livres/collection.html). */
+.bk-collections { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid rgba(var(--color-neutral-400), 0.45); }
+.bk-collections > h2 { margin: 0; font-size: 1.6rem; font-weight: 800; line-height: 1.2; }
+.bk-collections > p { max-width: 65ch; margin: 0.5rem 0 1.5rem; }
+.bk-collection { position: relative; padding: 1.25rem; transition: border-color 0.2s; }
+.bk-collection:hover { border-color: var(--bk-accent); }
+.bk-collection:has(.bk-lien:focus-visible) { outline: 2px solid var(--bk-accent); outline-offset: 2px; }
+.bk-coll-haut { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem 2.25rem; align-items: center; }
+.bk-coll-haut .bk-fait { margin-top: 1.1rem; }
+.bk-coll-langues { margin: 1rem 0 0; font-size: 0.9rem; }
+.bk-pile {
+  width: 100%;
+  max-width: 19rem;
+  margin: 0 auto;
+  padding: 0 0 5px;
+  border-bottom: 3px solid rgb(var(--color-neutral-400));
+  list-style: none;
+}
+.bk-tranche {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  height: 1.7rem;
+  margin-top: 2px;
+  padding: 0 0.6rem;
+  border-radius: 2px 4px 4px 2px;
+  color: #f7f3e8;
+  background: var(--bk-teinte);
+  box-shadow: inset 0 -4px 5px -3px rgba(0, 0, 0, 0.4), inset 0 2px 1px -1px rgba(255, 255, 255, 0.33);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: opacity 0.2s, translate 0.2s;
+}
+.bk-tranche b { font-weight: 600; }
+.bk-tranche span { overflow: hidden; text-overflow: ellipsis; }
+.bk-pile.est-active .bk-tranche { opacity: 0.25; }
+.bk-pile.est-active .bk-tranche.est-visee { opacity: 1; translate: 0.5rem; }
+.bk-planche {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.6rem 0 0;
+  padding: 1.4rem 0 0;
+  border-top: 1px solid var(--bk-filet);
+  list-style: none;
+}
+/* Au-dessus du lien qui couvre la carte : chaque dessin mène à son domaine. */
+.bk-planche a {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 100%;
+  padding: 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  color: var(--bk-fort);
+  background: rgba(var(--color-primary-500), 0.08);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: border-color 0.2s;
+}
+.bk-planche a:hover, .bk-planche a:focus-visible { border-color: var(--bk-accent); }
+.bk-dessin {
+  --bk-gris: rgb(var(--color-neutral-400));
+  --bk-ambre: rgb(var(--color-secondary-600));
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.5rem;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dark .bk-dessin { --bk-gris: rgb(var(--color-neutral-500)); --bk-ambre: rgb(var(--color-secondary-400)); }
+.bk-dessin .g { stroke: var(--bk-gris); }
+.bk-dessin .v { stroke: var(--bk-accent); }
+.bk-dessin .a { stroke: var(--bk-ambre); }
+.bk-dessin .fg { fill: var(--bk-gris); }
+.bk-dessin .fv { fill: var(--bk-accent); }
+.bk-dessin .fa { fill: var(--bk-ambre); }
+.bk-dessin .l { stroke-width: 1.2; }
+.bk-dessin .d { stroke-dasharray: 3 4; }
+.bk-dessin .t { fill-opacity: 0.18; }
+.bk-dessin text { fill: var(--bk-fort); font-size: 11px; font-weight: 600; text-anchor: middle; }
+.bk-domaines { display: grid; gap: 2.25rem 2rem; }
+.bk-domaines > div { scroll-margin-top: 6rem; }
+.bk-section .bk-domaines h3 { font-size: 1.1rem; }
+.bk-domaines .bk-figure { margin-top: 0.9rem; }
+.bk-ouvrages { margin: 0; padding: 0; list-style: none; font-size: 0.9rem; line-height: 1.45; }
+.bk-ouvrages li + li { margin-top: 0.35rem; }
+.bk-ouvrages cite { color: var(--bk-fort); }
+@media (min-width: 640px) {
+  .bk-collection { padding: 1.6rem; }
+  .bk-planche { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .bk-domaines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .bk-coll-haut { grid-template-columns: 17rem minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .bk-tranche { transition: none; } }
+
 /* Vidéo du contrebassiste : ronde sur l'accueil, scène large sur À propos
    (partials/video-contrebasse.html). */
 .vc { position: relative; }

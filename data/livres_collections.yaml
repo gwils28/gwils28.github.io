@@ -1,0 +1,139 @@
+# Collections de la page « By the book » : une seule carte pour des travaux tirés de
+# plusieurs livres, dans une section à part sous les cartes de data/livres.yaml.
+#
+#   titre, sous_titre, domaine, periode, fait : textes de la carte et de la fiche
+#   fiche    : dossier de la fiche dans content/livres/<fiche>/ (layout: collection)
+#   depot    : dépôt GitHub (facultatif). Le dépôt de biostatistique est privé : ajouter
+#              « depot: https://github.com/gwils28/Biostatistics__ByTheBook » quand il sera
+#              public, et les liens apparaîtront sur la carte et la fiche.
+#   chiffres : comptés à la main dans le dépôt (notebooks d'une seule langue), hors du
+#              total de la page.
+#   domaines : cle (ancre de la fiche et dessin de partials/livres/vignette.html), dossier
+#              du dépôt, themes, figure (dans le dossier de la fiche ; la version anglaise
+#              porte le suffixe -en) et livres (dos = nom et titre courts sur la tranche).
+#
+# Un texte peut être une chaîne, ou une table { fr, en } selon la langue.
+
+- fiche: biostatistique
+  titre: { fr: "Biostatistique, by the book", en: "Biostatistics, by the book" }
+  sous_titre: { fr: "13 ouvrages de référence, 10 domaines", en: "13 reference books, 10 domains" }
+  domaine: { fr: "Biostatistique", en: "Biostatistics" }
+  periode: { fr: "2018, remis en forme en 2026", en: "2018, reworked in 2026" }
+  fait:
+    fr: "Chaque domaine étudié à partir de ses ouvrages de référence : estimateurs recodés à la main, vérifiés sur des simulations où la vérité est connue, puis comparés aux bibliothèques Python."
+    en: "Each domain studied from its reference books: estimators coded by hand, checked on simulations where the truth is known, then compared with Python libraries."
+  chiffres: { domaines: 10, notebooks: 94, exercices: 159, tests: 165 }
+  domaines:
+    - cle: essais-cliniques
+      dossier: 01_clinical_trials
+      nom: { fr: "Essais cliniques", en: "Clinical trials" }
+      themes:
+        fr: "Randomisation et aveugle, calcul d'effectif, analyses intermédiaires, intention de traiter, plans adaptatifs."
+        en: "Randomization and blinding, sample size, interim analyses, intention to treat, adaptive designs."
+      figure:
+        image: puissance
+        legende: { fr: "Puissance d'un essai selon le vrai effet du traitement", en: "Power of a trial according to the true treatment effect" }
+      livres:
+        - { dos: ["Friedman et al.", "Clinical Trials"], titre: "Fundamentals of Clinical Trials", auteurs: "Friedman, Furberg, DeMets, Reboussin, Granger", annee: 2015 }
+    - cle: epidemiologie
+      dossier: 02_epidemiology
+      nom: { fr: "Épidémiologie", en: "Epidemiology" }
+      themes:
+        fr: "Mesures de fréquence et d'effet, cohortes et cas-témoins, confusion, biais de sélection et d'information, régression."
+        en: "Measures of frequency and effect, cohort and case-control studies, confounding, selection and information bias, regression."
+      figure:
+        image: confusion
+        legende: { fr: "Un effet apparent du café, expliqué par le tabac", en: "An apparent effect of coffee, explained by smoking" }
+      livres:
+        - { dos: ["Rothman et al.", "Epidemiology"], titre: "Modern Epidemiology", auteurs: "Rothman, Greenland, Lash", annee: 2008 }
+    - cle: analyse-de-survie
+      dossier: 03_survival_analysis
+      nom: { fr: "Analyse de survie", en: "Survival analysis" }
+      themes:
+        fr: "Censure, Kaplan-Meier et log-rank, modèle de Cox, modèles paramétriques, événements récurrents et risques compétitifs."
+        en: "Censoring, Kaplan-Meier and log-rank, Cox model, parametric models, recurrent events and competing risks."
+      figure:
+        image: censure
+        legende: { fr: "Kaplan-Meier face à une censure indépendante, puis informative", en: "Kaplan-Meier under independent, then informative censoring" }
+      livres:
+        - { dos: ["Kleinbaum, Klein", "Survival Analysis"], titre: "Survival Analysis: A Self-Learning Text", auteurs: "Kleinbaum, Klein", annee: 2012 }
+    - cle: donnees-longitudinales
+      dossier: 04_longitudinal_data
+      nom: { fr: "Données longitudinales", en: "Longitudinal data" }
+      themes:
+        fr: "Mesures répétées, structures de covariance, modèles linéaires mixtes, GEE, données manquantes."
+        en: "Repeated measures, covariance structures, linear mixed models, GEE, missing data."
+      figure:
+        image: pentes
+        legende: { fr: "Une droite par patient, et la dispersion des pentes estimées", en: "One line per patient, and the spread of the estimated slopes" }
+      livres:
+        - { dos: ["Fitzmaurice et al.", "Longitudinal"], titre: "Applied Longitudinal Analysis", auteurs: "Fitzmaurice, Laird, Ware", annee: 2011 }
+    - cle: inference-causale
+      dossier: 05_causal_inference
+      nom: { fr: "Inférence causale", en: "Causal inference" }
+      themes:
+        fr: "Résultats potentiels, graphes causaux, formule g, score de propension, pondération, variables instrumentales."
+        en: "Potential outcomes, causal graphs, g-formula, propensity score, weighting, instrumental variables."
+      figure:
+        image: collision
+        legende: { fr: "Une corrélation créée par la seule sélection des données", en: "A correlation created by data selection alone" }
+      livres:
+        - { dos: ["Hernán, Robins", "Causal Inference"], titre: "Causal Inference", auteurs: "Hernán, Robins", annee: { fr: "manuscrit", en: "manuscript" } }
+        - { dos: ["Pearl et al.", "Causal Primer"], titre: "Causal Inference in Statistics: A Primer", auteurs: "Pearl, Glymour, Jewell", annee: 2016 }
+    - cle: genetique-statistique
+      dossier: 06_statistical_genetics
+      nom: { fr: "Génétique statistique", en: "Statistical genetics" }
+      themes:
+        fr: "Tests d'association, études pangénomiques (GWAS), tests multiples et FDR, Bayes empirique, grande dimension."
+        en: "Association tests, genome-wide studies (GWAS), multiple testing and FDR, empirical Bayes, high dimension."
+      figure:
+        image: gwas
+        legende: { fr: "Le contrôle génomique dans une étude simulée à deux populations", en: "Genomic control in a simulated study with two populations" }
+      livres:
+        - { dos: ["Laird, Lange", "Genetics"], titre: "The Fundamentals of Modern Statistical Genetics", auteurs: "Laird, Lange", annee: 2011 }
+        - { dos: ["Efron", "Large-Scale Inference"], titre: "Large-Scale Inference", auteurs: "Efron", annee: 2010 }
+    - cle: statistique-bayesienne
+      dossier: 07_bayesian_methods
+      nom: { fr: "Statistique bayésienne", en: "Bayesian statistics" }
+      themes:
+        fr: "Lois a priori, MCMC écrit à la main, recherche de dose, probabilité prédictive, emprunt de données historiques."
+        en: "Prior distributions, hand-written MCMC, dose finding, predictive probability, borrowing historical data."
+      figure:
+        image: recherche-de-dose
+        legende: { fr: "Deux plans de recherche de dose comparés par simulation", en: "Two dose-finding designs compared by simulation" }
+      livres:
+        - { dos: ["Berry et al.", "Bayesian Trials"], titre: "Bayesian Adaptive Methods for Clinical Trials", auteurs: "Berry, Carlin, Lee, Müller", annee: 2010 }
+    - cle: tests-diagnostiques
+      dossier: 08_diagnostic_tests
+      nom: { fr: "Tests diagnostiques", en: "Diagnostic tests" }
+      themes:
+        fr: "Sensibilité et spécificité, valeurs prédictives, courbes ROC, biais de vérification, prédiction du risque."
+        en: "Sensitivity and specificity, predictive values, ROC curves, verification bias, risk prediction."
+      figure:
+        image: seuil-roc
+        legende: { fr: "Le choix du seuil d'un test, selon le coût des erreurs", en: "Choosing a test threshold according to the cost of errors" }
+      livres:
+        - { dos: ["Pepe", "Medical Tests"], titre: "The Statistical Evaluation of Medical Tests for Classification and Prediction", auteurs: "Pepe", annee: 2003 }
+    - cle: meta-analyse
+      dossier: 09_meta_analysis
+      nom: { fr: "Méta-analyse", en: "Meta-analysis" }
+      themes:
+        fr: "Tailles d'effet, effet fixe et effets aléatoires, hétérogénéité, méta-régression, biais de publication."
+        en: "Effect sizes, fixed and random effects, heterogeneity, meta-regression, publication bias."
+      figure:
+        image: biais-de-publication
+        legende: { fr: "Le test d'Egger pour repérer un biais de publication", en: "Egger's test for detecting publication bias" }
+      livres:
+        - { dos: ["Borenstein et al.", "Meta-Analysis"], titre: "Introduction to Meta-Analysis", auteurs: "Borenstein, Hedges, Higgins, Rothstein", annee: 2009 }
+    - cle: apprentissage-et-ia
+      dossier: 10_biomedical_ml
+      nom: { fr: "Apprentissage et IA", en: "Machine learning and AI" }
+      themes:
+        fr: "Développement et validation de modèles cliniques, calibration, forêts et boosting, interprétabilité."
+        en: "Developing and validating clinical models, calibration, forests and boosting, interpretability."
+      figure:
+        image: fuite-validation
+        legende: { fr: "L'effet d'une fuite d'information dans la validation croisée", en: "The effect of an information leak in cross-validation" }
+      livres:
+        - { dos: ["Steyerberg", "Prediction Models"], titre: "Clinical Prediction Models", auteurs: "Steyerberg", annee: 2009 }
+        - { dos: ["Hastie et al.", "Statistical Learning"], titre: "The Elements of Statistical Learning", auteurs: "Hastie, Tibshirani, Friedman", annee: 2009 }

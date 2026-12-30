@@ -47,6 +47,12 @@ livres.executes: "Les notebooks sont déjà exécutés : tout se lit sur GitHub,
 livres.extraits: "Extraits des notebooks"
 livres.les_chapitres: "Les chapitres"
 livres.mot: "Mon mot sur le livre"
+livres.domaines: "domaines"
+livres.les_domaines: "Les domaines"
+livres.bilingue: "Les notebooks existent en français et en anglais."
+livres.collections.titre: "Travaux antérieurs : la biostatistique"
+livres.collections.intro: "Des travaux de 2018 sur les statistiques en santé, menés à partir de plusieurs ouvrages de référence et remis en forme en 2026."
+livres.collections.github: "Notebooks sur GitHub"
 
 jazz.onglets: "Rubriques du carnet jazz"
 jazz.onglet.albums: "Albums"

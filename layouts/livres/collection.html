@@ -1,0 +1,60 @@
+{{/* Fiche d'une collection (By the book) : livres, domaines, chiffres et figures de
+     data/livres_collections.yaml ; public et « Ce que j'ai construit » (le contenu
+     Markdown) viennent de la fiche elle-même. */}}
+{{ define "main" }}
+  {{- $lang := .Language.Lang }}
+  {{- $slug := path.Base .File.Dir }}
+  {{- $c := false }}
+  {{- range hugo.Data.livres_collections }}{{ if eq .fiche $slug }}{{ $c = . }}{{ end }}{{ end }}
+  {{- if not $c }}{{ errorf "By the book : aucune collection de data/livres_collections.yaml n'a la fiche %q" $slug }}{{ end }}
+
+  <article class="bk-fiche">
+    {{- with site.GetPage "/livres" }}
+    <a class="bk-retour" href="{{ .RelPermalink }}"><span aria-hidden="true">← </span>{{ .Title }}</a>
+    {{- end }}
+
+    <header class="bk-panneau bk-section">
+      <div class="bk-coll-haut">
+        {{ partial "livres/pile.html" $c }}
+        <div>
+          {{ partial "livres/collection-identite.html" (dict "collection" $c "lang" $lang "balise" "h1" "cles" (slice "domaines" "notebooks" "exercices" "tests")) }}
+          {{- with $c.depot }}
+          <p class="bk-actions"><a class="bk-bouton" href="{{ . }}" target="_blank" rel="noopener">{{ i18n "livres.collections.github" }}<span aria-hidden="true"> ↗</span></a></p>
+          {{- end }}
+        </div>
+      </div>
+    </header>
+
+    <section class="bk-panneau bk-section bk-section--deux">
+      <div class="bk-construit">
+        <h2>{{ i18n "livres.construit" }}</h2>
+        {{ .Content }}
+      </div>
+      <div>
+        <h2>{{ i18n "livres.public" }}</h2>
+        {{ with .Params.public }}<p>{{ . }}</p>{{ end }}
+      </div>
+    </section>
+
+    <section class="bk-panneau bk-section">
+      <h2>{{ i18n "livres.les_domaines" }}</h2>
+      <div class="bk-domaines">
+        {{- range $c.domaines }}
+        {{- $dossier := .dossier }}
+        {{- $nom := partial "cv-t.html" (dict "v" .nom "lang" $lang) }}
+        {{- $image := printf "%s%s.webp" .figure.image (cond (eq $lang "en") "-en" "") }}
+        <div id="{{ .cle }}">
+          <h3>{{ with $c.depot }}<a href="{{ . }}/tree/HEAD/{{ $lang }}/{{ $dossier }}" target="_blank" rel="noopener">{{ $nom }}</a>{{ else }}{{ $nom }}{{ end }}</h3>
+          <p>{{ partial "cv-t.html" (dict "v" .themes "lang" $lang) }}</p>
+          <ul class="bk-ouvrages">
+            {{- range .livres }}
+            <li><cite>{{ .titre }}</cite>, {{ .auteurs }} ({{ partial "cv-t.html" (dict "v" .annee "lang" $lang) }})</li>
+            {{- end }}
+          </ul>
+          {{ partial "livres/figure.html" (dict "page" $ "figure" (dict "image" $image "legende" (partial "cv-t.html" (dict "v" .figure.legende "lang" $lang))) "lien" true) }}
+        </div>
+        {{- end }}
+      </div>
+    </section>
+  </article>
+{{ end }}

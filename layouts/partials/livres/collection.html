@@ -1,0 +1,24 @@
+{{- /* Carte d'une collection (data/livres_collections.yaml) : la pile de livres, puis un
+       dessin par domaine, qui mène à ce domaine sur la fiche.
+       Paramètres : collection, page. */ -}}
+{{- $c := .collection }}{{ $lang := .page.Language.Lang }}
+{{- $fiche := .page.GetPage (printf "/livres/%s" $c.fiche) }}
+{{- if not $fiche }}{{ errorf "By the book : fiche %q introuvable" $c.fiche }}{{ end }}
+<article class="bk-panneau bk-collection">
+  <div class="bk-coll-haut">
+    {{ partial "livres/pile.html" $c }}
+    <div>
+      {{ partial "livres/collection-identite.html" (dict "collection" $c "lang" $lang "balise" "h3" "cible" $fiche.RelPermalink "cles" (slice "domaines" "notebooks" "exercices")) }}
+      <p class="bk-coll-langues">{{ i18n "livres.bilingue" }}</p>
+    </div>
+  </div>
+  <ul class="bk-planche">
+    {{- range $c.domaines }}
+    <li><a href="{{ $fiche.RelPermalink }}#{{ .cle }}" data-domaine="{{ .cle }}">{{ partial "livres/vignette.html" .cle }}{{ partial "cv-t.html" (dict "v" .nom "lang" $lang) }}</a></li>
+    {{- end }}
+  </ul>
+  <p class="bk-actions">
+    <a href="{{ $fiche.RelPermalink }}" aria-label="{{ i18n "livres.voir_fiche" }} : {{ $fiche.Title }}">{{ i18n "livres.voir_fiche" }}</a>
+    {{- with $c.depot }}<a href="{{ . }}" target="_blank" rel="noopener">{{ i18n "livres.collections.github" }}<span aria-hidden="true"> ↗</span></a>{{ end }}
+  </p>
+</article>
