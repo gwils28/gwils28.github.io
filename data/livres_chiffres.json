@@ -28,5 +28,11 @@
     "notebooks": 63,
     "exercices": 138,
     "tests": 142
+  },
+  "Fundamentals_of_Software_Architecture__ByTheBook": {
+    "chapitres": 27,
+    "notebooks": 81,
+    "exercices": 134,
+    "tests": 259
   }
 }

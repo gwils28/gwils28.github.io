@@ -1,6 +1,6 @@
 # Chapitres des livres de la page By the book, affichés sur chaque fiche et liés au
 # dossier de notebooks du dépôt. Clé : la « fiche » du livre dans data/livres.yaml.
-# Un titre de chapitre peut être une chaîne, ou une table { fr, en }.
+# Un titre ou un dossier de chapitre peut être une chaîne, ou une table { fr, en }.
 
 hands-on-ml:
   - partie: { fr: "Les fondamentaux du machine learning", en: "Machine learning fundamentals" }
@@ -114,3 +114,38 @@ causal-inference-in-python:
       - { num: "10", dossier: "notebooks/ch10_experiences_geo_et_switchback", titre: { fr: "Expériences géographiques et switchback", en: "Geo and switchback experiments" } }
       - { num: "11", dossier: "notebooks/ch11_non_conformite_et_instruments", titre: { fr: "Non-conformité et variables instrumentales", en: "Noncompliance and instruments" } }
       - { num: "12", dossier: "notebooks/ch12_pour_aller_plus_loin", titre: { fr: "Pour aller plus loin", en: "Going further" } }
+
+fundamentals-of-software-architecture:
+  - partie: { fr: "Fondations", en: "Foundations" }
+    chapitres:
+      - { num: "1", dossier: { fr: "fr/01_introduction", en: "en/01_introduction" }, titre: { fr: "Introduction : qu'est-ce que l'architecture logicielle ?", en: "Introduction: what is software architecture?" } }
+      - { num: "2", dossier: { fr: "fr/02_architectural_thinking", en: "en/02_architectural_thinking" }, titre: { fr: "Penser en architecte", en: "Architectural thinking" } }
+      - { num: "3", dossier: { fr: "fr/03_modularity", en: "en/03_modularity" }, titre: { fr: "La modularité", en: "Modularity" } }
+      - { num: "4", dossier: { fr: "fr/04_characteristics_defined", en: "en/04_characteristics_defined" }, titre: { fr: "Définir les caractéristiques d'architecture", en: "Architectural characteristics defined" } }
+      - { num: "5", dossier: { fr: "fr/05_identifying_characteristics", en: "en/05_identifying_characteristics" }, titre: { fr: "Identifier les caractéristiques", en: "Identifying architectural characteristics" } }
+      - { num: "6", dossier: { fr: "fr/06_measuring_and_governing", en: "en/06_measuring_and_governing" }, titre: { fr: "Mesurer et gouverner les caractéristiques", en: "Measuring and governing characteristics" } }
+      - { num: "7", dossier: { fr: "fr/07_scope_of_characteristics", en: "en/07_scope_of_characteristics" }, titre: { fr: "La portée des caractéristiques : les quanta", en: "The scope of characteristics: architectural quanta" } }
+      - { num: "8", dossier: { fr: "fr/08_component_based_thinking", en: "en/08_component_based_thinking" }, titre: { fr: "Penser en composants", en: "Component-based thinking" } }
+  - partie: { fr: "Styles d'architecture", en: "Architecture styles" }
+    chapitres:
+      - { num: "9", dossier: { fr: "fr/09_style_foundations", en: "en/09_style_foundations" }, titre: { fr: "Les bases des styles d'architecture", en: "Foundations of architecture styles" } }
+      - { num: "10", dossier: { fr: "fr/10_layered", en: "en/10_layered" }, titre: { fr: "L'architecture en couches", en: "Layered architecture" } }
+      - { num: "11", dossier: { fr: "fr/11_modular_monolith", en: "en/11_modular_monolith" }, titre: { fr: "Le monolithe modulaire", en: "Modular monolith" } }
+      - { num: "12", dossier: { fr: "fr/12_pipeline", en: "en/12_pipeline" }, titre: { fr: "L'architecture en pipeline", en: "Pipeline architecture" } }
+      - { num: "13", dossier: { fr: "fr/13_microkernel", en: "en/13_microkernel" }, titre: { fr: "L'architecture micronoyau", en: "Microkernel architecture" } }
+      - { num: "14", dossier: { fr: "fr/14_service_based", en: "en/14_service_based" }, titre: { fr: "L'architecture basée sur des services", en: "Service-based architecture" } }
+      - { num: "15", dossier: { fr: "fr/15_event_driven", en: "en/15_event_driven" }, titre: { fr: "L'architecture pilotée par les événements", en: "Event-driven architecture" } }
+      - { num: "16", dossier: { fr: "fr/16_space_based", en: "en/16_space_based" }, titre: { fr: "L'architecture basée sur l'espace", en: "Space-based architecture" } }
+      - { num: "17", dossier: { fr: "fr/17_orchestrated_soa", en: "en/17_orchestrated_soa" }, titre: { fr: "La SOA orchestrée", en: "Orchestration-driven SOA" } }
+      - { num: "18", dossier: { fr: "fr/18_microservices", en: "en/18_microservices" }, titre: { fr: "Les microservices", en: "Microservices" } }
+      - { num: "19", dossier: { fr: "fr/19_choosing_a_style", en: "en/19_choosing_a_style" }, titre: { fr: "Choisir le bon style", en: "Choosing the appropriate style" } }
+      - { num: "20", dossier: { fr: "fr/20_architectural_patterns", en: "en/20_architectural_patterns" }, titre: { fr: "Les patrons d'architecture", en: "Architectural patterns" } }
+  - partie: { fr: "Techniques et savoir-être", en: "Techniques and soft skills" }
+    chapitres:
+      - { num: "21", dossier: { fr: "fr/21_architectural_decisions", en: "en/21_architectural_decisions" }, titre: { fr: "Les décisions d'architecture", en: "Architectural decisions" } }
+      - { num: "22", dossier: { fr: "fr/22_analyzing_risk", en: "en/22_analyzing_risk" }, titre: { fr: "Analyser les risques", en: "Analyzing architecture risk" } }
+      - { num: "23", dossier: { fr: "fr/23_diagramming", en: "en/23_diagramming" }, titre: { fr: "Dessiner l'architecture", en: "Diagramming architecture" } }
+      - { num: "24", dossier: { fr: "fr/24_effective_teams", en: "en/24_effective_teams" }, titre: { fr: "Rendre les équipes efficaces", en: "Making teams effective" } }
+      - { num: "25", dossier: { fr: "fr/25_negotiation_and_leadership", en: "en/25_negotiation_and_leadership" }, titre: { fr: "Négociation et leadership", en: "Negotiation and leadership" } }
+      - { num: "26", dossier: { fr: "fr/26_architectural_intersections", en: "en/26_architectural_intersections" }, titre: { fr: "Les intersections de l'architecture", en: "Architectural intersections" } }
+      - { num: "27", dossier: { fr: "fr/27_laws_revisited", en: "en/27_laws_revisited" }, titre: { fr: "Les lois de l'architecture, revisitées", en: "The laws of software architecture, revisited" } }

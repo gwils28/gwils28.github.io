@@ -62,7 +62,8 @@
         </div>
         <p class="bk-actions">
           {{- with $fiche }}<a href="{{ .RelPermalink }}" aria-label="{{ i18n "livres.voir_fiche" }} : {{ $titre }}">{{ i18n "livres.voir_fiche" }}</a>{{ end }}
-          {{- with .depot }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ i18n "livres.github" }} : {{ $titre }}">{{ i18n "livres.github" }}<span aria-hidden="true"> ↗</span></a>{{ end }}
+          {{- $github := i18n (cond (.bilingue | default false) "livres.github_bilingue" "livres.github") }}
+          {{- with .depot }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ $github }} : {{ $titre }}">{{ $github }}<span aria-hidden="true"> ↗</span></a>{{ end }}
           {{- if not (or $fiche .depot) }}{{ with .lien }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ i18n "livres.editeur" }} : {{ $titre }}">{{ i18n "livres.editeur" }}<span aria-hidden="true"> ↗</span></a>{{ end }}{{ end }}
         </p>
       </div>

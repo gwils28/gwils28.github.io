@@ -16,6 +16,8 @@
 #   depot      : dépôt GitHub des notebooks. Ses chiffres (chapitres, notebooks,
 #                exercices, tests) viennent de data/livres_chiffres.json, à recalculer
 #                avec : python3 scripts/livres-chiffres.py
+#   bilingue   : true si les notebooks existent aussi en anglais (facultatif) : les pages
+#                anglaises n'annoncent alors plus des notebooks en français
 #   lien       : page de l'éditeur, utilisée s'il n'y a ni fiche ni dépôt (facultatif)
 #   en_cours   : true pour un livre en cours d'étude : la carte porte la mention et le
 #                livre n'entre pas dans le total « livres étudiés » (facultatif)
@@ -167,6 +169,21 @@
       modeling, pricing, selection bias), it gives you the tools to measure
       the real impact of an action when an A/B test is impossible, and to
       avoid beautiful statistical mirages.
+
+- titre: "Fundamentals of Software Architecture"
+  sous_titre: "A Modern Engineering Approach"
+  fiche: fundamentals-of-software-architecture
+  auteurs: ["Mark Richards", "Neal Ford"]
+  annee: 2025
+  premiere: 2020
+  editeur: { fr: "O'Reilly, 2ᵉ édition", en: "O'Reilly, 2nd edition" }
+  domaine: { fr: "Architecture logicielle", en: "Software architecture" }
+  image: "richards-ford-fsa-2e.jpg"
+  depot: "https://github.com/gwils28/Fundamentals_of_Software_Architecture__ByTheBook"
+  bilingue: true
+  fait:
+    fr: "Les 27 chapitres travaillés sur un même cas fictif, une billetterie de concerts : chaque style d'architecture y est expliqué, dessiné et simulé, avec ses compromis."
+    en: "All 27 chapters worked through on a single fictional case, a concert ticketing company: each architecture style is explained, drawn and simulated, with its trade-offs."
 
 - titre: "Evals for AI Engineers"
   sous_titre: "Systematically Measuring and Improving AI Applications"

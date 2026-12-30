@@ -19,19 +19,27 @@ RACINE = Path(__file__).resolve().parent.parent
 
 
 def compter(depot: Path) -> dict:
-    notebooks = list((depot / "notebooks").rglob("*.ipynb"))
+    # Dépôt bilingue : notebooks dans fr/ et en/, dont une seule langue est comptée.
+    bilingue = not (depot / "notebooks").is_dir()
+    racine = depot / ("fr" if bilingue else "notebooks")
+    motif_chapitre = r"\d\d_" if bilingue else "ch"
+    # Exercices originaux d'un dépôt bilingue : « Exercice B1 » ou « B1. ». Les questions
+    # du livre (partie A) ne sont pas comptées.
+    motif_exercice = (r"^#{2,4} +(?:Exercice +)?(B\d+)\b" if bilingue
+                      else r"^#{2,4} +Exercice +(\S*\d\S*)")
+    notebooks = list(racine.rglob("*.ipynb"))
     # Un exercice = un titre « Exercice N » distinct dans un chapitre.
     exercices = set()
     for nb in notebooks:
-        if "exercices" not in nb.name:
+        if "exercices" not in nb.name and "exercises" not in nb.name:
             continue
         for cellule in json.loads(nb.read_text(encoding="utf-8"))["cells"]:
             if cellule["cell_type"] == "markdown":
-                for num in re.findall(r"^#{2,4} +Exercice +(\S*\d\S*)", "".join(cellule["source"]), re.M):
+                for num in re.findall(motif_exercice, "".join(cellule["source"]), re.M):
                     exercices.add((nb.parent.name, num.strip(":")))
     return {
         # Les annexes ne sont pas comptées comme des chapitres.
-        "chapitres": sum(d.is_dir() and d.name.startswith("ch") for d in (depot / "notebooks").iterdir()),
+        "chapitres": sum(d.is_dir() and bool(re.match(motif_chapitre, d.name)) for d in racine.iterdir()),
         "notebooks": len(notebooks),
         "exercices": len(exercices),
         "tests": sum(len(re.findall(r"^\s*(?:async )?def test_", p.read_text(encoding="utf-8"), re.M))

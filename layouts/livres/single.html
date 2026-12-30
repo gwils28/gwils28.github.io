@@ -8,6 +8,8 @@
   {{- $indice := 0 }}{{ $l := false }}
   {{- range $i, $x := hugo.Data.livres }}{{ if eq $x.fiche $slug }}{{ $l = $x }}{{ $indice = $i }}{{ end }}{{ end }}
   {{- if not $l }}{{ errorf "By the book : aucun livre de data/livres.yaml n'a la fiche %q" $slug }}{{ end }}
+  {{- /* Notebooks en deux langues : libellés sans la mention « en français ». */}}
+  {{- $langues := cond ($l.bilingue | default false) "_bilingue" "" }}
   {{- $titre := partial "cv-t.html" (dict "v" $l.titre "lang" $lang) }}
   {{- $auteurs := $l.auteurs }}
   {{- if reflect.IsSlice $auteurs }}{{ $auteurs = delimit $auteurs ", " }}{{ end }}
@@ -26,7 +28,7 @@
         {{- with index (hugo.Data.livres_chiffres | default dict) (path.Base .) }}
         {{ partial "livres/chiffres.html" (slice (dict "cle" "chapitres" "n" .chapitres) (dict "cle" "notebooks" "n" .notebooks) (dict "cle" "exercices" "n" .exercices) (dict "cle" "tests" "n" .tests)) }}
         {{- end }}
-        <p class="bk-actions"><a class="bk-bouton" href="{{ . }}" target="_blank" rel="noopener">{{ i18n "livres.github" }}<span aria-hidden="true"> ↗</span></a></p>
+        <p class="bk-actions"><a class="bk-bouton" href="{{ . }}" target="_blank" rel="noopener">{{ i18n (printf "livres.github%s" $langues) }}<span aria-hidden="true"> ↗</span></a></p>
         {{- end }}
       </div>
     </header>
@@ -39,13 +41,13 @@
       <div>
         <h2>{{ i18n "livres.public" }}</h2>
         {{ with .Params.public }}<p>{{ . }}</p>{{ end }}
-        <p>{{ i18n "livres.executes" }}</p>
+        <p>{{ i18n (printf "livres.executes%s" $langues) }}</p>
       </div>
     </section>
 
     {{- with after 1 (.Params.figures | default slice) }}
     <section class="bk-panneau bk-section">
-      <h2>{{ i18n "livres.extraits" }}</h2>
+      <h2>{{ i18n (printf "livres.extraits%s" $langues) }}</h2>
       <div class="bk-figures">
         {{- range . }}{{ partial "livres/figure.html" (dict "page" $ "figure" . "lien" true) }}{{ end }}
       </div>
@@ -61,7 +63,7 @@
           <h3>{{ partial "cv-t.html" (dict "v" .partie "lang" $lang) }}</h3>
           <ul>
             {{- range .chapitres }}
-            <li><a href="{{ $l.depot }}/tree/HEAD/{{ .dossier }}" target="_blank" rel="noopener"><span class="bk-num">{{ .num }}</span><span>{{ partial "cv-t.html" (dict "v" .titre "lang" $lang) }}</span></a></li>
+            <li><a href="{{ $l.depot }}/tree/HEAD/{{ partial "cv-t.html" (dict "v" .dossier "lang" $lang) }}" target="_blank" rel="noopener"><span class="bk-num">{{ .num }}</span><span>{{ partial "cv-t.html" (dict "v" .titre "lang" $lang) }}</span></a></li>
             {{- end }}
           </ul>
         </div>
