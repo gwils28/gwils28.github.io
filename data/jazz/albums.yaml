@@ -293,9 +293,11 @@
 - titre: "Duke Ellington & John Coltrane"
   artiste: "Duke Ellington & John Coltrane"
   annee: 1963
+  note: 4.5
   image: "duke-ellington-john-coltrane.jpg"
 
 - titre: "Be-Bop!"
   artiste: "Pasquale Grasso"
   annee: 2022
+  note: 4.5
   image: "pasquale-grasso-be-bop.jpg"
