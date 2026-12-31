@@ -75,6 +75,7 @@ jazz.tri: "Sort albums"
 jazz.tri.titre: "Title"
 jazz.tri.annee: "Year"
 jazz.tri.note: "Rating"
+jazz.tri.shuffle: "Shuffle!"
 
 # AI transparency note ({{< note-ia >}}), shared by every post and project.
 transparence.couverture.posts: "the post"

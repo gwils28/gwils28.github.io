@@ -75,6 +75,7 @@ jazz.tri: "Trier les albums"
 jazz.tri.titre: "Titre"
 jazz.tri.annee: "Année"
 jazz.tri.note: "Note"
+jazz.tri.shuffle: "Shuffle!"
 
 # Note de transparence sur l'IA ({{< note-ia >}}), commune à tous les articles et projets.
 # .couverture = « l'article » ou « cette fiche » selon la section ; .lien = la page « Comment j'utilise l'IA » (content/ia.md).

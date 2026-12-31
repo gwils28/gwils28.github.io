@@ -1,8 +1,9 @@
 // Tri de l'onglet Albums (layouts/partials/jazz/albums.html). Sans tri
-// demandé, les disques sont mélangés à chaque ouverture de la page. Les
+// demandé, les disques restent dans l'ordre d'ajout (celui du fichier). Les
 // boutons les rangent par titre (A-Z), année (du plus ancien) ou note (la
 // meilleure d'abord, dorée avant verte) ; un second clic inverse le sens.
-// Le tri choisi est reporté dans l'adresse (?tri=note, ?tri=note-inverse)
+// « Shuffle! » les mélange, et chaque nouveau clic refait un tirage.
+// Le tri choisi est reporté dans l'adresse (?tri=note, ?tri=note-inverse, ?tri=shuffle)
 // pour qu'un lien trié se partage. Sans JavaScript, la barre reste cachée
 // et l'ordre est celui du fichier.
 (() => {
@@ -40,16 +41,17 @@
   let actuel = { tri: "", inverse: false };
 
   const appliquer = (tri, inverse) => {
-    if (!(tri in criteres)) { tri = ""; inverse = false; }
-    const ordre = !tri
-      ? melanger([...disques])
-      : [...disques].sort((a, b) => criteres[tri](a, b, inverse ? -1 : 1));
+    if (tri !== "shuffle" && !(tri in criteres)) tri = "";
+    if (!(tri in criteres)) inverse = false;
+    const ordre = [...disques];
+    if (tri === "shuffle") melanger(ordre);
+    else if (tri) ordre.sort((a, b) => criteres[tri](a, b, inverse ? -1 : 1));
     liste.append(...ordre);
     boutons.forEach((b) => {
       const actif = b.dataset.tri === tri;
       b.setAttribute("aria-pressed", String(actif));
-      b.querySelector(".jz-tri-sens").textContent =
-        actif ? (inverse ? "↑" : "↓") : "";
+      const sens = b.querySelector(".jz-tri-sens");
+      if (sens) sens.textContent = actif ? (inverse ? "↑" : "↓") : "";
     });
     actuel = { tri, inverse };
     const url = new URL(location.href);
