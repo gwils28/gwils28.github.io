@@ -70,6 +70,7 @@
   artiste: "The Dave Brubeck Quartet"
   annee: 1959
   note: 5
+  dore: true
   image: "dave-brubeck-time-out.jpg"
 
 - titre: "Hank Mobley"
@@ -88,6 +89,7 @@
   artiste: "Wes Montgomery"
   annee: 1960
   note: 5
+  dore: true
   image: "wes-montgomery-incredible-jazz-guitar.jpg"
 
 - titre: "Feel Good Music"
@@ -106,6 +108,7 @@
   artiste: "Miles Davis"
   annee: 1959
   note: 5
+  dore: true
   image: "miles-davis-kind-of-blue.jpg"
 
 - titre: "Bass on Top"
@@ -125,6 +128,7 @@
   artiste: "Art Blakey"
   annee: 1959
   note: 5
+  dore: true
   image: "art-blakey-moanin.jpg"
 
 - titre: "Takin' Off"
@@ -143,12 +147,14 @@
   artiste: "Bill Evans"
   annee: 1961
   note: 5
+  dore: true
   image: "bill-evans-sunday-at-the-village-vanguard.jpg"
 
 - titre: "Somethin' Else"
   artiste: "Cannonball Adderley"
   annee: 1958
   note: 5
+  dore: true
   image: "cannonball-adderley-somethin-else.jpg"
 
 - titre: "Little Girl Blue"
