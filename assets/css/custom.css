@@ -1281,7 +1281,7 @@ span.menu-groupe { display: contents; }
 .jz-disque-titre a { color: inherit; text-decoration: none; }
 .jz-disque-titre a:hover { color: rgb(var(--color-primary-600)); }
 .jz-disque-artiste {
-  margin: 0.2rem 0 0.55rem;
+  margin: 0.2rem 0 0;
   font-size: 0.875rem;
   line-height: 1.35;
   /* Deux lignes au plus, comme le titre ; ellipse au-delà. */
@@ -1295,76 +1295,21 @@ span.menu-groupe { display: contents; }
 .dark .jz-disque-artiste { color: rgb(var(--color-neutral-400)); }
 .jz-annee { font-family: var(--font-mono); font-size: 0.8rem; }
 
-/* Note en étoiles. L'étoile pleine est la seule chose qui brille sur la
-   carte : dégradé vert du thème (clair en haut, plus soutenu en bas), contour
-   net, halo diffus. L'étoile vide n'est qu'un contour pâle, pour que le
-   contraste fasse le travail. La demi-étoile rogne la pleine de moitié. */
-.jz-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.jz-degrade-haut { stop-color: rgb(var(--color-primary-300)); }
-.jz-degrade-bas  { stop-color: rgb(var(--color-primary-600)); }
-.dark .jz-degrade-haut { stop-color: rgb(var(--color-primary-200)); }
-.dark .jz-degrade-bas  { stop-color: rgb(var(--color-primary-500)); }
-
-.jz-note {
-  display: inline-flex;
-  margin-top: auto;
-  min-height: 1.25rem;
-  gap: 0.2rem;
-  font-size: 1.25rem;
+/* Album de référence (`dore: true` dans albums.yaml) : une petite étoile
+   dorée après l'année, dans l'ambre de la palette Mousse. */
+.jz-reference {
+  display: inline-block;
+  margin-inline-start: 0.2rem;
+  font-size: 0.9rem;
+  line-height: 1;
+  vertical-align: -0.1em;
 }
-.jz-etoile { position: relative; display: inline-block; width: 1em; height: 1em; }
-.jz-etoile svg { position: absolute; inset: 0; overflow: visible; }
-
-.jz-etoile-fond path {
-  fill: none;
-  stroke: rgba(var(--color-neutral-400), 0.7);
+.jz-reference-etoile { display: block; }
+.jz-reference-etoile path {
+  fill: rgb(var(--color-secondary-400));
+  stroke: rgb(var(--color-secondary-600));
 }
-.dark .jz-etoile-fond path { stroke: rgba(var(--color-neutral-500), 0.8); }
-
-.jz-etoile-plein path {
-  fill: url(#jz-etoile-degrade);
-  stroke: rgb(var(--color-primary-700));
-}
-.dark .jz-etoile-plein path { stroke: rgb(var(--color-primary-400)); }
-.jz-etoile-plein {
-  filter: drop-shadow(0 0 3px rgba(var(--color-primary-400), 0.55))
-          drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s;
-}
-.dark .jz-etoile-plein {
-  filter: drop-shadow(0 0 4px rgba(var(--color-primary-400), 0.7))
-          drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
-}
-
-/* Album de référence (`dore: true` dans albums.yaml) : étoiles en ambre,
-   le jaune doré de la palette Mousse, au lieu du vert. */
-.jz-degrade-dore-haut { stop-color: rgb(var(--color-secondary-200)); }
-.jz-degrade-dore-bas  { stop-color: rgb(var(--color-secondary-500)); }
-.jz-disque--dore .jz-etoile-plein path {
-  fill: url(#jz-etoile-degrade-dore);
-  stroke: rgb(var(--color-secondary-700));
-}
-.dark .jz-disque--dore .jz-etoile-plein path { stroke: rgb(var(--color-secondary-400)); }
-.jz-disque--dore .jz-etoile-plein,
-.jz-disque--dore:hover .jz-etoile-plein {
-  filter: drop-shadow(0 0 4px rgba(var(--color-secondary-400), 0.7))
-          drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
-}
-
-.jz-etoile--vide .jz-etoile-plein { display: none; }
-.jz-etoile--demi .jz-etoile-plein { clip-path: inset(-30% 50% -30% -30%); }
-
-/* Au survol de la carte, les étoiles pleines scintillent l'une après
-   l'autre (désactivé par prefers-reduced-motion, plus haut). */
-.jz-disque:hover .jz-etoile-plein {
-  transform: scale(1.15);
-  filter: drop-shadow(0 0 6px rgba(var(--color-primary-400), 0.85))
-          drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
-}
-.jz-etoile:nth-child(2) .jz-etoile-plein { transition-delay: 40ms; }
-.jz-etoile:nth-child(3) .jz-etoile-plein { transition-delay: 80ms; }
-.jz-etoile:nth-child(4) .jz-etoile-plein { transition-delay: 120ms; }
-.jz-etoile:nth-child(5) .jz-etoile-plein { transition-delay: 160ms; }
+.dark .jz-reference-etoile path { stroke: rgb(var(--color-secondary-400)); }
 
 /* Panthéon : une figure par rangée, façon pochette Blue Note / cartel de
    musée. Photo en noir et blanc teintée du vert du thème (couleurs d'origine

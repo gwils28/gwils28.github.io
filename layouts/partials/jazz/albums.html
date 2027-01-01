@@ -2,15 +2,15 @@
    présentoir de disquaire — la pochette, posée un peu de biais, laisse
    dépasser son vinyle (macaron = la pochette en miniature) ; au survol, le
    disque coulisse hors de la pochette et tourne à 33 ⅓ tours. Puis titre,
-   artiste et année, note en étoiles.
+   artiste et année, suivis d'une petite étoile dorée pour les albums de
+   référence (`dore: true`).
    Au-dessus, une barre de tri (assets/js/jazz-tri.js) : les disques
-   arrivent dans l'ordre d'ajout, les boutons les rangent par titre, année ou
-   note, et « Shuffle! » les mélange à chaque clic. Sans JavaScript, la barre reste cachée et l'ordre est
+   arrivent dans l'ordre d'ajout, les boutons les rangent par titre ou année,
+   et « Shuffle! » les mélange à chaque clic. Sans JavaScript, la barre reste cachée et l'ordre est
    celui du fichier. */ -}}
 {{- $lang := .Language.Lang -}}
-{{- partial "jazz/etoiles-defs.html" . -}}
 <div class="jz-filtres jz-tris" role="group" aria-label="{{ i18n "jazz.tri" }}" hidden>
-  {{- range slice "titre" "annee" "note" }}
+  {{- range slice "titre" "annee" }}
   <button type="button" class="jz-filtre" data-tri="{{ . }}" aria-pressed="false">{{ i18n (printf "jazz.tri.%s" .) }}<span class="jz-tri-sens" aria-hidden="true"></span></button>
   {{- end }}
   <button type="button" class="jz-filtre" data-tri="shuffle" aria-pressed="false">{{ i18n "jazz.tri.shuffle" }}</button>
@@ -18,10 +18,9 @@
 <ul class="jz-disques">
   {{- range hugo.Data.jazz.albums }}
   {{- $d := . }}
-  <li class="jz-disque{{ if .dore }} jz-disque--dore{{ end }}"
+  <li class="jz-disque"
     data-titre="{{ .titre }}" data-artiste="{{ partial "cv-t.html" (dict "v" .artiste "lang" $lang) }}"
-    {{- with .annee }} data-annee="{{ . }}"{{ end }} data-note="{{ .note | default 0 }}"
-    {{- if .dore }} data-dore{{ end }}>
+    {{- with .annee }} data-annee="{{ . }}"{{ end }}>
     <div class="jz-disque-vitrine">
       {{- with resources.Get (printf "img/jazz/albums/%s" .image) }}
         {{- /* Carré de 600 px au plus, sans jamais agrandir la source. */}}
@@ -43,8 +42,8 @@
       <p class="jz-disque-titre" title="{{ .titre }}">
         {{- with .lien }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $d.titre }}</a>{{ else }}{{ .titre }}{{ end -}}
       </p>
-      <p class="jz-disque-artiste" title="{{ partial "cv-t.html" (dict "v" .artiste "lang" $lang) }}">{{ partial "cv-t.html" (dict "v" .artiste "lang" $lang) }}{{ with .annee }} · <span class="jz-annee">{{ . }}</span>{{ end }}</p>
-      {{- with .note }}{{ partial "jazz/note.html" (dict "note" . "lang" $lang) }}{{ end }}
+      <p class="jz-disque-artiste" title="{{ partial "cv-t.html" (dict "v" .artiste "lang" $lang) }}">{{ partial "cv-t.html" (dict "v" .artiste "lang" $lang) }}{{ with .annee }} · <span class="jz-annee">{{ . }}</span>{{ end }}
+        {{- if .dore }} <span class="jz-reference" role="img" aria-label="{{ i18n "jazz.reference" }}" title="{{ i18n "jazz.reference" }}">{{ partial "jazz/etoile.html" "jz-reference-etoile" }}</span>{{ end }}</p>
     </div>
   </li>
   {{- end }}

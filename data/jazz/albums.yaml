@@ -3,11 +3,10 @@
 #   titre    : titre de l'album
 #   artiste  : leader ou groupe
 #   annee    : année de sortie (facultatif)
-#   note     : de 0 à 5, par pas de 0,5 — affichée en étoiles (facultatif)
 #   image    : pochette, dans assets/img/jazz/albums/ (carrée de préférence ;
 #              recadrée au centre et publiée en WebP, sans EXIF)
 #   lien     : où l'écouter (facultatif) — rend le titre cliquable
-#   dore     : true pour un album de référence — étoiles en ambre doré (facultatif)
+#   dore     : true pour un album de référence : petite étoile dorée (facultatif)
 #
 # Un texte peut être une chaîne, ou une table { fr, en } selon la langue.
 #
@@ -15,301 +14,252 @@
 - titre: "Giant Steps"
   artiste: "John Coltrane"
   annee: 1960
-  note: 5
   image: "john-coltrane-giant-steps.jpg"
 
 - titre: "The Mood"
   artiste: "Maurice Brown"
   annee: 2017
-  note: 4.5
   image: "maurice-brown-the-mood.jpg"
 
 - titre: "Idle Moments"
   artiste: "Grant Green"
-  note: 4.5
   annee: 1965
   image: "grant-green-idle-moments.jpg"
 
 - titre: "Culcha Vulcha"
   artiste: "Snarky Puppy"
   annee: 2016
-  note: 4.5
   image: "snarky-puppy-culcha-vulcha.jpg"
 
 - titre: "Maiden Voyage"
   artiste: "Herbie Hancock"
   annee: 1965
-  note: 5
   image: "herbie-hancock-maiden-voyage.jpg"
 
 - titre: "Get Ready"
   artiste: "Carl Allen & Rodney Whitaker"
   annee: 2007
-  note: 4.5
   image: "carl-allen-rodney-whitaker-get-ready.jpg"
 
 - titre: "My Latin Heart"
   artiste: "Roger Glenn"
   annee: 2025
-  note: 4.5
   image: "roger-glenn-my-latin-heart.jpg"
 
 - titre: "Afrodeezia"
   artiste: "Marcus Miller"
   annee: 2015
-  note: 5
   image: "marcus-miller-afrodeezia.jpg"
 
 - titre: "Tuff Times Never Last"
   artiste: "Kokoroko"
-  note: 4.5
   annee: 2025
   image: "kokoroko-tuff-times-never-last.jpg"
 
 - titre: "Time Out"
   artiste: "The Dave Brubeck Quartet"
   annee: 1959
-  note: 5
   dore: true
   image: "dave-brubeck-time-out.jpg"
 
 - titre: "Hank Mobley"
   artiste: "Hank Mobley"
   annee: 1957
-  note: 5
   image: "hank-mobley-hank-mobley.jpg"
 
 - titre: "Saxophone Colossus"
   artiste: "Sonny Rollins"
   annee: 1956
-  note: 5
   image: "sonny-rollins-saxophone-colossus.jpg"
 
 - titre: "The Incredible Jazz Guitar of Wes Montgomery"
   artiste: "Wes Montgomery"
   annee: 1960
-  note: 5
   dore: true
   image: "wes-montgomery-incredible-jazz-guitar.jpg"
 
 - titre: "Feel Good Music"
   artiste: "Endea Owens"
   annee: 2023
-  note: 4.5
   image: "endea-owens-feel-good-music.jpg"
 
 - titre: "Blue Giant"
   artiste: "Hiromi Uehara"
   annee: 2023
-  note: 4.5
   image: "hiromi-blue-giant.jpg"
 
 - titre: "Kind of Blue"
   artiste: "Miles Davis"
   annee: 1959
-  note: 5
   dore: true
   image: "miles-davis-kind-of-blue.jpg"
 
 - titre: "Bass on Top"
   artiste: "Paul Chambers"
   annee: 1957
-  note: 5
   dore: true
   image: "paul-chambers-bass-on-top.jpg"
 
 - titre: "Pié Coco'a"
   artiste: "Nicolas Lossen"
   annee: 2016
-  note: 4.5
   image: "nicolas-lossen-pie-cocoa.jpg"
 
 - titre: "Moanin'"
   artiste: "Art Blakey"
   annee: 1959
-  note: 5
   dore: true
   image: "art-blakey-moanin.jpg"
 
 - titre: "Takin' Off"
   artiste: "Herbie Hancock"
   annee: 1962
-  note: 5
   image: "herbie-hancock-takin-off.jpg"
 
 - titre: "In a Silent Way"
   artiste: "Miles Davis"
   annee: 1969
-  note: 5
   image: "miles-davis-in-a-silent-way.jpg"
 
 - titre: "Sunday at the Village Vanguard"
   artiste: "Bill Evans"
   annee: 1961
-  note: 5
   dore: true
   image: "bill-evans-sunday-at-the-village-vanguard.jpg"
 
 - titre: "Somethin' Else"
   artiste: "Cannonball Adderley"
   annee: 1958
-  note: 5
   dore: true
   image: "cannonball-adderley-somethin-else.jpg"
 
 - titre: "Little Girl Blue"
   artiste: "Nina Simone"
   annee: 1959
-  note: 5
   image: "nina-simone-little-girl-blue.jpg"
 
 - titre: "Samba Tzigane"
   artiste: "Dusko Goykovich"
   annee: 2006
-  note: 5
   image: "dusko-goykovich-samba-tzigane.jpg"
 
 - titre: "Take Ten"
   artiste: "Paul Desmond"
   annee: 1963
-  note: 5
   image: "paul-desmond-take-ten.jpg"
 
 - titre: "Au club St. Germain"
   artiste: "Art Blakey et les Jazz-Messengers"
   annee: 1959
-  note: 5
   image: "art-blakey-au-club-st-germain.jpg"
 
 - titre: "Ella and Louis"
   artiste: "Ella Fitzgerald & Louis Armstrong"
   annee: 1956
-  note: 4.5
   image: "ella-fitzgerald-louis-armstrong-ella-and-louis.jpg"
 
 - titre: "A Love Supreme"
   artiste: "John Coltrane"
   annee: 1965
-  note: 5
   image: "john-coltrane-a-love-supreme.jpg"
 
 - titre: "Beautiful Vinyl Hunter"
   artiste: "Ashley Henry"
   annee: 2018
-  note: 4.5
   image: "ashley-henry-beautiful-vinyl-hunter.jpg"
 
 - titre: "Double Bass"
   artiste: "NHØP & Sam Jones"
   annee: 1976
-  note: 5
   image: "nhop-sam-jones-double-bass.jpg"
 
 - titre: "Mingus Ah Um"
   artiste: "Charles Mingus"
   annee: 1959
-  note: 5
   image: "charles-mingus-mingus-ah-um.jpg"
 
 - titre: "Song for My Father"
   artiste: "Horace Silver"
   annee: 1965
-  note: 4.5
   image: "horace-silver-song-for-my-father.jpg"
 
 - titre: "7Summers"
   artiste: "Shaun Martin"
   annee: 2015
-  note: 4.5
   image: "shaun-martin-7summers.jpg"
 
 - titre: "The Kicker"
   artiste: "Joe Henderson Sextet"
   annee: 1968
-  note: 5
   dore: true
   image: "joe-henderson-the-kicker.jpg"
 
 - titre: "Paul Chambers Quintet"
   artiste: "Paul Chambers"
   annee: 1958
-  note: 5
   image: "paul-chambers-quintet.jpg"
 
 - titre: "The Sage"
   artiste: "Jacob Chung"
   annee: 2024
-  note: 4.5
   image: "jacob-chung-the-sage.jpg"
 
 - titre: "Blue Train"
   artiste: "John Coltrane"
   annee: 1958
-  note: 5
   image: "john-coltrane-blue-train.jpg"
 
 - titre: "Gratitude"
   artiste: "Cassie Kinoshi"
   annee: 2024
-  note: 5
   image: "cassie-kinoshi-gratitude.jpg"
 
 - titre: "Go!"
   artiste: "Dexter Gordon"
   annee: 1962
-  note: 5
   image: "dexter-gordon-go.jpg"
 
 - titre: "La Flûte des mornes, vol. 1"
   artiste: "Max Cilla"
   annee: 1981
-  note: 5
   image: "max-cilla-la-flute-des-mornes.jpg"
 
 - titre: "Bird and Diz"
   artiste: "Charlie Parker & Dizzy Gillespie"
   annee: 1952
-  note: 5
   image: "charlie-parker-dizzy-gillespie-bird-and-diz.jpg"
 
 - titre: "The Köln Concert"
   artiste: "Keith Jarrett"
   annee: 1975
-  note: 5
   image: "keith-jarrett-the-koln-concert.jpg"
 
 - titre: "Caught Up In This Illusion"
   artiste: "Endea Owens & Juicy J"
   annee: 2025
-  note: 5
   image: "endea-owens-juicy-j-caught-up-in-this-illusion.jpg"
 
 - titre: "Le meilleur de Malavoi"
   artiste: "Malavoi"
   annee: 2004
-  note: 5
   image: "malavoi-le-meilleur-de-malavoi.jpg"
 
 - titre: "Duke Ellington & John Coltrane"
   artiste: "Duke Ellington & John Coltrane"
   annee: 1963
-  note: 4.5
   image: "duke-ellington-john-coltrane.jpg"
 
 - titre: "Be-Bop!"
   artiste: "Pasquale Grasso"
   annee: 2022
-  note: 4.5
   image: "pasquale-grasso-be-bop.jpg"
 
 - titre: "Piano Solo"
   artiste: "Thelonious Monk"
   annee: 1954
-  note: 4.5
   image: "thelonious-monk-piano-solo.jpg"
 
 - titre: "Miles Davis and the Modern Jazz Giants"
   artiste: "Miles Davis"
   annee: 1959
-  note: 5
   image: "miles-davis-modern-jazz-giants.jpg"

@@ -1,9 +1,9 @@
 // Tri de l'onglet Albums (layouts/partials/jazz/albums.html). Sans tri
 // demandé, les disques restent dans l'ordre d'ajout (celui du fichier). Les
-// boutons les rangent par titre (A-Z), année (du plus ancien) ou note (la
-// meilleure d'abord, dorée avant verte) ; un second clic inverse le sens.
+// boutons les rangent par titre (A-Z), ou année (du plus ancien) ; un
+// second clic inverse le sens.
 // « Shuffle! » les mélange, et chaque nouveau clic refait un tirage.
-// Le tri choisi est reporté dans l'adresse (?tri=note, ?tri=note-inverse, ?tri=shuffle)
+// Le tri choisi est reporté dans l'adresse (?tri=annee, ?tri=annee-inverse, ?tri=shuffle)
 // pour qu'un lien trié se partage. Sans JavaScript, la barre reste cachée
 // et l'ordre est celui du fichier.
 (() => {
@@ -16,7 +16,6 @@
 
   const parTitre = (a, b) =>
     alpha.compare(a.dataset.titre, b.dataset.titre) || alpha.compare(a.dataset.artiste, b.dataset.artiste);
-  const note = (d) => Number(d.dataset.note) + ("dore" in d.dataset ? 0.25 : 0);
   // Chaque critère range dans son sens « naturel » (s = 1) ou l'inverse
   // (s = -1). Un disque sans année reste en fin de liste dans les deux sens.
   const criteres = {
@@ -27,7 +26,6 @@
       if (!ya || !yb) return yb - ya || parTitre(a, b);
       return s * (ya - yb) || parTitre(a, b);
     },
-    note: (a, b, s) => s * (note(b) - note(a)) || parTitre(a, b),
   };
 
   const melanger = (t) => {
