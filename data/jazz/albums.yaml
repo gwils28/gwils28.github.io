@@ -274,7 +274,7 @@
   annee: 1976
   image: "hiroshi-suzuki-cat.jpg"
 
-- titre: "Les P'tits Loups du jazz"
+- titre: { fr: "Les P'tits Loups du jazz : la compilation", en: "Les P'tits Loups du jazz: la compilation" }
   artiste: "Olivier Caillard"
-  annee: 1992
-  image: "olivier-caillard-ptits-loups-du-jazz.jpg"
+  annee: 2004
+  image: "olivier-caillard-ptits-loups-compilation.jpg"
