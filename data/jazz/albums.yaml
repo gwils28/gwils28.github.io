@@ -163,6 +163,7 @@
   artiste: "John Coltrane"
   annee: 1965
   image: "john-coltrane-a-love-supreme.jpg"
+  dore: true
 
 - titre: "Beautiful Vinyl Hunter"
   artiste: "Ashley Henry"
