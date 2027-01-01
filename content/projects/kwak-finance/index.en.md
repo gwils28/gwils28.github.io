@@ -4,7 +4,7 @@ date: 2026-10-08
 draft: false
 nature: "produit"
 description: "A self-hosted web app to track a household's budget, net worth and financial goals, without the data ever leaving home. Every planned phase has shipped: budget, net worth, goals, projection, retirement, cash-flow forecast and audit document."
-summary: "Self-hosted web app for household budgeting and net worth. Keyboard entry, fixed expenses, budget targets, reports, a monthly net-worth matrix, financial goals in a pyramid, a Monte Carlo net-worth projection, retirement, a cash-flow forecast chosen by back-testing, and an audit document for a banker, an advisor or a notary."
+summary: "Self-hosted web app for household budgeting and net worth. Keyboard entry, fixed expenses, budget targets, reports that explain what changed, a monthly net-worth matrix, financial goals in a pyramid, a Monte Carlo net-worth projection, retirement, a cash-flow forecast chosen by back-testing, and an audit document for a banker, an advisor or a notary."
 tags: ["python", "fastapi", "postgresql", "react", "typescript", "docker", "time series", "forecasting", "monte carlo", "LightGBM", "claude code"]
 featureImage: "carte-en.png"
 showTableOfContents: true
@@ -24,19 +24,19 @@ online service. Everything runs on a machine at home.
     code="https://github.com/gwils28/kwak-finance" >}}
 
 {{< stats >}}
-{{< stat value="212" label="merged pull requests" >}}each one blocked until CI is green{{< /stat >}}
-{{< stat value="1,213" label="automated tests" >}}including 70 property tests on financial invariants{{< /stat >}}
+{{< stat value="223" label="merged pull requests" >}}each one blocked until CI is green{{< /stat >}}
+{{< stat value="1,325" label="automated tests" >}}including 79 property tests on financial invariants{{< /stat >}}
 {{< stat value="8" label="architecture decisions" >}}written down, with the rejected alternatives{{< /stat >}}
 {{< /stats >}}
 
 {{< note-ia >}}
 
 {{< alert icon="circle-info" >}}
-**Work in progress.** This page describes the repository as of 25 November 2026. The figures above
-are counted in the code. Since the previous version of this page (17 November), 17 pull requests
-have shipped the audit document page, which completes phase 6 and the roadmap, then a usability
-pass: a tab bar for each space, navigation of its own on phones, empty pages that guide, help on
-every page and clearer labels.
+**Work in progress.** This page describes the repository as of 22 December 2026. The figures above
+are counted in the code. Since the previous version of this page (25 November), 11 pull requests
+have refined the Spending space: reports rebuilt as a dashboard that explains what changed and why,
+income targets and a yearly average in the budget, a month's rest carried to the next, and an
+emergency fund sized on essential spending.
 {{< /alert >}}
 
 {{< alert icon="image" >}}
@@ -116,6 +116,12 @@ An interface audit opened 24 issues, 22 of them handled in 16 pull requests: nav
 empty pages, loading, labels and wording. Two remain open, including a lighter overview.
 {{< /timelineItem >}}
 
+{{< timelineItem icon="check" header="Budget and reports refined" badge="Shipped" subheader="December 2026: understanding a change, not just seeing it" >}}
+Reports as a dashboard (what changed and why, the pace of the month, the room to choose, unusual
+purchases), income targets, budget colours more tolerant of small amounts, carrying the rest over,
+and essential spending as the basis of the emergency fund.
+{{< /timelineItem >}}
+
 {{< /timeline >}}
 
 ## What works today
@@ -132,8 +138,8 @@ on the other hand, have a visibility, line by line:
 - **shared**: the whole household sees it, but it stays its owner's;
 - **joint**: the household's property, which belongs to no one.
 
-Net worth and goals are then read at the scale of the **household**, the **joint** part or **my
-lines**. The app is organised in three spaces, **Spending** (lines, budget, reports, forecast),
+Net worth and goals are then read at the scale of **my lines** (the default), the **joint** part or
+the **household**. The app is organised in three spaces, **Spending** (lines, budget, reports, forecast),
 **Net worth** (monthly tracking, analysis, projection, retirement, audit) and **Goals** (pyramid,
 analysis); each space has its own tab bar, and the overview, on top, sums up all three. Every page
 title carries a "?" that opens the built-in guide at the right section, and a page that is still
@@ -197,6 +203,21 @@ A month's income is the sum of its income lines, and the rest is income minus sp
 savings. Categories **paid once a month** (housing, subscriptions) are never judged on the
 month's pace.
 
+An expense category can also be **essential**: what the household could not cut if its income
+stopped, such as housing, groceries, transport, children or health. This box feeds the emergency
+fund's proposal and the reports' room to choose.
+
+![The expense categories](categories-essentielles-en.webp "The default categories: five are essential; housing and subscriptions are paid once a month. Fictional data.")
+
+### Carrying the rest over
+
+A month's rest can be **carried to the next month**, in one click and reversibly. Only the choice is
+stored: the amount is computed every time, so it follows lines entered later, chains from month to
+month and passes on a deficit too. A carried rest is not income: it inflates neither the savings rate
+nor the goals' capacity.
+
+![October's rest carried to November](reste-reporte-en.webp "€952.82 carried from October adds to November's rest, €2,765.28, without counting as income. Fictional data.")
+
 ### Fixed expenses
 
 Mortgage, childminder, subscriptions, insurance: a **fixed expense** describes a line that comes
@@ -204,7 +225,10 @@ back every month, quarter or year. Each occurrence due appears greyed out at the
 month's grid. Enter confirms it and creates the line, editable first; it can also be skipped for
 the month. Nothing is ever created on its own.
 
-![The list of fixed expenses](depenses-fixes-en.webp "Each fixed expense with its category, amount, frequency and state: Spotify Family stopped in April, the childminder in June 2025, replaced by the school canteen; both are marked ended. Fictional data.")
+Each one is **mandatory** or not. It follows its category by default, and its form can say otherwise:
+a streaming subscription filed in an essential category is hardly mandatory.
+
+![The list of fixed expenses](depenses-fixes-en.webp "Each fixed expense with its category, amount, frequency and state: Spotify Family stopped in April, the childminder in June 2025, replaced by the school canteen; both are marked ended. The tag shows the mandatory ones. Fictional data.")
 
 The overview lists what is still to confirm, and its *Rest* tile gives the **projected rest**, once
 those expenses are paid.
@@ -214,21 +238,25 @@ those expenses are paid.
 ### Monthly targets
 
 Each expense category can get a **monthly target**, set from a month on and kept until it is
-changed; past months keep theirs. A savings category gets a minimum to reach.
+changed; past months keep theirs. A savings or income category gets a minimum to reach.
 
 - **the month so far**, on the overview: only the categories at risk are shown, and *See all*
   unfolds them all, sorted by share used, with a mark for the share of the month gone, so an
   expense ahead of the calendar shows before it overruns;
 - **the matrix**: one row per category, one column per month, each cell coloured by its gap to
-  the target (green below, grey within ±5 %, burnt orange above); it opens on the current month;
+  the target: grey on target, green on the right side, burnt orange on the wrong one, terracotta
+  when the gap exceeds half the target, deep green for the opposite. The thresholds add a few euros
+  to the percentage (5 % plus €5 to stay on target), so that one coffee too many does not colour a
+  small target. Next to the target, a column gives the **year's monthly average**, over its
+  completed months;
 - **the year**: targets cumulated to date and over the whole year, the gap, and how many months
   were above, within or below target.
 
 ![The month so far](mois-en-cours-en.webp "On 25 November, all unfolded: the home category has gone over its target; the vertical mark shows the share of the month gone, and housing, paid once a month, is not judged on pace. Fictional data.")
 
-![The budget matrix](budget-matrice-en.webp "Six months of budget: income received, each category against its target, savings, then each month's balance. July, the holiday month, ends in the red. Fictional data.")
+![The budget matrix](budget-matrice-en.webp "Six months of budget: income and each category against their targets, the year's average, savings, then each month's balance. In July, the holiday month, leisure turns terracotta and the rest is negative. Fictional data.")
 
-![The year view](budget-annee-en.webp "2026 to date: cumulated target, spent, gap, and how many months above, within and below target. Leisure is 63 % over. Fictional data.")
+![The year view](budget-annee-en.webp "2026 to date: cumulated target, spent, gap, and how many months above, within and below target. Leisure is 64 % over, and income now has its target. Fictional data.")
 
 ### Reports over any period
 
@@ -236,17 +264,41 @@ A month, a quarter, a year or any period up to ten years, compared with the **pr
 same length**. A period in progress stops at the current month: "this year" is compared with the
 same months last year, not with a whole year.
 
-The report opens on the period's **money flows**: income on the left; spending, savings and
+The page is a **dashboard** that goes from the facts to their explanation. It opens on the key figures
+(the period's own result, carries left out, what was spent, put aside, and the share not spent), then
+on each month against its income.
+
+![A report's key figures and months](rapport-en.webp "January to November 2026: a result of €10,683, €39,616 spent. One bar per month, the four largest categories in colour; only July, the holiday month, goes over income. Fictional data.")
+
+**Where the money goes** ranks the categories, with the previous period marked by a line. Choosing one
+focuses the whole page on it.
+
+![Where the money goes](rapport-categories-en.webp "Four categories make 81 % of spending; children cost €3,278 less than over the same months of 2025. Fictional data.")
+
+**What changed, and why** splits each change in euros: purchases more or less often, dearer or cheaper,
+and fixed expenses. The page also says when a change may be mere chance (see
+[below](#explaining-a-change-without-over-reading-it)). Next to it, **the pace of the month** compares
+variable spending, added up day by day, with the median month of the past year.
+
+![What changed and the pace of the month](rapport-changements-en.webp "The drop for children comes from fixed expenses, the childminder having stopped in June 2025; the one for transport may be chance. On the right, €1,002 on 24 November, €200 less than the median month at that point. Fictional data.")
+
+**The room to choose** separates what is mandatory or essential from what is chosen, the part to act on
+first.
+
+![The room to choose](rapport-marge-en.webp "Of €61,299 available, €9,586 (16 %) went to optional spending, fixed or variable. Fictional data.")
+
+**Purchases that stand out** show each variable purchase against its category's median. Unusual does not
+mean wrong: it is a line to look at, not a reproach.
+
+![Purchases that stand out](rapport-achats-en.webp "One dot per purchase, on a logarithmic scale: the holiday rental, €1,500, is 38.6 times the leisure median. Fictional data.")
+
+Last come the **money flows**: income and the carried rest on the left; spending, savings and
 unallocated rest on the right, both sides always adding up to the same total.
 
-![The year's money flows](rapport-flux-en.webp "2026's flows: €61,299 available on the left; each category, savings (€11,000) and the unallocated rest (€10,683) on the right. Fictional data.")
+![A month's money flows](rapport-flux-en.webp "November, once October's rest is carried over: €5,550 of salaries and €953 carried, that is €6,503 available, €2,765 of it unallocated. Fictional data.")
 
-Then come the totals, the breakdown by category, a ranking of spending and a monthly chart stacked
-by category.
-
-![A report's totals and breakdown](rapport-en.webp "January to November 2026 against the same months of 2025: the totals, then each category with its share and change. Spending on children is down 61 %: the childminder stopped in June 2025. Fictional data.")
-
-![Spending month by month](rapport-mois-en.webp "2026 month by month: the six largest categories in colour, the others in grey, against the income line. Fictional data.")
+Folded at the bottom: what makes the months swing, all the figures by category, and the method, with two
+worked examples.
 
 ### Net worth, month by month
 
@@ -282,7 +334,7 @@ arranged in a pyramid, drawn in stone:
 
 - as the **foundation**, a Roman column: the emergency fund. A household can have several (one
   per member, a joint one, a cash kitty), each to fill first or not. The app suggests its amount,
-  six months of fixed expenses by default;
+  six months of essential spending by default;
 - three **tiers**, given by the deadline and never chosen: long term (beyond five years) at the
   base, medium term in the middle, short term (twelve months at most) at the top. A goal climbs a
   tier on its own as its deadline approaches;
@@ -296,6 +348,13 @@ A goal needs no extra entry: it is funded by **envelopes**, the part of a net-wo
 for it. When the line rises, each goal gets its share of the rise; when it falls, the fall comes
 first out of the free part, and goals only lose once the line drops below what they hold, treats
 first and the emergency fund last.
+
+The emergency fund's proposal counts what the household would still have to pay each month if its
+income stopped: mandatory fixed expenses, plus the twelve-month average of day-to-day spending in
+essential categories. It used to add up every fixed expense and nothing else: a streaming
+subscription was in, groceries were out.
+
+![The emergency fund's proposal](precaution-proposition-en.webp "€1,843 of mandatory fixed expenses and €907 of essential day-to-day spending a month: six months make €16,500, with the details of the calculation. Fictional data.")
 
 {{< mermaid >}}
 flowchart LR
@@ -371,7 +430,7 @@ above 35 % of income. Each point gives the facts, the figures, why it matters an
 buy or sell instruction, nor a named product. Three at most are shown, and each member can snooze
 or dismiss one. A goal behind for three months is always a warning, whatever its deadline.
 
-![Points to look at](analyse-points-en.webp "Three points to look at: the laptop and the motorbike behind for three months, each with three ways to catch up, and an emergency fund covering 5.8 months of fixed expenses. Fictional data.")
+![Points to look at](analyse-points-en.webp "Three points to look at: the laptop and the motorbike behind for three months, each with three ways to catch up, and an emergency fund covering 4.4 months of essential spending. Fictional data.")
 
 ### The net-worth projection
 
@@ -515,7 +574,7 @@ and charts (Recharts) belong to the page, in both languages. Dash was removed.
 ### Money does not tolerate "roughly"
 
 Amounts are exact decimals (`Decimal` in Python, `NUMERIC` in the database), never floats. And the
-rules that must always hold are written in the specifications, 46 so far, then checked by
+rules that must always hold are written in the specifications, 50 so far, then checked by
 **property tests** (Hypothesis): instead of a few hand-picked examples, the test generates
 hundreds of cases and looks for the one that breaks the rule.
 
@@ -523,11 +582,14 @@ hundreds of cases and looks for the one that breaks the rule.
 |---|---|
 | Quick line | Every word typed ends up in exactly one field: date, amount, category or label |
 | Splits | The parts of a split line add up exactly to its amount, each positive |
-| Savings | Savings are never spending, and the month's rest is the sum of its lines |
+| Savings | Savings are never spending, and the month's rest, before any carry, is the sum of its lines |
+| Carried rest | A carry moves the rest without making or losing any: each month receives exactly what the one before passed on |
 | Monthly targets | One target in force per category and month, and the annual target is the sum of the months |
 | Fixed expenses | A line fulfils at most one occurrence, and the projected rest deducts exactly those remaining |
 | Consistency | A report, the matrix, the year and the month so far always give the same figures |
-| Flows | Both sides of the flow diagram have the same total |
+| Flows | Both sides of the flow diagram have the same total, carries included |
+| Explained changes | A category's change between two periods is exactly the sum of its three effects, and swapping the periods reverses each of them |
+| Essential spending | Ticking one more category or expense never lowers the base, and no line counts twice in it |
 | Net worth | A month's net worth is its assets minus its debts, and the household is the exact sum of its scopes |
 | Envelopes | A line's envelopes are never negative and never exceed its value, nor a goal its target |
 | Effort plan | The plan never hands out more than the capacity, and the emergency fund is served first |
@@ -540,6 +602,24 @@ hundreds of cases and looks for the one that breaks the rule.
 
 API tests run against a **real PostgreSQL** started in a container, one per test process, never
 against a mocked database.
+
+### Explaining a change without over-reading it
+
+The reports' statistics are pure computation in `kwak_core`, and each has a rule against concluding
+too fast. The thresholds are conventions, shown in the page's *Method* section:
+
+- **splitting**: a category's change is shared between the number of purchases, their average amount
+  and fixed expenses, with a two-factor Shapley decomposition for the variable part; the three
+  effects add up to the change, to the cent;
+- **clear change or chance**: the variable change is compared with its standard error, in a compound
+  Poisson model. It is called "clear" only from 2.5 times that error, with at least ten purchases on
+  each side;
+- **unusual purchases**: the logarithm of the amount, compared with its category's median and median
+  absolute deviation, two measures that extreme purchases do not drag along;
+- **like for like**: a month in progress is compared only up to the last day entered, on both sides.
+
+Some indicators were left out on purpose, such as correlations between categories, misleading over a
+few months, or the 50/30/20 rule, which measures income more than management.
 
 ### A Monte Carlo projection
 
@@ -611,7 +691,8 @@ local assistant has given way to the audit document.
 
 ## What's next
 
-The planned roadmap has shipped. Now comes real use, which will show what is missing: the forecast
+The planned roadmap has shipped, and the app now evolves in small steps, as it did in December with
+the budget and the reports. The forecast
 will apply to my own data only once twelve complete months have been entered since v1.0, that is
 in autumn 2027. This page will be updated with each step shipped.
 

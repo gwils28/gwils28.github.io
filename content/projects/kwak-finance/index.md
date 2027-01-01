@@ -4,7 +4,7 @@ date: 2026-10-08
 draft: false
 nature: "produit"
 description: "Une application web auto-hébergée pour suivre le budget, le patrimoine et les objectifs financiers d'un foyer, sans que les données quittent la maison. Toutes les phases prévues sont livrées : budget, patrimoine, objectifs, projection, retraite, prévision de trésorerie et document d'audit."
-summary: "Application web auto-hébergée de budget et de patrimoine familial. Saisie au clavier, dépenses fixes, objectifs budgétaires, rapports, matrice de patrimoine mensuelle, objectifs financiers en pyramide, projection du patrimoine par Monte-Carlo, retraite, prévision de trésorerie choisie par back-test, et document d'audit pour un banquier, un conseiller ou un notaire."
+summary: "Application web auto-hébergée de budget et de patrimoine familial. Saisie au clavier, dépenses fixes, objectifs budgétaires, rapports qui expliquent ce qui a changé, matrice de patrimoine mensuelle, objectifs financiers en pyramide, projection du patrimoine par Monte-Carlo, retraite, prévision de trésorerie choisie par back-test, et document d'audit pour un banquier, un conseiller ou un notaire."
 tags: ["python", "fastapi", "postgresql", "react", "typescript", "docker", "séries temporelles", "forecasting", "monte carlo", "LightGBM", "claude code"]
 featureImage: "carte.png"
 showTableOfContents: true
@@ -24,19 +24,20 @@ Tout tourne sur une machine de la maison.
     code="https://github.com/gwils28/kwak-finance" >}}
 
 {{< stats >}}
-{{< stat value="212" label="pull requests fusionnées" >}}chacune bloquée tant que la CI n'est pas verte{{< /stat >}}
-{{< stat value="1 213" label="tests automatisés" >}}dont 70 tests de propriété sur les invariants financiers{{< /stat >}}
+{{< stat value="223" label="pull requests fusionnées" >}}chacune bloquée tant que la CI n'est pas verte{{< /stat >}}
+{{< stat value="1 325" label="tests automatisés" >}}dont 79 tests de propriété sur les invariants financiers{{< /stat >}}
 {{< stat value="8" label="décisions d'architecture" >}}écrites, avec les alternatives rejetées{{< /stat >}}
 {{< /stats >}}
 
 {{< note-ia >}}
 
 {{< alert icon="circle-info" >}}
-**Projet en cours.** Cette fiche décrit l'état du dépôt au 25 novembre 2026. Les chiffres
-ci-dessus sont comptés dans le code. Depuis la version précédente de cette fiche (17 novembre),
-17 pull requests ont livré la page du document d'audit, qui clôt la phase 6 et la feuille de route,
-puis une passe d'ergonomie : une barre d'onglets par espace, une navigation propre au téléphone,
-des pages vides qui guident, une aide sur chaque page et des libellés plus clairs.
+**Projet en cours.** Cette fiche décrit l'état du dépôt au 22 décembre 2026. Les chiffres
+ci-dessus sont comptés dans le code. Depuis la version précédente de cette fiche (25 novembre),
+11 pull requests ont affiné l'espace Dépenses : des rapports refaits en tableau de bord, qui
+expliquent ce qui a changé et pourquoi, des cibles de revenus et une moyenne de l'année dans le
+budget, le report du reste d'un mois sur le suivant, et une épargne de précaution calculée sur les
+dépenses essentielles.
 {{< /alert >}}
 
 {{< alert icon="image" >}}
@@ -121,6 +122,13 @@ navigation, le téléphone, les pages vides, les chargements, les libellés et l
 restent ouverts, dont une vue d'ensemble plus légère.
 {{< /timelineItem >}}
 
+{{< timelineItem icon="check" header="Budget et rapports affinés" badge="Livrés" subheader="Décembre 2026 : comprendre un écart, pas seulement le voir" >}}
+Des rapports en tableau de bord (ce qui a changé et pourquoi, le rythme du mois, la marge de
+manœuvre, les achats inhabituels), des cibles de revenus, des couleurs de budget plus tolérantes
+sur les petits montants, le report du reste, et les dépenses essentielles comme base de l'épargne
+de précaution.
+{{< /timelineItem >}}
+
 {{< /timeline >}}
 
 ## Ce qui fonctionne aujourd'hui
@@ -137,8 +145,8 @@ et les objectifs, eux, ont une visibilité, ligne par ligne :
 - **partagé** : tout le foyer le voit, mais il reste à son titulaire ;
 - **commun** : le bien du foyer, qui n'est à personne.
 
-Le patrimoine et les objectifs se lisent ensuite à l'échelle du **foyer**, du **commun** ou de
-**mes lignes**. L'application est rangée en trois espaces, **Dépenses** (lignes, budget, rapports,
+Le patrimoine et les objectifs se lisent ensuite à l'échelle de **mes lignes** (le choix par
+défaut), du **commun** ou du **foyer**. L'application est rangée en trois espaces, **Dépenses** (lignes, budget, rapports,
 prévision), **Patrimoine** (suivi mensuel, analyse, projection, retraite, audit) et **Objectifs**
 (pyramide, analyse) ; chaque espace a sa barre d'onglets, et la vue d'ensemble, en tête, résume
 les trois. Chaque titre de page porte un « ? » qui ouvre le guide intégré à la bonne section, et
@@ -204,6 +212,21 @@ Le revenu d'un mois est la somme de ses lignes de revenu, et le reste vaut reven
 moins épargne. Les catégories **payées en une fois** dans le mois (logement, abonnements) ne sont
 jamais jugées sur son rythme.
 
+Une catégorie de dépense peut aussi être **essentielle** : ce que le foyer ne pourrait pas couper si
+ses revenus s'arrêtaient, comme le logement, les courses, le transport, les enfants ou la santé.
+Cette case sert à calculer l'épargne de précaution et la marge de manœuvre des rapports.
+
+![Les catégories de dépense](categories-essentielles.webp "Les catégories par défaut : cinq sont essentielles ; le logement et les abonnements sont payés en une fois. Données fictives.")
+
+### Reporter le reste
+
+Le reste d'un mois peut se **reporter sur le mois suivant**, d'un clic et de façon réversible. Seul
+ce choix est enregistré : le montant est recalculé à chaque fois, si bien qu'il suit les lignes
+saisies plus tard, s'enchaîne de mois en mois et transmet aussi un déficit. Un reste reporté n'est
+pas un revenu : il ne gonfle ni le taux d'épargne ni la capacité des objectifs.
+
+![Le reste d'octobre reporté sur novembre](reste-reporte.webp "952,82 € reportés d'octobre s'ajoutent au reste de novembre, 2 765,28 €, sans compter dans les revenus. Données fictives.")
+
 ### Les dépenses fixes
 
 Prêt immobilier, assistante maternelle, abonnements, assurances : une **dépense fixe** décrit une
@@ -211,7 +234,10 @@ ligne qui revient chaque mois, trimestre ou année. Chaque échéance due appara
 la grille du mois. Entrée la confirme et crée la ligne, modifiable avant ; on peut aussi la sauter
 pour le mois. Rien n'est jamais créé tout seul.
 
-![La liste des dépenses fixes](depenses-fixes.webp "Chaque dépense fixe avec sa catégorie, son montant, sa fréquence et son état : la Spotify Family s'est arrêtée en avril, l'assistante maternelle en juin 2025, remplacée par la cantine ; les deux sont marquées terminées. Données fictives.")
+Chacune est **obligatoire** ou non. Elle suit par défaut sa catégorie, et son formulaire peut dire
+autrement : un abonnement de streaming rangé dans une catégorie essentielle n'a rien d'obligatoire.
+
+![La liste des dépenses fixes](depenses-fixes.webp "Chaque dépense fixe avec sa catégorie, son montant, sa fréquence et son état : la Spotify Family s'est arrêtée en avril, l'assistante maternelle en juin 2025, remplacée par la cantine ; les deux sont marquées terminées. L'étiquette signale les dépenses obligatoires. Données fictives.")
 
 La vue d'ensemble liste ce qui reste à confirmer, et sa tuile *Reste* donne le **reste projeté**,
 une fois ces dépenses payées.
@@ -221,24 +247,27 @@ une fois ces dépenses payées.
 ### Des cibles mensuelles
 
 Chaque catégorie de dépense peut recevoir une **cible mensuelle**, fixée à partir d'un mois et
-gardée jusqu'à ce qu'on la change ; les mois passés gardent les leurs. Une catégorie d'épargne
-reçoit un minimum à atteindre. (Dans l'interface française, « cible » désigne le budget et
+gardée jusqu'à ce qu'on la change ; les mois passés gardent les leurs. Une catégorie d'épargne ou
+de revenu reçoit un minimum à atteindre. (Dans l'interface française, « cible » désigne le budget et
 « objectif » seulement une somme à réunir : les deux mots se mélangeaient.)
 
 - **le mois en cours**, sur la vue d'ensemble : seules les catégories à surveiller s'affichent,
   et *Voir tout* les déplie toutes, triées par part consommée, avec un trait qui marque la part
   du mois écoulée, si bien qu'une dépense en avance sur le calendrier se voit avant de dépasser ;
 - **la matrice** : une ligne par catégorie, une colonne par mois, chaque case colorée selon
-  l'écart à la cible (vert en dessous, gris à ±5 %, terre brûlée au-dessus) ; elle s'ouvre sur
-  le mois en cours ;
+  l'écart à la cible : gris dans la cible, vert du bon côté, orange brûlé du mauvais, terre cuite
+  quand l'écart dépasse la moitié de la cible, vert foncé pour l'écart inverse. Les seuils
+  ajoutent quelques euros au pourcentage (5 % plus 5 € pour rester dans la cible), pour qu'un café
+  de trop ne colore pas une petite cible. À côté de la cible, une colonne donne la **moyenne
+  mensuelle de l'année**, sur ses mois terminés ;
 - **l'année** : les cibles cumulées à date et sur l'année entière, l'écart, et combien de mois
   ont été au-dessus, dans ou sous la cible.
 
 ![Les cibles du mois en cours](mois-en-cours.webp "Au 25 novembre, tout déplié : le foyer a dépassé sa cible ; le trait vertical marque la part du mois écoulée, et le logement, payé en une fois dans le mois, n'est pas jugé sur le rythme. Données fictives.")
 
-![La matrice budgétaire](budget-matrice.webp "Six mois de budget : les revenus reçus, chaque catégorie face à sa cible, l'épargne, puis le bilan de chaque mois. Juillet, le mois des vacances, finit en négatif. Données fictives.")
+![La matrice budgétaire](budget-matrice.webp "Six mois de budget : les revenus et chaque catégorie face à leur cible, la moyenne de l'année, l'épargne, puis le bilan de chaque mois. En juillet, le mois des vacances, les loisirs passent en terre cuite et le reste est négatif. Données fictives.")
 
-![La vue annuelle](budget-annee.webp "L'année 2026 à date : cible cumulée, dépensé, écart, et combien de mois au-dessus, dans et sous la cible. Les loisirs dépassent de 63 %. Données fictives.")
+![La vue annuelle](budget-annee.webp "L'année 2026 à date : cible cumulée, dépensé, écart, et combien de mois au-dessus, dans et sous la cible. Les loisirs dépassent de 64 %, et les revenus ont désormais leur cible. Données fictives.")
 
 ### Des rapports sur n'importe quelle période
 
@@ -246,17 +275,41 @@ Un mois, un trimestre, une année ou toute période jusqu'à dix ans, comparée 
 même longueur**. Une période en cours s'arrête au mois courant : « cette année » se compare aux
 mêmes mois de l'an dernier, pas à une année entière.
 
-Le rapport s'ouvre sur les **flux d'argent** de la période : les revenus à gauche ; dépenses,
-épargne et reste non alloué à droite, les deux côtés toujours au même total.
+La page est un **tableau de bord**, qui va du constat à l'explication. Elle s'ouvre sur les chiffres
+clés (le résultat propre de la période, sans les reports, le dépensé, le mis de côté et la part non
+dépensée), puis sur chaque mois face à ses revenus.
 
-![Les flux d'argent de l'année](rapport-flux.webp "Les flux de 2026 : 61 299 € disponibles à gauche ; chaque catégorie, l'épargne (11 000 €) et le non alloué (10 683 €) à droite. Données fictives.")
+![Les chiffres clés et les mois d'un rapport](rapport.webp "Janvier à novembre 2026 : 10 683 € de résultat, 39 616 € dépensés. Une barre par mois, les quatre plus grosses catégories en couleur ; seul juillet, le mois des vacances, dépasse les revenus. Données fictives.")
 
-Viennent ensuite les totaux, le détail par catégorie, un classement des dépenses et un graphique
-mensuel empilé par catégorie.
+**Où va l'argent** classe les catégories, avec la période d'avant marquée d'un trait. En choisir une
+centre toute la page sur elle.
 
-![Les totaux et le détail d'un rapport](rapport.webp "Janvier à novembre 2026 face aux mêmes mois de 2025 : les totaux, puis chaque catégorie avec sa part et son évolution. Les dépenses pour les enfants baissent de 61 % : l'assistante maternelle s'est arrêtée en juin 2025. Données fictives.")
+![Où va l'argent](rapport-categories.webp "Quatre catégories font 81 % des dépenses ; les enfants coûtent 3 278 € de moins que sur les mêmes mois de 2025. Données fictives.")
 
-![Les dépenses mois par mois](rapport-mois.webp "2026 mois par mois : les six plus grosses catégories en couleur, les autres en gris, face à la courbe des revenus. Données fictives.")
+**Ce qui a changé, et pourquoi** décompose chaque écart en euros : des achats plus ou moins fréquents,
+plus ou moins chers, et les dépenses fixes. La page dit aussi quand un écart peut n'être que du
+hasard (voir [plus bas](#expliquer-un-écart-sans-surinterpréter)). À côté, **le rythme du mois** compare
+les dépenses variables, cumulées jour après jour, au mois médian de l'année écoulée.
+
+![Ce qui a changé et le rythme du mois](rapport-changements.webp "La baisse pour les enfants vient des dépenses fixes, l'assistante maternelle s'étant arrêtée en juin 2025 ; celle du transport peut être du hasard. À droite, 1 002 € au 24 novembre, 200 € de moins que le mois médian au même moment. Données fictives.")
+
+**La marge de manœuvre** sépare ce qui est obligatoire ou essentiel de ce qui est choisi, la part sur
+laquelle agir en premier.
+
+![La marge de manœuvre](rapport-marge.webp "Sur 61 299 € disponibles, 9 586 € (16 %) sont allés à des dépenses optionnelles, fixes ou variables. Données fictives.")
+
+**Les achats qui sortent du lot** montrent chaque achat variable face à la médiane de sa catégorie.
+Inhabituel ne veut pas dire anormal : c'est une ligne à regarder, pas un reproche.
+
+![Les achats qui sortent du lot](rapport-achats.webp "Un point par achat, sur une échelle logarithmique : la location de vacances, 1 500 €, vaut 38,6 fois la médiane des loisirs. Données fictives.")
+
+Viennent enfin les **flux d'argent** : les revenus et le reste reporté à gauche ; dépenses, épargne et
+reste non alloué à droite, les deux côtés toujours au même total.
+
+![Les flux d'argent d'un mois](rapport-flux.webp "Novembre, une fois le reste d'octobre reporté : 5 550 € de salaires et 953 € reportés, soit 6 503 € disponibles, dont 2 765 € non alloués. Données fictives.")
+
+Repliés en bas de page : ce qui fait varier les mois d'une fois sur l'autre, tous les chiffres par
+catégorie, et la méthode, avec deux exemples chiffrés.
 
 ### Le patrimoine, mois par mois
 
@@ -292,7 +345,7 @@ apport immobilier. Ils sont rangés en pyramide, dessinée en pierre :
 
 - en **fondation**, une colonne romaine : l'épargne de précaution. Le foyer peut en avoir
   plusieurs (une par membre, une commune, une tirelire d'espèces), chacune à combler en priorité
-  ou non. L'application propose son montant, six mois de dépenses fixes par défaut ;
+  ou non. L'application propose son montant, six mois de dépenses essentielles par défaut ;
 - trois **étages**, donnés par l'échéance et jamais choisis : le long terme (au-delà de cinq ans)
   à la base, le moyen terme au milieu, le court terme (douze mois au plus) au sommet. Un objectif
   monte d'étage tout seul à mesure que son échéance approche ;
@@ -307,6 +360,13 @@ d'une ligne de patrimoine mise de côté pour lui. Quand la ligne monte, chaque 
 part de la hausse ; quand elle baisse, la baisse sort d'abord de la partie libre, et les objectifs
 ne perdent qu'une fois la ligne descendue sous ce qu'ils détiennent, les envies en premier et la
 précaution en dernier.
+
+La proposition pour la précaution compte ce que le foyer devrait encore payer chaque mois si ses
+revenus s'arrêtaient : les dépenses fixes obligatoires, plus la moyenne sur douze mois des dépenses
+courantes des catégories essentielles. Auparavant, elle additionnait toutes les dépenses fixes et
+rien d'autre : un abonnement de streaming y entrait, les courses non.
+
+![La proposition pour l'épargne de précaution](precaution-proposition.webp "1 843 € de dépenses fixes obligatoires et 907 € de dépenses courantes essentielles par mois : six mois font 16 500 €, avec le détail du calcul. Données fictives.")
 
 {{< mermaid >}}
 flowchart LR
@@ -385,7 +445,7 @@ vente, ni un produit nommé. Trois au plus s'affichent, et chaque membre peut en
 écarter un. Un objectif en retard depuis trois mois est toujours un avertissement, quelle que
 soit son échéance.
 
-![Les points à regarder](analyse-points.webp "Trois points à regarder : l'ordinateur portable et la moto en retard depuis trois mois, chacun avec trois façons de rattraper, et une précaution qui couvre 5,8 mois de charges fixes. Données fictives.")
+![Les points à regarder](analyse-points.webp "Trois points à regarder : l'ordinateur portable et la moto en retard depuis trois mois, chacun avec trois façons de rattraper, et une précaution qui couvre 4,4 mois de dépenses essentielles. Données fictives.")
 
 ### La projection du patrimoine
 
@@ -538,7 +598,7 @@ les deux langues. Dash a été retiré.
 
 Les montants sont des décimaux exacts (`Decimal` en Python, `NUMERIC` en base), jamais des
 flottants. Et les règles qui doivent toujours être vraies sont écrites dans les spécifications,
-46 à ce jour, puis vérifiées par des **tests de propriété** (Hypothesis) : au lieu de quelques
+50 à ce jour, puis vérifiées par des **tests de propriété** (Hypothesis) : au lieu de quelques
 exemples choisis à la main, le test génère des centaines de cas et cherche celui qui casse la
 règle.
 
@@ -546,11 +606,14 @@ règle.
 |---|---|
 | Ligne rapide | Chaque mot tapé finit dans exactement un champ : date, montant, catégorie ou libellé |
 | Ventilation | Les parts d'une ligne ventilée font exactement son montant, chacune positive |
-| Épargne | L'épargne n'est jamais une dépense, et le reste du mois est la somme de ses lignes |
+| Épargne | L'épargne n'est jamais une dépense, et le reste du mois, avant report, est la somme de ses lignes |
+| Report du reste | Un report déplace le reste sans rien créer ni perdre : chaque mois reçoit exactement ce que le précédent a transmis |
 | Cibles mensuelles | Une seule cible en vigueur par catégorie et par mois, et la cible annuelle est la somme des mois |
 | Dépenses fixes | Une ligne honore au plus une échéance, et le reste projeté déduit exactement celles qui restent |
 | Cohérence | Un rapport, la matrice, l'année et le mois en cours donnent toujours les mêmes chiffres |
-| Flux | Les deux côtés du diagramme de flux ont le même total |
+| Flux | Les deux côtés du diagramme de flux ont le même total, reports compris |
+| Écarts expliqués | L'écart d'une catégorie entre deux périodes est exactement la somme de ses trois effets, et inverser les périodes inverse chacun d'eux |
+| Dépenses essentielles | Cocher une catégorie ou une dépense de plus ne fait jamais baisser la base, et aucune ligne n'y compte deux fois |
 | Patrimoine | La valeur nette d'un mois vaut ses actifs moins ses dettes, et le foyer est la somme exacte de ses périmètres |
 | Enveloppes | Les enveloppes d'une ligne ne sont jamais négatives et ne dépassent jamais sa valeur, ni un objectif sa cible |
 | Plan d'effort | Le plan ne distribue jamais plus que la capacité, et la précaution est servie la première |
@@ -563,6 +626,25 @@ règle.
 
 Les tests d'API tournent contre un **vrai PostgreSQL** lancé dans un conteneur, un par processus
 de test, jamais contre une base simulée.
+
+### Expliquer un écart sans surinterpréter
+
+Les statistiques des rapports sont du calcul pur dans `kwak_core`, et chacune a une règle pour ne pas
+conclure trop vite. Les seuils sont des conventions, affichées dans la section *Méthode* de la page :
+
+- **décomposer** : l'écart d'une catégorie se partage entre le nombre d'achats, leur montant moyen et
+  les dépenses fixes, par une décomposition de Shapley à deux facteurs pour la part variable ; les
+  trois effets font l'écart au centime ;
+- **changement net ou hasard** : l'écart variable est comparé à son erreur type, dans un modèle de
+  Poisson composé. Il n'est dit « net » qu'à partir de 2,5 fois cette erreur, avec au moins dix
+  achats de chaque côté ;
+- **achats inhabituels** : le logarithme du montant, comparé à la médiane de sa catégorie et à son
+  écart absolu médian, deux mesures que les achats extrêmes n'entraînent pas avec eux ;
+- **à périmètre égal** : un mois en cours n'est comparé que jusqu'au dernier jour saisi, des deux
+  côtés.
+
+Certains indicateurs ont été écartés exprès, comme les corrélations entre catégories, trompeuses sur
+quelques mois, ou la règle des 50/30/20, qui mesure le revenu plus que la gestion.
 
 ### Une projection par Monte-Carlo
 
@@ -635,8 +717,8 @@ milliers de nombres, et l'assistant local a laissé la place au document d'audit
 
 ## La suite
 
-La feuille de route prévue est livrée. Vient maintenant l'usage réel, qui dira ce qui manque :
-la prévision ne s'appliquera à mes propres données qu'une fois douze mois complets saisis depuis
+La feuille de route prévue est livrée, et l'application évolue maintenant par petites touches, comme
+en décembre sur le budget et les rapports. La prévision ne s'appliquera à mes propres données qu'une fois douze mois complets saisis depuis
 la v1.0, soit à l'automne 2027. Cette fiche sera mise à jour à chaque étape livrée.
 
 ## Essayer
