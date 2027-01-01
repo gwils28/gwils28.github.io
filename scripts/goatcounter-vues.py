@@ -15,13 +15,19 @@ navigateur du visiteur n'interroge jamais GoatCounter pour les afficher.
   français comme en anglais (préfixe /en/) ; l'addition FR + EN se fait dans
   le gabarit, qui connaît les traductions de chaque page.
 
-Le script n'échoue jamais : sans jeton, sans code ou si l'API répond mal, il
-le signale et n'écrit rien. Le site se construit alors sans compteurs, comme
-en local (data/vues.json est ignoré par git).
+Chaque requête est retentée en cas de panne passagère (connexion coupée, 404,
+429, erreur 5xx). Si l'API reste indisponible, le script n'écrit rien et laisse
+en place le data/vues.json du déploiement précédent, restauré par le cache du
+workflow : le site garde ses derniers chiffres connus.
+
+Le script n'échoue jamais. Sans jeton, sans code ou sans chiffres précédents,
+le site se construit sans compteurs, comme en local (data/vues.json est ignoré
+par git).
 
 Format écrit : {"genere": "<date ISO>", "pages": {"/posts/slug/": 123, ...}}
 """
 
+import http.client
 import json
 import os
 import re
@@ -42,19 +48,25 @@ SORTIE = RACINE / "data" / "vues.json"
 PAGES_SUIVIES = re.compile(r"^(/en)?/(posts|projects)/[^/]+/$")
 
 PAUSE = 0.3  # l'API accepte 4 requêtes par seconde
+TENTATIVES = 8  # par requête
+ATTENTE_MAX = 10  # secondes entre deux tentatives
+DUREE_MAX = 240  # secondes, toutes requêtes confondues
+
+# 404 compris : GoatCounter en renvoie par moments sur des routes valides (un
+# site sans visite répond, lui, par une liste vide).
+CODES_PASSAGERS = {404, 408, 429, 500, 502, 503, 504}
 
 
 class ErreurAPI(RuntimeError):
-    """Réponse HTTP en erreur, avec son code pour pouvoir distinguer un 404."""
-
-    def __init__(self, code, message):
-        super().__init__(message)
-        self.code = code
+    """L'API a refusé la requête, ou est restée indisponible."""
 
 
 def avertir(message):
     """Message visible dans les journaux du workflow, sans faire échouer le build."""
     print(f"goatcounter-vues : {message}", file=sys.stderr)
+    if os.environ.get("GITHUB_ACTIONS"):
+        # Annotation affichée sur la page du déploiement.
+        print(f"::warning title=Compteurs de visites::{message}")
 
 
 def normaliser(chemin):
@@ -65,45 +77,59 @@ def normaliser(chemin):
     return chemin
 
 
-def appeler(base, jeton, route, params):
-    """GET sur l'API, avec une nouvelle tentative si la limite de débit est atteinte."""
+def resumer(erreur):
+    """Code et corps d'une erreur HTTP : le corps dit pourquoi (jeton refusé...)."""
+    try:
+        corps = erreur.read().decode("utf-8", "replace")
+    except (OSError, http.client.HTTPException):
+        corps = ""
+    corps = " ".join(re.sub(r"<[^>]+>", " ", corps).split())[-200:]
+    return f"HTTP {erreur.code}, {corps}"
+
+
+def appeler(base, jeton, route, params, limite):
+    """GET sur l'API, retenté tant que la panne semble passagère.
+
+    `limite` est l'instant (time.monotonic) après lequel on n'attend plus.
+    """
     url = f"{base}/api/v0/{route}?{urllib.parse.urlencode(params)}"
     requete = urllib.request.Request(url, headers={
         "Authorization": f"Bearer {jeton}",
         "Content-Type": "application/json",
     })
-    for _ in range(3):
+    for essai in range(1, TENTATIVES + 1):
+        attente = min(2 ** (essai - 1), ATTENTE_MAX)
         try:
             with urllib.request.urlopen(requete, timeout=30) as reponse:
-                time.sleep(PAUSE)
-                return json.load(reponse)
+                donnees = json.load(reponse)
+            time.sleep(PAUSE)
+            return donnees
         except urllib.error.HTTPError as erreur:
-            if erreur.code != 429:
-                # Le corps dit pourquoi (jeton refusé, paramètre invalide...).
-                corps = erreur.read().decode("utf-8", "replace")
-                corps = re.sub(r"<[^>]+>", " ", corps)
-                corps = " ".join(corps.split())[-200:]
-                raise ErreurAPI(erreur.code, f"{route} : HTTP {erreur.code}, {corps}") from None
-            attente = int(erreur.headers.get("X-Rate-Limit-Reset", "1") or 1)
-            time.sleep(attente + 0.5)
-    raise RuntimeError(f"limite de débit toujours atteinte sur {route}")
+            cause = resumer(erreur)
+            if erreur.code not in CODES_PASSAGERS:
+                raise ErreurAPI(f"{route} : {cause}") from None
+            if erreur.code == 429:
+                delai = erreur.headers.get("X-Rate-Limit-Reset", "")
+                attente = max(attente, int(delai) + 0.5 if delai.isdigit() else 0)
+        except (OSError, http.client.HTTPException, ValueError) as erreur:
+            # Connexion coupée, délai dépassé ou réponse tronquée.
+            cause = str(erreur) or type(erreur).__name__
+        if essai == TENTATIVES or time.monotonic() + attente > limite:
+            break
+        print(f"goatcounter-vues : {route}, essai {essai} échoué ({cause}), "
+              f"nouvel essai dans {attente} s", file=sys.stderr)
+        time.sleep(attente)
+    raise ErreurAPI(f"{route} : abandon après {essai} essais ({cause})")
 
 
-def lister_chemins(base, jeton):
+def lister_chemins(base, jeton, limite):
     """Tous les chemins connus de GoatCounter, page par page (curseur `after`)."""
     chemins, apres, vus = [], None, set()
     while True:
         params = {"limit": 200}
         if apres is not None:
             params["after"] = apres
-        try:
-            lot = appeler(base, jeton, "paths", params)
-        except ErreurAPI as erreur:
-            # Site sans aucune visite encore enregistrée : l'API répond 404.
-            if erreur.code == 404 and not chemins:
-                avertir(f"aucun chemin enregistré pour l'instant ({erreur})")
-                return []
-            raise
+        lot = appeler(base, jeton, "paths", params, limite)
         nouveaux = [p for p in lot.get("paths", []) if p["id"] not in vus]
         if not nouveaux:
             break
@@ -113,6 +139,14 @@ def lister_chemins(base, jeton):
             break
         apres = nouveaux[-1]["id"]
     return chemins
+
+
+def pages_connues():
+    """Nombre de pages du data/vues.json déjà présent (déploiement précédent)."""
+    try:
+        return len(json.loads(SORTIE.read_text(encoding="utf-8"))["pages"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return 0
 
 
 def main():
@@ -129,9 +163,11 @@ def main():
     debut = f"{debut}T00:00:00Z"
     fin = (datetime.now(timezone.utc) + timedelta(hours=1)).strftime("%Y-%m-%dT%H:00:00Z")
 
+    limite = time.monotonic() + DUREE_MAX
+    connues = pages_connues()
     try:
         pages = {}
-        for chemin in lister_chemins(base, jeton):
+        for chemin in lister_chemins(base, jeton, limite):
             if chemin.get("event"):
                 continue
             nom = normaliser(chemin["path"])
@@ -139,11 +175,15 @@ def main():
                 continue
             total = appeler(base, jeton, "stats/total", {
                 "start": debut, "end": fin, "include_paths": chemin["id"],
-            })
+            }, limite)
             # Un même chemin peut apparaître deux fois (avec et sans « / » final).
-            pages[nom] = pages.get(nom, 0) + int(total.get("total", 0))
-    except (urllib.error.URLError, RuntimeError, KeyError, ValueError) as erreur:
-        avertir(f"API indisponible ou réponse inattendue ({erreur}), compteurs non mis à jour")
+            pages[nom] = pages.get(nom, 0) + int(total["total"])
+        if connues and not pages:
+            raise ErreurAPI("liste de pages vide alors que des visites étaient connues")
+    except (ErreurAPI, KeyError, TypeError, ValueError) as erreur:
+        suite = (f"derniers chiffres connus conservés ({connues} pages)" if connues
+                 else "aucun chiffre précédent, site publié sans compteurs")
+        avertir(f"API indisponible ou réponse inattendue ({erreur}) : {suite}")
         return
 
     SORTIE.parent.mkdir(exist_ok=True)

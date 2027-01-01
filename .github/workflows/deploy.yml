@@ -47,8 +47,18 @@ jobs:
         id: pages
         uses: actions/configure-pages@v6
 
+      # Derniers compteurs connus : restaurés ici, enregistrés en fin de job sous
+      # une clé propre à chaque déploiement (un cache existant ne se réécrit pas).
+      - name: Restaurer les derniers compteurs connus
+        uses: actions/cache@v6
+        with:
+          path: data/vues.json
+          key: vues-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: vues-
+
       # Compteurs des cartes : data/vues.json depuis l'API GoatCounter. Le
-      # script n'échoue jamais ; sans jeton, le site sort sans compteurs.
+      # script n'échoue jamais ; si l'API est indisponible, les derniers
+      # compteurs connus restent en place.
       - name: Récupérer les compteurs de visites
         env:
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
