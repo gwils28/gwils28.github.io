@@ -115,6 +115,7 @@
   artiste: "Herbie Hancock"
   annee: 1962
   image: "herbie-hancock-takin-off.jpg"
+  dore: true
 
 - titre: "In a Silent Way"
   artiste: "Miles Davis"
